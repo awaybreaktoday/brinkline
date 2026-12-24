@@ -102,6 +102,8 @@ fn draw(w: &mut World, i: Nid) -> Vec<Agenda> {
     out
 }
 
+/// how far the world has warmed to a country since the start, on a ruler that fits its size
+fn warmth(w: &World, i: Nid) -> Fx { (w.friend_sum(i) - w.n(i).start_sum) / Fx::int([17, 13, 9, 7, 6][w.tier(i) as usize - 1]) }
 /// agendas, survival, friends, restraint
 pub fn standing(w: &World, i: Nid) -> [i32; 4] {
     if w.midnight >= Fx::int(100) { return [0; 4]; }
@@ -111,8 +113,7 @@ pub fn standing(w: &World, i: Nid) -> [i32; 4] {
     let alive = cs.iter().filter(|c| c.alive).count() as i32; let mut sv = 250 * alive / cs.len().max(1) as i32;
     if me.exile { sv = sv * 3 / 5; }
     // change against its own start. The world reacts more to large countries, so theirs is measured on a longer ruler
-    let d = (w.friend_sum(i) - me.start_sum) / Fx::int([17, 13, 9, 7, 6][w.tier(i) as usize - 1]);
-    let fr = (Fx::int(100) + d).clamp(ZERO, Fx::int(200)).round() as i32;
+    let fr = (Fx::int(100) + warmth(w, i)).clamp(ZERO, Fx::int(200)).round() as i32;
     [ag, sv, fr, if me.first_use { 0 } else { 100 }]
 }
 impl World {
@@ -120,7 +121,8 @@ impl World {
         if self.over { return; }
         self.over = true; self.paused = false;
         let mut r: Vec<(Nid, [i32; 4])> = (0..self.count()).map(|i| (i, standing(self, i))).collect();
-        r.sort_by_key(|(i, s)| (-s.iter().sum::<i32>(), *i)); self.result = r;
+        // several can reach the top score, so a tie goes to whoever the world warmed to most
+        r.sort_by_key(|(i, s)| (-s.iter().sum::<i32>(), -warmth(self, *i).0, *i)); self.result = r;
         self.log("end", if self.midnight >= Fx::int(100) { "Midnight. Everyone scores zero".into() } else { "The two weeks are over".into() }, None, false, NONE, NONE);
     }
 }
