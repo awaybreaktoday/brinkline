@@ -1,0 +1,28 @@
+# Agones, set up for this game. The one value that matters is gameservers.namespaces: in each namespace listed there,
+# the chart creates the service account the sidecar runs as, and the disruption budget that stops a drain from ending
+# a match. Leave brinkline out of it and `eviction.safe: Never` is only a label: node drains are accepted.
+apiVersion: v1
+kind: Namespace
+metadata: {name: brinkline}
+---
+apiVersion: v1
+kind: Namespace
+metadata: {name: agones-system}
+---
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: HelmRepository
+metadata: {name: agones, namespace: flux-system}
+spec: {interval: 1h, url: https://agones.dev/chart/stable}
+---
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata: {name: agones, namespace: agones-system}
+spec:
+  interval: 30m
+  chart: {spec: {chart: agones, version: 1.63.0, sourceRef: {kind: HelmRepository, name: agones, namespace: flux-system}}}
+  install: {crds: CreateReplace}
+  upgrade: {crds: CreateReplace}
+  values:
+    gameservers: {namespaces: [brinkline]}
+    # single cluster, so neither the allocator gateway nor the ping service is used
+    agones: {allocator: {install: false}, ping: {install: false}}

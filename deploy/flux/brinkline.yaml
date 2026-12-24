@@ -12,6 +12,7 @@ apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
 metadata: {name: brinkline, namespace: flux-system}
 spec:
+  # add dependsOn for whichever Kustomization applies agones.yaml: the Fleet needs its CRDs
   interval: 10m
   retryInterval: 1m
   timeout: 5m

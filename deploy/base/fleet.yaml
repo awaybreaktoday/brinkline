@@ -13,7 +13,8 @@ spec:
       # the front reaches the pod directly, so nothing is opened on the node
       ports: [{name: ws, portPolicy: None, containerPort: 7350, protocol: TCP}]
       health: {initialDelaySeconds: 5, periodSeconds: 5, failureThreshold: 4}
-      # a match is about 45 minutes of somebody's evening: not something to drain
+      # a match is about 45 minutes of somebody's evening: not something to drain.
+      # This only labels the pod. The budget that acts on it comes from Agones, per namespace: see deploy/flux/agones.yaml
       eviction: {safe: Never}
       template:
         metadata:
