@@ -32,6 +32,9 @@ async function page(name, { own, at: base, query, ...o } = {}) {
   p.on('console', (m) => {
     if (m.type() === 'error' && !/404/.test(m.text())) errors.push(m.text())
   })
+  // SLOW=5 plays as a machine five times slower would
+  if (process.env.SLOW)
+    await (await p.context().newCDPSession(p)).send('Emulation.setCPUThrottlingRate', { rate: +process.env.SLOW })
   await p.goto((base ?? url) + (query ?? ''))
   await p.waitForFunction(() => document.querySelector('#load')?.classList.contains('gone'), null, { timeout: 40000 })
   const B = (f, a) => p.evaluate(f, a)
@@ -247,6 +250,8 @@ const runs = {
     await p.waitForTimeout(700)
     await press('Play United Kingdom')
     await until('match starts', () => document.querySelector('#top').innerText.includes('Budget'))
+    // a war can set off a warning, and a warning takes the whole screen. So: no time passes until the order is given
+    await B(fast, 0)
     await press('Sandbox tools')
     await p.waitForTimeout(600)
     await shot()
@@ -263,9 +268,9 @@ const runs = {
       b.P.tab = 'force'
       b.A.nation(r)
     }, rus)
-    await p.waitForTimeout(1600)
+    await until('targets are listed', () => document.querySelector('#right').innerText.length > 80)
+    await p.waitForTimeout(900)
     await shot()
-    ok('targets are listed', (await p.locator('#right').innerText()).length > 80)
     await B(() => {
       const b = window.brinkline
       b.A.target({ base: b.G.st.bases.findIndex((x) => x[2] === 'Severomorsk') })
@@ -276,14 +281,19 @@ const runs = {
       .locator('#plan button', { hasText: /Go|Launch|Strike/ })
       .first()
       .click()
+    await B(fast, 1)
     await until('missiles fly', () => window.brinkline.G.v.salvos.length > 0, null, 15000)
     await p.waitForTimeout(700)
     await shot()
     await until('missiles land', () => window.brinkline.G.v.alerts.some((a) => a.title === 'Strike'), null, 60000)
+    await B(fast, 8)
+    await until('any other warning passes', () => !window.brinkline.G.v.warnings.length, null, 60000)
+    await B(fast, 0)
     await p.keyboard.press('Escape')
     await press('Sandbox tools')
     await p.selectOption('#sx-a', String(rus))
     await press('False alarm')
+    await B(fast, 1)
     await until('the warning takes the screen', () => !!document.querySelector('#launch'), null, 15000)
     await p.waitForTimeout(1500)
     await shot()
@@ -442,9 +452,11 @@ const runs = {
 const want = args.filter((a) => runs[a])
 await Promise.all(
   (want.length ? want : Object.keys(runs)).map((k) =>
-    runs[k]().catch((e) => {
+    runs[k]().catch(async (e) => {
       bad++
-      console.log(`FAIL ${k}: ${e.message.split('\n')[0]}`)
+      console.log(`FAIL ${k}: ${e.message.split('\n').slice(0, 12).join('\n     ')}`)
+      for (const c of browser.contexts())
+        for (const q of c.pages()) if (dir) await q.screenshot({ path: `${dir}/${k}-stuck.png` }).catch(() => {})
     }),
   ),
 )

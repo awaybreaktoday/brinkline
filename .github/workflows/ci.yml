@@ -30,7 +30,7 @@ jobs:
     needs: core
     runs-on: ubuntu-latest
     timeout-minutes: 20
-    strategy: {fail-fast: false, matrix: {run: [iceland, war phone, flashpoint, server]}}
+    strategy: {fail-fast: false, matrix: {run: [iceland, war, phone, flashpoint, server]}}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5

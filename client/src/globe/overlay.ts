@@ -677,7 +677,8 @@ export class Overlay {
     for (const b of G.boom) {
       const q = this.cam.at(vec(b.p))
       if (!q) continue
-      const t = (now - b.t) / 1000
+      // a frame's clock can be a little behind the message that set this off
+      const t = Math.max(0, now - b.t) / 1000
       const s = b.big ? 1 : 0.22
       const a = Math.exp(-t * (b.big ? 0.42 : 1.6))
       const r = (30 + 190 * (1 - Math.exp(-t * 2))) * s

@@ -18,13 +18,14 @@ Built from the game design document of December 2026. This page says what exists
 | The 90-second reveal, saved as a clip | Done. Clips are recorded by the browser, so format and support vary with it |
 | Colour-blind shapes, text to 150%, no flashing, one hand, touch, controller | Built. The controller has never been tried with a real one |
 | Match server with redacted views, reconnecting, staff for absent players | Done |
-| World pack pipeline, nightly gate, signed releases, AI traces | Done. The workflows have been checked as files and by running their commands here, not on GitHub |
+| World pack pipeline, nightly gate, signed releases, AI traces | Done. CI runs on GitHub on every push. The nightly and release workflows have never run there: a schedule only starts from the default branch, and no pack tag exists yet |
 
 ## Not built
 
 - **The Long War.** The document defers it.
 - **Leaderboards.** The weekly crisis keeps your fastest and calmest result in your own browser. A shared board needs accounts or at least server-side replay checks. Replays already make a claimed result verifiable.
 - **Free text between players.** People use offers, demands and prompts. The document's hotline is with AI leaders; between people, text would need moderation.
+- **Saving a solo match.** Closing the tab ends it. Online, your seat is kept.
 - **AI fighters scrambling against a player's bombers.** Air defence at bases does the intercepting.
 
 ## Needs you before launch
