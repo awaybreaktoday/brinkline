@@ -1,0 +1,817 @@
+# Bases. Major powers are placed by hand from public place names, the rest are derived from Natural Earth ports and airports.
+# Kinds: port, air, radar, silo. Positions are approximate on purpose.
+bases:
+- {nation: CHN, kind: port, name: Qingdao, lat: 36.07, lon: 120.38}
+- {nation: CHN, kind: port, name: Ningbo, lat: 29.87, lon: 121.72}
+- {nation: CHN, kind: port, name: Yulin, lat: 18.23, lon: 109.69}
+- {nation: CHN, kind: air, name: Wuhan, lat: 30.6, lon: 114.25}
+- {nation: CHN, kind: air, name: Xian, lat: 34.45, lon: 108.75}
+- {nation: CHN, kind: air, name: Suixi, lat: 21.39, lon: 110.2}
+- {nation: CHN, kind: air, name: Dalian, lat: 38.97, lon: 121.54}
+- {nation: CHN, kind: radar, name: Harbin, lat: 46.53, lon: 130.76}
+- {nation: CHN, kind: radar, name: Hangzhou, lat: 30.29, lon: 119.13}
+- {nation: CHN, kind: radar, name: Hainan, lat: 19.9, lon: 109.6}
+- {nation: CHN, kind: silo, name: Hami, lat: 42.28, lon: 92.5}
+- {nation: CHN, kind: silo, name: Yumen, lat: 40.1, lon: 96.6}
+- {nation: RUS, kind: port, name: Severomorsk, lat: 69.07, lon: 33.42}
+- {nation: RUS, kind: port, name: Vladivostok, lat: 43.11, lon: 131.9}
+- {nation: RUS, kind: port, name: Petropavlovsk, lat: 53.02, lon: 158.65}
+- {nation: RUS, kind: port, name: Baltiysk, lat: 54.65, lon: 19.91}
+- {nation: RUS, kind: air, name: Engels, lat: 51.48, lon: 46.21}
+- {nation: RUS, kind: air, name: Olenya, lat: 68.15, lon: 33.46}
+- {nation: RUS, kind: air, name: Ukrainka, lat: 51.17, lon: 128.45}
+- {nation: RUS, kind: air, name: Khotilovo, lat: 57.65, lon: 34.1}
+- {nation: RUS, kind: radar, name: Olenegorsk, lat: 68.11, lon: 33.91}
+- {nation: RUS, kind: radar, name: Lekhtusi, lat: 60.28, lon: 30.55}
+- {nation: RUS, kind: radar, name: Zeya, lat: 53.74, lon: 127.23}
+- {nation: RUS, kind: silo, name: Tatishchevo, lat: 51.67, lon: 45.57}
+- {nation: RUS, kind: silo, name: Uzhur, lat: 55.31, lon: 89.83}
+- {nation: USA, kind: port, name: Norfolk, lat: 36.95, lon: -76.33}
+- {nation: USA, kind: port, name: San Diego, lat: 32.69, lon: -117.24}
+- {nation: USA, kind: port, name: Pearl Harbor, lat: 21.35, lon: -157.97}
+- {nation: USA, kind: port, name: Bangor, lat: 47.74, lon: -122.73}
+- {nation: USA, kind: air, name: Barksdale, lat: 32.5, lon: -93.66}
+- {nation: USA, kind: air, name: Whiteman, lat: 38.73, lon: -93.55}
+- {nation: USA, kind: air, name: Elmendorf, lat: 61.25, lon: -149.81}
+- {nation: USA, kind: air, name: Langley, lat: 37.08, lon: -76.36}
+- {nation: USA, kind: radar, name: Clear, lat: 64.3, lon: -149.19}
+- {nation: USA, kind: radar, name: Cape Cod, lat: 41.75, lon: -70.54}
+- {nation: USA, kind: radar, name: Beale, lat: 39.14, lon: -121.35}
+- {nation: USA, kind: silo, name: Minot, lat: 48.42, lon: -101.36}
+- {nation: USA, kind: silo, name: Malmstrom, lat: 47.51, lon: -111.18}
+- {nation: AUS, kind: port, name: Fremantle, lat: -32.23, lon: 115.68}
+- {nation: AUS, kind: port, name: Sydney, lat: -33.86, lon: 151.23}
+- {nation: AUS, kind: air, name: Darwin, lat: -12.41, lon: 130.88}
+- {nation: AUS, kind: air, name: Amberley, lat: -27.64, lon: 152.71}
+- {nation: AUS, kind: radar, name: Laverton, lat: -28.33, lon: 122.01}
+- {nation: AUS, kind: silo, name: Woomera, lat: -31.15, lon: 136.8}
+- {nation: BRA, kind: port, name: Rio de Janeiro, lat: -22.88, lon: -43.17}
+- {nation: BRA, kind: port, name: Itaguai, lat: -22.93, lon: -43.84}
+- {nation: BRA, kind: port, name: Belem, lat: -1.45, lon: -48.5}
+- {nation: BRA, kind: air, name: Anapolis, lat: -16.23, lon: -48.96}
+- {nation: BRA, kind: air, name: Natal, lat: -5.91, lon: -35.25}
+- {nation: BRA, kind: radar, name: Boa Vista, lat: 2.84, lon: -60.69}
+- {nation: BRA, kind: silo, name: Formosa, lat: -15.55, lon: -47.3}
+- {nation: CAN, kind: port, name: Halifax, lat: 44.66, lon: -63.59}
+- {nation: CAN, kind: port, name: Esquimalt, lat: 48.43, lon: -123.42}
+- {nation: CAN, kind: air, name: Cold Lake, lat: 54.41, lon: -110.28}
+- {nation: CAN, kind: air, name: Bagotville, lat: 48.33, lon: -70.99}
+- {nation: CAN, kind: radar, name: Alert, lat: 82.5, lon: -62.35}
+- {nation: CAN, kind: silo, name: Shilo, lat: 49.8, lon: -99.6}
+- {nation: EGY, kind: port, name: Alexandria, lat: 31.18, lon: 29.87}
+- {nation: EGY, kind: port, name: Berenice, lat: 23.95, lon: 35.48}
+- {nation: EGY, kind: air, name: Cairo West, lat: 30.12, lon: 30.92}
+- {nation: EGY, kind: air, name: Luxor, lat: 25.67, lon: 32.71}
+- {nation: EGY, kind: radar, name: Hurghada, lat: 27.18, lon: 33.8}
+- {nation: EGY, kind: silo, name: Dahshur, lat: 29.8, lon: 31.1}
+- {nation: FRA, kind: port, name: Brest, lat: 48.38, lon: -4.5}
+- {nation: FRA, kind: port, name: Toulon, lat: 43.1, lon: 5.92}
+- {nation: FRA, kind: air, name: Istres, lat: 43.52, lon: 4.92}
+- {nation: FRA, kind: air, name: Mont-de-Marsan, lat: 43.91, lon: -0.51}
+- {nation: FRA, kind: radar, name: Lyon, lat: 45.83, lon: 4.94}
+- {nation: FRA, kind: silo, name: Saint-Dizier, lat: 48.64, lon: 4.9}
+- {nation: DEU, kind: port, name: Kiel, lat: 54.35, lon: 10.15}
+- {nation: DEU, kind: port, name: Wilhelmshaven, lat: 53.52, lon: 8.15}
+- {nation: DEU, kind: air, name: Buchel, lat: 50.17, lon: 7.06}
+- {nation: DEU, kind: air, name: Laage, lat: 53.92, lon: 12.28}
+- {nation: DEU, kind: radar, name: Schonewalde, lat: 51.8, lon: 13.1}
+- {nation: DEU, kind: silo, name: Todendorf, lat: 54.1, lon: 10.3}
+- {nation: IND, kind: port, name: Mumbai, lat: 18.92, lon: 72.84}
+- {nation: IND, kind: port, name: Visakhapatnam, lat: 17.69, lon: 83.28}
+- {nation: IND, kind: air, name: Agra, lat: 27.16, lon: 77.96}
+- {nation: IND, kind: air, name: Thanjavur, lat: 10.72, lon: 79.1}
+- {nation: IND, kind: radar, name: Kerala, lat: 9.9, lon: 76.4}
+- {nation: IND, kind: silo, name: Rajasthan, lat: 26.9, lon: 72.0}
+- {nation: IDN, kind: port, name: Surabaya, lat: -7.2, lon: 112.73}
+- {nation: IDN, kind: port, name: Jakarta, lat: -6.1, lon: 106.88}
+- {nation: IDN, kind: air, name: Makassar, lat: -5.06, lon: 119.55}
+- {nation: IDN, kind: air, name: Pekanbaru, lat: 0.46, lon: 101.44}
+- {nation: IDN, kind: radar, name: Natuna, lat: 3.91, lon: 108.39}
+- {nation: IDN, kind: silo, name: Bandung, lat: -6.95, lon: 107.6}
+- {nation: IRN, kind: port, name: Bandar Abbas, lat: 27.15, lon: 56.21}
+- {nation: IRN, kind: port, name: Chabahar, lat: 25.29, lon: 60.62}
+- {nation: IRN, kind: air, name: Isfahan, lat: 32.62, lon: 51.7}
+- {nation: IRN, kind: air, name: Tabriz, lat: 38.13, lon: 46.24}
+- {nation: IRN, kind: radar, name: Bushehr, lat: 28.95, lon: 50.83}
+- {nation: IRN, kind: silo, name: Khorramabad, lat: 33.49, lon: 48.36}
+- {nation: ISR, kind: port, name: Haifa, lat: 32.82, lon: 35.0}
+- {nation: ISR, kind: port, name: Ashdod, lat: 31.82, lon: 34.65}
+- {nation: ISR, kind: air, name: Nevatim, lat: 31.21, lon: 35.01}
+- {nation: ISR, kind: air, name: Ramat David, lat: 32.66, lon: 35.18}
+- {nation: ISR, kind: radar, name: Mount Keren, lat: 30.95, lon: 34.6}
+- {nation: ISR, kind: silo, name: Sdot Micha, lat: 31.74, lon: 34.92}
+- {nation: ITA, kind: port, name: Taranto, lat: 40.45, lon: 17.2}
+- {nation: ITA, kind: port, name: La Spezia, lat: 44.1, lon: 9.83}
+- {nation: ITA, kind: air, name: Aviano, lat: 46.03, lon: 12.6}
+- {nation: ITA, kind: air, name: Trapani, lat: 37.91, lon: 12.49}
+- {nation: ITA, kind: radar, name: Lampedusa, lat: 35.5, lon: 12.6}
+- {nation: ITA, kind: silo, name: Pisa, lat: 43.68, lon: 10.39}
+- {nation: JPN, kind: port, name: Yokosuka, lat: 35.29, lon: 139.67}
+- {nation: JPN, kind: port, name: Sasebo, lat: 33.16, lon: 129.72}
+- {nation: JPN, kind: air, name: Misawa, lat: 40.7, lon: 141.37}
+- {nation: JPN, kind: air, name: Naha, lat: 26.2, lon: 127.65}
+- {nation: JPN, kind: radar, name: Shimokoshiki, lat: 31.64, lon: 129.71}
+- {nation: JPN, kind: silo, name: Kyushu, lat: 32.7, lon: 131.0}
+- {nation: PRK, kind: port, name: Sinpo, lat: 40.02, lon: 128.17}
+- {nation: PRK, kind: port, name: Nampo, lat: 38.72, lon: 125.4}
+- {nation: PRK, kind: air, name: Wonsan, lat: 39.17, lon: 127.49}
+- {nation: PRK, kind: air, name: Uiju, lat: 40.03, lon: 124.53}
+- {nation: PRK, kind: radar, name: Hwangju, lat: 38.65, lon: 125.79}
+- {nation: PRK, kind: silo, name: Hoejung, lat: 41.35, lon: 126.9}
+- {nation: PAK, kind: port, name: Karachi, lat: 24.8, lon: 66.97}
+- {nation: PAK, kind: port, name: Ormara, lat: 25.21, lon: 64.64}
+- {nation: PAK, kind: air, name: Sargodha, lat: 32.05, lon: 72.67}
+- {nation: PAK, kind: air, name: Shahbaz, lat: 28.28, lon: 68.45}
+- {nation: PAK, kind: radar, name: Kallar Kahar, lat: 32.8, lon: 72.7}
+- {nation: PAK, kind: silo, name: Khuzdar, lat: 27.8, lon: 66.6}
+- {nation: POL, kind: port, name: Gdynia, lat: 54.53, lon: 18.55}
+- {nation: POL, kind: port, name: Swinoujscie, lat: 53.91, lon: 14.26}
+- {nation: POL, kind: air, name: Malbork, lat: 54.03, lon: 19.13}
+- {nation: POL, kind: air, name: Lask, lat: 51.55, lon: 19.18}
+- {nation: POL, kind: radar, name: Labunie, lat: 50.65, lon: 23.35}
+- {nation: POL, kind: silo, name: Morag, lat: 53.92, lon: 19.93}
+- {nation: SAU, kind: port, name: Jubail, lat: 27.04, lon: 49.64}
+- {nation: SAU, kind: port, name: Jeddah, lat: 21.47, lon: 39.15}
+- {nation: SAU, kind: air, name: Dhahran, lat: 26.27, lon: 50.15}
+- {nation: SAU, kind: air, name: Khamis Mushait, lat: 18.3, lon: 42.8}
+- {nation: SAU, kind: radar, name: Tabuk, lat: 28.37, lon: 36.62}
+- {nation: SAU, kind: silo, name: Al-Watah, lat: 24.1, lon: 44.9}
+- {nation: KOR, kind: port, name: Busan, lat: 35.1, lon: 129.1}
+- {nation: KOR, kind: port, name: Donghae, lat: 37.5, lon: 129.14}
+- {nation: KOR, kind: air, name: Osan, lat: 37.09, lon: 127.03}
+- {nation: KOR, kind: air, name: Daegu, lat: 35.89, lon: 128.66}
+- {nation: KOR, kind: radar, name: Jeju, lat: 33.4, lon: 126.5}
+- {nation: KOR, kind: silo, name: Chungju, lat: 37.03, lon: 127.88}
+- {nation: ESP, kind: port, name: Rota, lat: 36.62, lon: -6.35}
+- {nation: ESP, kind: port, name: Cartagena, lat: 37.59, lon: -0.98}
+- {nation: ESP, kind: air, name: Moron, lat: 37.17, lon: -5.62}
+- {nation: ESP, kind: air, name: Zaragoza, lat: 41.67, lon: -1.04}
+- {nation: ESP, kind: radar, name: Gran Canaria, lat: 28.02, lon: -15.6}
+- {nation: ESP, kind: silo, name: Albacete, lat: 38.95, lon: -1.86}
+- {nation: TWN, kind: port, name: Kaohsiung, lat: 22.61, lon: 120.28}
+- {nation: TWN, kind: port, name: Keelung, lat: 25.15, lon: 121.75}
+- {nation: TWN, kind: air, name: Hualien, lat: 24.02, lon: 121.62}
+- {nation: TWN, kind: air, name: Tainan, lat: 22.95, lon: 120.21}
+- {nation: TWN, kind: radar, name: Leshan, lat: 24.5, lon: 121.05}
+- {nation: TWN, kind: silo, name: Taoyuan, lat: 24.9, lon: 121.2}
+- {nation: TUR, kind: port, name: Golcuk, lat: 40.72, lon: 29.8}
+- {nation: TUR, kind: port, name: Aksaz, lat: 36.84, lon: 28.39}
+- {nation: TUR, kind: air, name: Incirlik, lat: 37.0, lon: 35.43}
+- {nation: TUR, kind: air, name: Konya, lat: 37.98, lon: 32.58}
+- {nation: TUR, kind: radar, name: Kurecik, lat: 38.35, lon: 37.79}
+- {nation: TUR, kind: silo, name: Kirklareli, lat: 41.73, lon: 27.22}
+- {nation: UKR, kind: port, name: Odesa, lat: 46.49, lon: 30.74}
+- {nation: UKR, kind: port, name: Izmail, lat: 45.35, lon: 28.84}
+- {nation: UKR, kind: air, name: Starokostiantyniv, lat: 49.74, lon: 27.26}
+- {nation: UKR, kind: air, name: Myrhorod, lat: 49.93, lon: 33.64}
+- {nation: UKR, kind: radar, name: Lviv, lat: 49.8, lon: 23.95}
+- {nation: UKR, kind: silo, name: Uman, lat: 48.75, lon: 30.22}
+- {nation: GBR, kind: port, name: Faslane, lat: 56.07, lon: -4.82}
+- {nation: GBR, kind: port, name: Portsmouth, lat: 50.8, lon: -1.11}
+- {nation: GBR, kind: air, name: Lossiemouth, lat: 57.71, lon: -3.34}
+- {nation: GBR, kind: air, name: Coningsby, lat: 53.09, lon: -0.17}
+- {nation: GBR, kind: radar, name: Shetland, lat: 60.83, lon: -0.83}
+- {nation: GBR, kind: silo, name: Marham, lat: 52.65, lon: 0.55}
+- {nation: AFG, kind: air, name: Kabul, lat: 34.563, lon: 69.21}
+- {nation: AFG, kind: radar, name: Afghanistan radar, lat: 30.183, lon: 61.994}
+- {nation: AFG, kind: silo, name: Afghanistan batteries, lat: 34.143, lon: 66.522}
+- {nation: DZA, kind: port, name: Oran, lat: 35.712, lon: -0.637}
+- {nation: DZA, kind: air, name: Houari Boumediene, lat: 36.7, lon: 3.212}
+- {nation: DZA, kind: radar, name: Algeria radar, lat: 20.094, lon: 3.345}
+- {nation: DZA, kind: silo, name: Algeria batteries, lat: 30.934, lon: 1.462}
+- {nation: AGO, kind: port, name: Luanda, lat: -8.784, lon: 13.251}
+- {nation: AGO, kind: air, name: Luanda 4 de Fevereiro, lat: -8.848, lon: 13.235}
+- {nation: AGO, kind: radar, name: Angola radar, lat: -16.901, lon: 22.504}
+- {nation: AGO, kind: silo, name: Angola batteries, lat: -10.904, lon: 16.987}
+- {nation: ARG, kind: port, name: Buenos Aires, lat: -34.599, lon: -58.37}
+- {nation: ARG, kind: air, name: Ministro Pistarini, lat: -34.814, lon: -58.541}
+- {nation: ARG, kind: radar, name: Argentina radar, lat: -49.955, lon: -71.147}
+- {nation: ARG, kind: silo, name: Argentina batteries, lat: -36.332, lon: -62.16}
+- {nation: AUT, kind: air, name: Vienna Schwechat, lat: 48.12, lon: 16.561}
+- {nation: AUT, kind: radar, name: Austria radar, lat: 47.121, lon: 10.19}
+- {nation: AUT, kind: silo, name: Austria batteries, lat: 47.836, lon: 15.363}
+- {nation: AZE, kind: air, name: Heydar Aliyev, lat: 40.463, lon: 50.05}
+- {nation: AZE, kind: radar, name: Azerbaijan radar, lat: 41.177, lon: 45.321}
+- {nation: AZE, kind: silo, name: Azerbaijan batteries, lat: 40.246, lon: 48.5}
+- {nation: BGD, kind: port, name: Chittagong, lat: 22.269, lon: 91.826}
+- {nation: BGD, kind: air, name: Zia Dhaka, lat: 23.848, lon: 90.405}
+- {nation: BGD, kind: radar, name: Bangladesh radar, lat: 26.145, lon: 88.567}
+- {nation: BGD, kind: silo, name: Bangladesh batteries, lat: 23.735, lon: 90.041}
+- {nation: BLR, kind: air, name: Baranovichi, lat: 53.1, lon: 26.05}
+- {nation: BLR, kind: radar, name: Gantsevichi, lat: 52.86, lon: 26.48}
+- {nation: BLR, kind: silo, name: Belarus batteries, lat: 53.5, lon: 27.362}
+- {nation: BEL, kind: port, name: Antwerpen, lat: 51.298, lon: 4.294}
+- {nation: BEL, kind: air, name: Gosselies, lat: 50.457, lon: 4.454}
+- {nation: BEL, kind: radar, name: Belgium radar, lat: 51.034, lon: 2.776}
+- {nation: BEL, kind: silo, name: Belgium batteries, lat: 50.485, lon: 4.713}
+- {nation: BGR, kind: port, name: Varna, lat: 43.194, lon: 27.889}
+- {nation: BGR, kind: air, name: Vrazhdebna, lat: 42.689, lon: 23.402}
+- {nation: BGR, kind: radar, name: Bulgaria radar, lat: 43.358, lon: 28.137}
+- {nation: BGR, kind: silo, name: Bulgaria batteries, lat: 42.718, lon: 24.594}
+- {nation: CHL, kind: port, name: Valparaiso, lat: -33.035, lon: -71.619}
+- {nation: CHL, kind: air, name: Diego Aracena, lat: -20.548, lon: -70.179}
+- {nation: CHL, kind: radar, name: Chile radar, lat: -51.456, lon: -70.982}
+- {nation: CHL, kind: silo, name: Chile batteries, lat: -30.656, lon: -71.057}
+- {nation: COL, kind: port, name: Barranquilla, lat: 10.967, lon: -74.756}
+- {nation: COL, kind: air, name: Eldorado, lat: 4.699, lon: -74.143}
+- {nation: COL, kind: radar, name: Colombia radar, lat: -3.21, lon: -70.363}
+- {nation: COL, kind: silo, name: Colombia batteries, lat: 4.309, lon: -73.105}
+- {nation: CUB, kind: port, name: Mariel, lat: 23.02, lon: -82.75}
+- {nation: CUB, kind: air, name: San Antonio, lat: 22.87, lon: -82.51}
+- {nation: CUB, kind: radar, name: Holguin, lat: 20.79, lon: -76.31}
+- {nation: CUB, kind: silo, name: Cuba batteries, lat: 21.97, lon: -79.471}
+- {nation: CZE, kind: air, name: Ruzyn, lat: 50.108, lon: 14.267}
+- {nation: CZE, kind: radar, name: Czechia radar, lat: 49.607, lon: 18.399}
+- {nation: CZE, kind: silo, name: Czechia batteries, lat: 49.903, lon: 15.098}
+- {nation: COD, kind: port, name: Banana, lat: -6.01, lon: 12.4}
+- {nation: COD, kind: air, name: Kinshasa N Djili, lat: -4.389, lon: 15.447}
+- {nation: COD, kind: radar, name: DR Congo radar, lat: 2.805, lon: 29.962}
+- {nation: COD, kind: silo, name: DR Congo batteries, lat: -4.158, lon: 20.105}
+- {nation: DNK, kind: port, name: Frederikshavn, lat: 57.44, lon: 10.55}
+- {nation: DNK, kind: air, name: Pituffik, lat: 76.53, lon: -68.7}
+- {nation: DNK, kind: radar, name: Bornholm, lat: 55.06, lon: 14.91}
+- {nation: DNK, kind: silo, name: Denmark batteries, lat: 56.274, lon: 9.26}
+- {nation: ETH, kind: air, name: Bole, lat: 8.982, lon: 38.793}
+- {nation: ETH, kind: radar, name: Ethiopia radar, lat: 8.072, lon: 46.974}
+- {nation: ETH, kind: silo, name: Ethiopia batteries, lat: 9.08, lon: 38.91}
+- {nation: FIN, kind: port, name: Turku, lat: 60.43, lon: 22.22}
+- {nation: FIN, kind: air, name: Rovaniemi, lat: 66.56, lon: 25.83}
+- {nation: FIN, kind: radar, name: Kuopio, lat: 63.01, lon: 27.8}
+- {nation: FIN, kind: silo, name: Finland batteries, lat: 65.483, lon: 26.887}
+- {nation: GRC, kind: port, name: Souda Bay, lat: 35.49, lon: 24.14}
+- {nation: GRC, kind: air, name: Larissa, lat: 39.65, lon: 22.46}
+- {nation: GRC, kind: radar, name: Limnos, lat: 39.92, lon: 25.24}
+- {nation: GRC, kind: silo, name: Greece batteries, lat: 39.264, lon: 22.122}
+- {nation: HUN, kind: air, name: Ferihegy, lat: 47.433, lon: 19.262}
+- {nation: HUN, kind: radar, name: Hungary radar, lat: 47.853, lon: 22.46}
+- {nation: HUN, kind: silo, name: Hungary batteries, lat: 47.25, lon: 19.167}
+- {nation: IRQ, kind: port, name: Umm Qasr, lat: 30.03, lon: 47.95}
+- {nation: IRQ, kind: air, name: Baghdad, lat: 33.268, lon: 44.229}
+- {nation: IRQ, kind: radar, name: Iraq radar, lat: 32.544, lon: 39.552}
+- {nation: IRQ, kind: silo, name: Iraq batteries, lat: 33.237, lon: 43.071}
+- {nation: JOR, kind: port, name: Amman, lat: 31.945, lon: 35.546}
+- {nation: JOR, kind: air, name: Marka, lat: 31.974, lon: 35.984}
+- {nation: JOR, kind: radar, name: Jordan radar, lat: 29.45, lon: 36.015}
+- {nation: JOR, kind: silo, name: Jordan batteries, lat: 31.505, lon: 36.195}
+- {nation: KAZ, kind: air, name: Karaganda, lat: 49.67, lon: 73.33}
+- {nation: KAZ, kind: radar, name: Balkhash, lat: 46.6, lon: 74.53}
+- {nation: KAZ, kind: silo, name: Kazakhstan batteries, lat: 48.564, lon: 68.661}
+- {nation: KEN, kind: port, name: Mombasa, lat: -4.053, lon: 39.622}
+- {nation: KEN, kind: air, name: Jomo Kenyatta, lat: -1.331, lon: 36.925}
+- {nation: KEN, kind: radar, name: Kenya radar, lat: 3.562, lon: 41.197}
+- {nation: KEN, kind: silo, name: Kenya batteries, lat: -0.34, lon: 37.274}
+- {nation: KWT, kind: port, name: Al Kuwayt, lat: 29.38, lon: 47.96}
+- {nation: KWT, kind: air, name: Kuwait, lat: 29.24, lon: 47.971}
+- {nation: KWT, kind: radar, name: Kuwait radar, lat: 29.123, lon: 46.656}
+- {nation: KWT, kind: silo, name: Kuwait batteries, lat: 29.289, lon: 47.602}
+- {nation: LBY, kind: port, name: Tripoli, lat: 32.907, lon: 13.194}
+- {nation: LBY, kind: air, name: Tripoli, lat: 32.669, lon: 13.144}
+- {nation: LBY, kind: radar, name: Libya radar, lat: 20.851, lon: 24.144}
+- {nation: LBY, kind: silo, name: Libya batteries, lat: 28.451, lon: 15.869}
+- {nation: MYS, kind: port, name: Port Dickson, lat: 2.536, lon: 101.789}
+- {nation: MYS, kind: air, name: Singapore Changi, lat: 1.356, lon: 103.986}
+- {nation: MYS, kind: radar, name: Malaysia radar, lat: 5.137, lon: 118.731}
+- {nation: MYS, kind: silo, name: Malaysia batteries, lat: 3.112, lon: 102.736}
+- {nation: MEX, kind: port, name: Cabo San Lucas, lat: 22.884, lon: -109.901}
+- {nation: MEX, kind: air, name: Lic Benito Juarez, lat: 19.435, lon: -99.083}
+- {nation: MEX, kind: radar, name: Mexico radar, lat: 30.664, lon: -114.969}
+- {nation: MEX, kind: silo, name: Mexico batteries, lat: 22.231, lon: -101.2}
+- {nation: MAR, kind: port, name: Casablanca, lat: 33.609, lon: -7.6}
+- {nation: MAR, kind: air, name: Kenitra Air Base, lat: 34.299, lon: -6.598}
+- {nation: MAR, kind: radar, name: Morocco radar, lat: 22.748, lon: -15.938}
+- {nation: MAR, kind: silo, name: Morocco batteries, lat: 30.553, lon: -8.803}
+- {nation: MMR, kind: port, name: Yangon, lat: 16.766, lon: 96.169}
+- {nation: MMR, kind: air, name: Mingaladon, lat: 16.901, lon: 96.134}
+- {nation: MMR, kind: radar, name: Myanmar radar, lat: 27.522, lon: 97.59}
+- {nation: MMR, kind: silo, name: Myanmar batteries, lat: 18.475, lon: 95.984}
+- {nation: NLD, kind: port, name: Amsterdam, lat: 52.413, lon: 4.824}
+- {nation: NLD, kind: air, name: Schiphol, lat: 52.309, lon: 4.764}
+- {nation: NLD, kind: radar, name: Netherlands radar, lat: 53.129, lon: 7.008}
+- {nation: NLD, kind: silo, name: Netherlands batteries, lat: 52.173, lon: 5.266}
+- {nation: NZL, kind: port, name: Auckland, lat: -36.836, lon: 174.769}
+- {nation: NZL, kind: air, name: Auckland, lat: -37.006, lon: 174.792}
+- {nation: NZL, kind: radar, name: New Zealand radar, lat: -45.826, lon: 167.148}
+- {nation: NZL, kind: silo, name: New Zealand batteries, lat: -41.399, lon: 172.42}
+- {nation: NGA, kind: port, name: Port Harcourt, lat: 4.769, lon: 7.003}
+- {nation: NGA, kind: air, name: Kano Mallam Aminu, lat: 12.046, lon: 8.522}
+- {nation: NGA, kind: radar, name: Nigeria radar, lat: 4.975, lon: 6.227}
+- {nation: NGA, kind: silo, name: Nigeria batteries, lat: 10.066, lon: 8.129}
+- {nation: NOR, kind: port, name: Bergen, lat: 60.39, lon: 5.23}
+- {nation: NOR, kind: air, name: Andoya, lat: 69.29, lon: 16.14}
+- {nation: NOR, kind: radar, name: Vardo, lat: 70.37, lon: 31.13}
+- {nation: NOR, kind: silo, name: Orland, lat: 63.7, lon: 9.6}
+- {nation: OMN, kind: port, name: Duqm, lat: 19.67, lon: 57.71}
+- {nation: OMN, kind: air, name: Thumrait, lat: 17.67, lon: 54.02}
+- {nation: OMN, kind: radar, name: Musandam, lat: 26.17, lon: 56.24}
+- {nation: OMN, kind: silo, name: Oman batteries, lat: 19.768, lon: 55.983}
+- {nation: PER, kind: port, name: Talara, lat: -4.573, lon: -81.275}
+- {nation: PER, kind: air, name: Jorge Chávez, lat: -12.024, lon: -77.108}
+- {nation: PER, kind: radar, name: Peru radar, lat: -3.327, lon: -70.857}
+- {nation: PER, kind: silo, name: Peru batteries, lat: -10.13, lon: -76.214}
+- {nation: PHL, kind: port, name: Subic Bay, lat: 14.81, lon: 120.28}
+- {nation: PHL, kind: air, name: Clark, lat: 15.19, lon: 120.56}
+- {nation: PHL, kind: radar, name: Palawan, lat: 9.74, lon: 118.76}
+- {nation: PHL, kind: silo, name: Philippines batteries, lat: 10.195, lon: 123.683}
+- {nation: PRT, kind: port, name: Lisbon, lat: 38.69, lon: -9.18}
+- {nation: PRT, kind: air, name: Beja, lat: 38.08, lon: -7.93}
+- {nation: PRT, kind: radar, name: Azores, lat: 38.76, lon: -27.09}
+- {nation: PRT, kind: silo, name: Portugal batteries, lat: 39.07, lon: -8.171}
+- {nation: QAT, kind: port, name: Umm Al Houl, lat: 25.1, lon: 51.62}
+- {nation: QAT, kind: air, name: Al Udeid, lat: 25.12, lon: 51.31}
+- {nation: QAT, kind: radar, name: Doha, lat: 25.27, lon: 51.56}
+- {nation: QAT, kind: silo, name: Qatar batteries, lat: 25.282, lon: 51.195}
+- {nation: ROU, kind: port, name: Constanta, lat: 44.17, lon: 28.65}
+- {nation: ROU, kind: air, name: Mihail Kogalniceanu, lat: 44.36, lon: 28.49}
+- {nation: ROU, kind: radar, name: Deveselu, lat: 43.78, lon: 24.38}
+- {nation: ROU, kind: silo, name: Romania batteries, lat: 45.428, lon: 25.662}
+- {nation: SRB, kind: air, name: Surcin, lat: 44.819, lon: 20.291}
+- {nation: SRB, kind: radar, name: Serbia radar, lat: 42.618, lon: 22.293}
+- {nation: SRB, kind: silo, name: Serbia batteries, lat: 44.41, lon: 20.762}
+- {nation: SGP, kind: port, name: Changi, lat: 1.32, lon: 104.03}
+- {nation: SGP, kind: air, name: Paya Lebar, lat: 1.36, lon: 103.91}
+- {nation: SGP, kind: radar, name: Bukit Timah, lat: 1.35, lon: 103.78}
+- {nation: SGP, kind: silo, name: Singapore batteries, lat: 1.363, lon: 103.857}
+- {nation: SVK, kind: air, name: Bratislava-M.R. Štefánik, lat: 48.17, lon: 17.2}
+- {nation: SVK, kind: radar, name: Slovakia radar, lat: 49.028, lon: 22.173}
+- {nation: SVK, kind: silo, name: Slovakia batteries, lat: 48.506, lon: 18.83}
+- {nation: ZAF, kind: port, name: Cape Town, lat: -33.909, lon: 18.435}
+- {nation: ZAF, kind: air, name: Cape Town, lat: -33.97, lon: 18.598}
+- {nation: ZAF, kind: radar, name: South Africa radar, lat: -23.111, lon: 30.003}
+- {nation: ZAF, kind: silo, name: South Africa batteries, lat: -30.307, lon: 23.613}
+- {nation: LKA, kind: port, name: Hambantota, lat: 6.12, lon: 81.1}
+- {nation: LKA, kind: air, name: Katunayake, lat: 7.18, lon: 79.88}
+- {nation: LKA, kind: radar, name: Trincomalee, lat: 8.54, lon: 81.18}
+- {nation: LKA, kind: silo, name: Sri Lanka batteries, lat: 7.646, lon: 80.405}
+- {nation: SDN, kind: port, name: Port Sudan, lat: 19.616, lon: 37.222}
+- {nation: SDN, kind: air, name: Port Sudan, lat: 19.576, lon: 37.216}
+- {nation: SDN, kind: radar, name: Sudan radar, lat: 9.785, lon: 24.33}
+- {nation: SDN, kind: silo, name: Sudan batteries, lat: 16.826, lon: 32.257}
+- {nation: SWE, kind: port, name: Karlskrona, lat: 56.16, lon: 15.59}
+- {nation: SWE, kind: air, name: Lulea, lat: 65.54, lon: 22.12}
+- {nation: SWE, kind: radar, name: Gotland, lat: 57.66, lon: 18.35}
+- {nation: SWE, kind: silo, name: Sweden batteries, lat: 63.31, lon: 17.31}
+- {nation: CHE, kind: air, name: Zurich, lat: 47.452, lon: 8.562}
+- {nation: CHE, kind: radar, name: Switzerland radar, lat: 46.23, lon: 6.241}
+- {nation: CHE, kind: silo, name: Switzerland batteries, lat: 47.025, lon: 8.472}
+- {nation: SYR, kind: port, name: Latakia, lat: 35.52, lon: 35.77}
+- {nation: SYR, kind: air, name: Palmyra, lat: 34.56, lon: 38.32}
+- {nation: SYR, kind: radar, name: Aleppo, lat: 36.18, lon: 37.22}
+- {nation: SYR, kind: silo, name: Syria batteries, lat: 34.725, lon: 38.481}
+- {nation: THA, kind: port, name: Bangkok, lat: 13.607, lon: 100.569}
+- {nation: THA, kind: air, name: U-Tapao, lat: 12.685, lon: 101.0}
+- {nation: THA, kind: radar, name: Thailand radar, lat: 19.76, lon: 100.424}
+- {nation: THA, kind: silo, name: Thailand batteries, lat: 12.917, lon: 101.462}
+- {nation: TUN, kind: port, name: Tunis, lat: 36.8, lon: 10.25}
+- {nation: TUN, kind: air, name: Habib Bourguiba, lat: 35.761, lon: 10.753}
+- {nation: TUN, kind: radar, name: Tunisia radar, lat: 30.696, lon: 9.523}
+- {nation: TUN, kind: silo, name: Tunisia batteries, lat: 34.448, lon: 9.493}
+- {nation: ARE, kind: port, name: Jebel Ali, lat: 25.02, lon: 55.05}
+- {nation: ARE, kind: air, name: Al Dhafra, lat: 24.25, lon: 54.55}
+- {nation: ARE, kind: radar, name: Fujairah, lat: 25.12, lon: 56.33}
+- {nation: ARE, kind: silo, name: United Arab Emirates batteries, lat: 24.318, lon: 54.941}
+- {nation: UZB, kind: air, name: Tashkent, lat: 41.262, lon: 69.267}
+- {nation: UZB, kind: radar, name: Uzbekistan radar, lat: 44.606, lon: 56.835}
+- {nation: UZB, kind: silo, name: Uzbekistan batteries, lat: 41.335, lon: 65.349}
+- {nation: VEN, kind: port, name: La Guaira, lat: 10.603, lon: -66.94}
+- {nation: VEN, kind: air, name: Simón Bolivar, lat: 10.597, lon: -67.006}
+- {nation: VEN, kind: radar, name: Venezuela radar, lat: 1.572, lon: -65.611}
+- {nation: VEN, kind: silo, name: Venezuela batteries, lat: 7.813, lon: -65.942}
+- {nation: VNM, kind: port, name: Cam Ranh, lat: 11.9, lon: 109.22}
+- {nation: VNM, kind: air, name: Da Nang, lat: 16.04, lon: 108.2}
+- {nation: VNM, kind: radar, name: Hai Phong, lat: 20.82, lon: 106.72}
+- {nation: VNM, kind: silo, name: Vietnam batteries, lat: 15.988, lon: 107.969}
+- {nation: YEM, kind: port, name: Aden, lat: 12.796, lon: 44.99}
+- {nation: YEM, kind: air, name: Sanaa, lat: 15.474, lon: 44.225}
+- {nation: YEM, kind: radar, name: Yemen radar, lat: 16.536, lon: 52.322}
+- {nation: YEM, kind: silo, name: Yemen batteries, lat: 15.693, lon: 46.399}
+- {nation: ALB, kind: port, name: Durres, lat: 41.308, lon: 19.453}
+- {nation: ALB, kind: air, name: Tirane Rinas, lat: 41.421, lon: 19.715}
+- {nation: ALB, kind: radar, name: Albania radar, lat: 39.82, lon: 20.182}
+- {nation: ALB, kind: silo, name: Albania batteries, lat: 41.237, lon: 19.909}
+- {nation: ARM, kind: air, name: Zvartnots, lat: 40.152, lon: 44.4}
+- {nation: ARM, kind: radar, name: Armenia radar, lat: 39.111, lon: 46.29}
+- {nation: ARM, kind: silo, name: Armenia batteries, lat: 40.103, lon: 44.691}
+- {nation: BHR, kind: port, name: Manama, lat: 26.21, lon: 50.61}
+- {nation: BHR, kind: air, name: Isa, lat: 25.92, lon: 50.59}
+- {nation: BHR, kind: radar, name: Muharraq, lat: 26.27, lon: 50.63}
+- {nation: BHR, kind: silo, name: Bahrain batteries, lat: 25.975, lon: 50.56}
+- {nation: BEN, kind: port, name: Cotonou, lat: 6.347, lon: 2.422}
+- {nation: BEN, kind: air, name: Cotonou Cadjehon, lat: 6.358, lon: 2.384}
+- {nation: BEN, kind: radar, name: Benin radar, lat: 12.031, lon: 2.825}
+- {nation: BEN, kind: silo, name: Benin batteries, lat: 8.324, lon: 2.315}
+- {nation: BOL, kind: air, name: El Alto, lat: -16.51, lon: -68.178}
+- {nation: BOL, kind: radar, name: Bolivia radar, lat: -18.365, lon: -58.518}
+- {nation: BOL, kind: silo, name: Bolivia batteries, lat: -16.362, lon: -65.583}
+- {nation: BIH, kind: port, name: Sarajevo, lat: 43.499, lon: 18.905}
+- {nation: BIH, kind: air, name: Sarajevo, lat: 43.826, lon: 18.337}
+- {nation: BIH, kind: radar, name: Bosnia and Herzegovina radar, lat: 45.074, lon: 16.039}
+- {nation: BIH, kind: silo, name: Bosnia and Herzegovina batteries, lat: 43.888, lon: 18.069}
+- {nation: BWA, kind: air, name: Sir Seretse Khama, lat: -24.558, lon: 25.924}
+- {nation: BWA, kind: radar, name: Botswana radar, lat: -18.77, lon: 21.639}
+- {nation: BWA, kind: silo, name: Botswana batteries, lat: -23.083, lon: 24.956}
+- {nation: BRN, kind: port, name: Bandar Seri Begawan, lat: 4.866, lon: 114.959}
+- {nation: BRN, kind: air, name: Brunei, lat: 4.945, lon: 114.933}
+- {nation: BRN, kind: radar, name: Brunei radar, lat: 4.078, lon: 114.588}
+- {nation: BRN, kind: silo, name: Brunei batteries, lat: 4.674, lon: 114.623}
+- {nation: BFA, kind: air, name: Ouagadougou, lat: 12.354, lon: -1.514}
+- {nation: BFA, kind: radar, name: Burkina Faso radar, lat: 10.537, lon: -4.965}
+- {nation: BFA, kind: silo, name: Burkina Faso batteries, lat: 12.266, lon: -1.312}
+- {nation: BDI, kind: air, name: Bujumbura, lat: -3.322, lon: 29.321}
+- {nation: BDI, kind: radar, name: Burundi radar, lat: -3.184, lon: 30.719}
+- {nation: BDI, kind: silo, name: Burundi batteries, lat: -3.364, lon: 29.719}
+- {nation: KHM, kind: port, name: Sihanoukville, lat: 10.64, lon: 103.5}
+- {nation: KHM, kind: air, name: Pochentong, lat: 11.553, lon: 104.845}
+- {nation: KHM, kind: radar, name: Cambodia radar, lat: 14.466, lon: 107.207}
+- {nation: KHM, kind: silo, name: Cambodia batteries, lat: 12.223, lon: 105.017}
+- {nation: CMR, kind: port, name: Douala, lat: 4.055, lon: 9.686}
+- {nation: CMR, kind: air, name: Yaoundé Nsimalen, lat: 3.715, lon: 11.548}
+- {nation: CMR, kind: radar, name: Cameroon radar, lat: 11.963, lon: 14.332}
+- {nation: CMR, kind: silo, name: Cameroon batteries, lat: 6.153, lon: 12.923}
+- {nation: CAF, kind: air, name: Bangui M'Poko, lat: 4.399, lon: 18.524}
+- {nation: CAF, kind: radar, name: Central African Republic radar, lat: 5.709, lon: 26.427}
+- {nation: CAF, kind: silo, name: Central African Republic batteries, lat: 5.876, lon: 19.93}
+- {nation: TCD, kind: air, name: Ndjamena, lat: 12.13, lon: 15.033}
+- {nation: TCD, kind: radar, name: Chad radar, lat: 18.383, lon: 23.342}
+- {nation: TCD, kind: silo, name: Chad batteries, lat: 14.339, lon: 17.371}
+- {nation: COG, kind: port, name: Pointe Noire, lat: -4.784, lon: 11.827}
+- {nation: COG, kind: air, name: Brazzaville, lat: -4.237, lon: 15.303}
+- {nation: COG, kind: radar, name: Congo radar, lat: 2.959, lon: 18.217}
+- {nation: COG, kind: silo, name: Congo batteries, lat: -1.848, lon: 15.813}
+- {nation: CRI, kind: port, name: Puntarenas, lat: 9.982, lon: -84.804}
+- {nation: CRI, kind: air, name: Nacional Tobías Bolaños, lat: 9.958, lon: -84.139}
+- {nation: CRI, kind: radar, name: Costa Rica radar, lat: 8.327, lon: -83.043}
+- {nation: CRI, kind: silo, name: Costa Rica batteries, lat: 9.733, lon: -83.802}
+- {nation: HRV, kind: port, name: Dubrovnik, lat: 42.66, lon: 18.076}
+- {nation: HRV, kind: air, name: Zagreb, lat: 45.733, lon: 16.062}
+- {nation: HRV, kind: radar, name: Croatia radar, lat: 43.215, lon: 17.489}
+- {nation: HRV, kind: silo, name: Croatia batteries, lat: 45.075, lon: 15.568}
+- {nation: CYP, kind: port, name: Limassol, lat: 34.65, lon: 33.02}
+- {nation: CYP, kind: air, name: Paphos, lat: 34.72, lon: 32.48}
+- {nation: CYP, kind: radar, name: Larnaca, lat: 34.87, lon: 33.62}
+- {nation: CYP, kind: silo, name: Cyprus batteries, lat: 34.843, lon: 32.813}
+- {nation: CIV, kind: port, name: Abidjan, lat: 5.283, lon: -4.021}
+- {nation: CIV, kind: air, name: Abidjan Port Bouet, lat: 5.254, lon: -3.932}
+- {nation: CIV, kind: radar, name: Côte d'Ivoire radar, lat: 10.06, lon: -7.464}
+- {nation: CIV, kind: silo, name: Côte d'Ivoire batteries, lat: 6.764, lon: -5.106}
+- {nation: DJI, kind: port, name: Djibouti, lat: 11.6, lon: 43.14}
+- {nation: DJI, kind: air, name: Ambouli, lat: 11.55, lon: 43.16}
+- {nation: DJI, kind: radar, name: Obock, lat: 11.97, lon: 43.29}
+- {nation: DJI, kind: silo, name: Djibouti batteries, lat: 11.73, lon: 42.718}
+- {nation: DOM, kind: port, name: Santo Domingo, lat: 18.475, lon: -69.876}
+- {nation: DOM, kind: air, name: De Las Américas, lat: 18.43, lon: -69.676}
+- {nation: DOM, kind: radar, name: Dominican Republic radar, lat: 19.693, lon: -71.609}
+- {nation: DOM, kind: silo, name: Dominican Republic batteries, lat: 18.661, lon: -69.976}
+- {nation: ECU, kind: port, name: Guayaquil, lat: -2.284, lon: -79.902}
+- {nation: ECU, kind: air, name: Eloy Alfaro, lat: -0.95, lon: -80.683}
+- {nation: ECU, kind: radar, name: Ecuador radar, lat: -0.786, lon: -75.66}
+- {nation: ECU, kind: silo, name: Ecuador batteries, lat: -1.509, lon: -79.082}
+- {nation: SLV, kind: port, name: San Salvador, lat: 13.474, lon: -89.26}
+- {nation: SLV, kind: air, name: El Salvador, lat: 13.445, lon: -89.057}
+- {nation: SLV, kind: radar, name: El Salvador radar, lat: 13.793, lon: -87.852}
+- {nation: SLV, kind: silo, name: El Salvador batteries, lat: 13.686, lon: -88.96}
+- {nation: GNQ, kind: port, name: Bata, lat: 1.824, lon: 9.738}
+- {nation: GNQ, kind: air, name: Malabo, lat: 3.77, lon: 8.803}
+- {nation: GNQ, kind: radar, name: Equatorial Guinea radar, lat: 1.068, lon: 10.968}
+- {nation: GNQ, kind: silo, name: Equatorial Guinea batteries, lat: 1.631, lon: 10.474}
+- {nation: ERI, kind: port, name: Massawa, lat: 15.61, lon: 39.46}
+- {nation: ERI, kind: air, name: Yohannes Iv, lat: 15.294, lon: 38.906}
+- {nation: ERI, kind: radar, name: Eritrea radar, lat: 13.032, lon: 42.61}
+- {nation: ERI, kind: silo, name: Eritrea batteries, lat: 15.219, lon: 38.358}
+- {nation: EST, kind: port, name: Tallinn, lat: 59.46, lon: 24.691}
+- {nation: EST, kind: air, name: Ulemiste, lat: 59.417, lon: 24.799}
+- {nation: EST, kind: radar, name: Estonia radar, lat: 57.69, lon: 27.155}
+- {nation: EST, kind: silo, name: Estonia batteries, lat: 58.864, lon: 25.262}
+- {nation: GAB, kind: port, name: Libreville, lat: 0.401, lon: 9.434}
+- {nation: GAB, kind: air, name: Libreville Leon M'ba, lat: 0.457, lon: 9.41}
+- {nation: GAB, kind: radar, name: Gabon radar, lat: -2.182, lon: 13.855}
+- {nation: GAB, kind: silo, name: Gabon batteries, lat: -0.391, lon: 10.959}
+- {nation: GEO, kind: port, name: Batumi, lat: 41.649, lon: 41.651}
+- {nation: GEO, kind: air, name: Tbilisi, lat: 41.669, lon: 44.965}
+- {nation: GEO, kind: radar, name: Georgia radar, lat: 43.407, lon: 40.565}
+- {nation: GEO, kind: silo, name: Georgia batteries, lat: 42.081, lon: 44.08}
+- {nation: GHA, kind: port, name: Takoradi, lat: 4.884, lon: -1.738}
+- {nation: GHA, kind: air, name: Kotoka, lat: 5.607, lon: -0.171}
+- {nation: GHA, kind: radar, name: Ghana radar, lat: 10.622, lon: -2.547}
+- {nation: GHA, kind: silo, name: Ghana batteries, lat: 7.17, lon: -0.775}
+- {nation: GTM, kind: port, name: San Jose, lat: 13.916, lon: -90.841}
+- {nation: GTM, kind: air, name: La Aurora, lat: 14.588, lon: -90.53}
+- {nation: GTM, kind: radar, name: Guatemala radar, lat: 17.561, lon: -90.078}
+- {nation: GTM, kind: silo, name: Guatemala batteries, lat: 15.379, lon: -90.368}
+- {nation: GIN, kind: port, name: Conakry, lat: 9.516, lon: -13.71}
+- {nation: GIN, kind: air, name: Conakry, lat: 9.574, lon: -13.621}
+- {nation: GIN, kind: radar, name: Guinea radar, lat: 8.659, lon: -8.074}
+- {nation: GIN, kind: silo, name: Guinea batteries, lat: 9.813, lon: -10.991}
+- {nation: GUY, kind: port, name: Georgetown, lat: 6.819, lon: -58.167}
+- {nation: GUY, kind: air, name: Cheddi Jagan, lat: 6.499, lon: -58.254}
+- {nation: GUY, kind: radar, name: Guyana radar, lat: 1.684, lon: -58.92}
+- {nation: GUY, kind: silo, name: Guyana batteries, lat: 5.408, lon: -58.722}
+- {nation: HTI, kind: port, name: Port-au-Prince, lat: 18.566, lon: -72.34}
+- {nation: HTI, kind: air, name: Mais Gate, lat: 18.576, lon: -72.294}
+- {nation: HTI, kind: radar, name: Haiti radar, lat: 18.49, lon: -74.272}
+- {nation: HTI, kind: silo, name: Haiti batteries, lat: 18.847, lon: -72.287}
+- {nation: HND, kind: port, name: Puerto Cortes, lat: 15.833, lon: -87.94}
+- {nation: HND, kind: air, name: Toncontin, lat: 14.06, lon: -87.219}
+- {nation: HND, kind: radar, name: Honduras radar, lat: 14.963, lon: -83.669}
+- {nation: HND, kind: silo, name: Honduras batteries, lat: 14.356, lon: -87.227}
+- {nation: ISL, kind: port, name: Reykjavik, lat: 64.15, lon: -21.94}
+- {nation: ISL, kind: air, name: Keflavik, lat: 63.98, lon: -22.61}
+- {nation: ISL, kind: radar, name: Stokksnes, lat: 64.24, lon: -14.96}
+- {nation: ISL, kind: silo, name: Iceland batteries, lat: 64.636, lon: -19.848}
+- {nation: IRL, kind: port, name: Dublin, lat: 53.344, lon: -6.206}
+- {nation: IRL, kind: air, name: Dublin, lat: 53.427, lon: -6.244}
+- {nation: IRL, kind: radar, name: Ireland radar, lat: 51.821, lon: -9.83}
+- {nation: IRL, kind: silo, name: Ireland batteries, lat: 53.42, lon: -7.387}
+- {nation: JAM, kind: port, name: Montego Bay, lat: 18.468, lon: -77.935}
+- {nation: JAM, kind: air, name: Norman Manley, lat: 17.938, lon: -76.779}
+- {nation: JAM, kind: radar, name: Jamaica radar, lat: 18.321, lon: -78.221}
+- {nation: JAM, kind: silo, name: Jamaica batteries, lat: 18.059, lon: -77.043}
+- {nation: XKX, kind: air, name: Pristina, lat: 42.585, lon: 21.03}
+- {nation: XKX, kind: radar, name: Kosovo radar, lat: 41.941, lon: 20.624}
+- {nation: XKX, kind: silo, name: Kosovo batteries, lat: 42.565, lon: 20.941}
+- {nation: KGZ, kind: air, name: Vasilyevka, lat: 43.055, lon: 74.469}
+- {nation: KGZ, kind: radar, name: Kyrgyzstan radar, lat: 39.76, lon: 69.964}
+- {nation: KGZ, kind: silo, name: Kyrgyzstan batteries, lat: 41.835, lon: 74.869}
+- {nation: LAO, kind: air, name: Vientiane, lat: 17.975, lon: 102.568}
+- {nation: LAO, kind: radar, name: Laos radar, lat: 15.294, lon: 107.084}
+- {nation: LAO, kind: silo, name: Laos batteries, lat: 18.206, lon: 104.684}
+- {nation: LVA, kind: port, name: Riga, lat: 57.008, lon: 24.088}
+- {nation: LVA, kind: air, name: Riga, lat: 56.922, lon: 23.979}
+- {nation: LVA, kind: radar, name: Latvia radar, lat: 56.264, lon: 27.786}
+- {nation: LVA, kind: silo, name: Latvia batteries, lat: 56.886, lon: 24.249}
+- {nation: LBN, kind: port, name: Beirut, lat: 33.905, lon: 35.519}
+- {nation: LBN, kind: air, name: Beirut, lat: 33.825, lon: 35.493}
+- {nation: LBN, kind: radar, name: Lebanon radar, lat: 34.519, lon: 36.354}
+- {nation: LBN, kind: silo, name: Lebanon batteries, lat: 33.855, lon: 35.769}
+- {nation: LBR, kind: port, name: Monrovia, lat: 6.346, lon: -10.794}
+- {nation: LBR, kind: air, name: Roberts, lat: 6.242, lon: -10.353}
+- {nation: LBR, kind: radar, name: Liberia radar, lat: 4.644, lon: -7.787}
+- {nation: LBR, kind: silo, name: Liberia batteries, lat: 6.384, lon: -9.908}
+- {nation: LTU, kind: port, name: Klaipeda, lat: 55.687, lon: 21.134}
+- {nation: LTU, kind: air, name: Vilnius, lat: 54.643, lon: 25.281}
+- {nation: LTU, kind: radar, name: Lithuania radar, lat: 55.952, lon: 21.399}
+- {nation: LTU, kind: silo, name: Lithuania batteries, lat: 54.996, lon: 24.525}
+- {nation: LUX, kind: air, name: Luxembourg-Findel, lat: 49.634, lon: 6.216}
+- {nation: LUX, kind: radar, name: Luxembourg radar, lat: 50.119, lon: 5.994}
+- {nation: LUX, kind: silo, name: Luxembourg batteries, lat: 49.749, lon: 6.116}
+- {nation: MDG, kind: port, name: Toamasina, lat: -18.157, lon: 49.422}
+- {nation: MDG, kind: air, name: Antananarivo Ivato, lat: -18.799, lon: 47.475}
+- {nation: MDG, kind: radar, name: Madagascar radar, lat: -24.509, lon: 44.62}
+- {nation: MDG, kind: silo, name: Madagascar batteries, lat: -18.779, lon: 46.977}
+- {nation: MWI, kind: air, name: Kamuzu, lat: -13.789, lon: 33.783}
+- {nation: MWI, kind: radar, name: Malawi radar, lat: -9.929, lon: 33.091}
+- {nation: MWI, kind: silo, name: Malawi batteries, lat: -13.446, lon: 33.752}
+- {nation: MLI, kind: air, name: Bamako Sénou, lat: 12.539, lon: -7.947}
+- {nation: MLI, kind: radar, name: Mali radar, lat: 18.843, lon: 2.845}
+- {nation: MLI, kind: silo, name: Mali batteries, lat: 15.917, lon: -3.152}
+- {nation: MRT, kind: port, name: Nouakchott, lat: 18.035, lon: -16.021}
+- {nation: MRT, kind: air, name: Nouakchott, lat: 18.098, lon: -15.952}
+- {nation: MRT, kind: radar, name: Mauritania radar, lat: 24.803, lon: -6.095}
+- {nation: MRT, kind: silo, name: Mauritania batteries, lat: 20.04, lon: -12.972}
+- {nation: MDA, kind: air, name: Kishinev S.E, lat: 46.934, lon: 28.936}
+- {nation: MDA, kind: radar, name: Moldova radar, lat: 48.131, lon: 26.839}
+- {nation: MDA, kind: silo, name: Moldova batteries, lat: 46.96, lon: 28.861}
+- {nation: MNG, kind: air, name: Ulaanbaatar, lat: 47.84, lon: 106.77}
+- {nation: MNG, kind: radar, name: Erdenet, lat: 49.03, lon: 104.08}
+- {nation: MNG, kind: silo, name: Mongolia batteries, lat: 47.186, lon: 105.862}
+- {nation: MNE, kind: port, name: Podgorica, lat: 42.368, lon: 19.412}
+- {nation: MNE, kind: air, name: Podgorica, lat: 42.368, lon: 19.247}
+- {nation: MNE, kind: radar, name: Montenegro radar, lat: 43.456, lon: 19.029}
+- {nation: MNE, kind: silo, name: Montenegro batteries, lat: 42.59, lon: 19.275}
+- {nation: MOZ, kind: port, name: Maputo, lat: -25.973, lon: 32.557}
+- {nation: MOZ, kind: air, name: Maputo, lat: -25.924, lon: 32.574}
+- {nation: MOZ, kind: radar, name: Mozambique radar, lat: -11.462, lon: 40.034}
+- {nation: MOZ, kind: silo, name: Mozambique batteries, lat: -21.066, lon: 33.972}
+- {nation: NAM, kind: port, name: Luderitz, lat: -26.638, lon: 15.154}
+- {nation: NAM, kind: air, name: Windhoek Hosea Kutako, lat: -22.487, lon: 17.463}
+- {nation: NAM, kind: radar, name: Namibia radar, lat: -18.303, lon: 24.288}
+- {nation: NAM, kind: silo, name: Namibia batteries, lat: -22.801, lon: 17.31}
+- {nation: NPL, kind: air, name: Tribhuvan, lat: 27.7, lon: 85.357}
+- {nation: NPL, kind: radar, name: Nepal radar, lat: 28.82, lon: 80.497}
+- {nation: NPL, kind: silo, name: Nepal batteries, lat: 28.151, lon: 83.854}
+- {nation: NIC, kind: port, name: Corinto, lat: 12.482, lon: -87.169}
+- {nation: NIC, kind: air, name: Augusto Cesar Sandino, lat: 12.145, lon: -86.171}
+- {nation: NIC, kind: radar, name: Nicaragua radar, lat: 14.73, lon: -83.365}
+- {nation: NIC, kind: silo, name: Nicaragua batteries, lat: 12.612, lon: -85.762}
+- {nation: NER, kind: air, name: Niamey, lat: 13.477, lon: 2.177}
+- {nation: NER, kind: radar, name: Niger radar, lat: 21.885, lon: 14.393}
+- {nation: NER, kind: silo, name: Niger batteries, lat: 16.228, lon: 7.315}
+- {nation: MKD, kind: air, name: Skopje, lat: 41.956, lon: 21.628}
+- {nation: MKD, kind: radar, name: North Macedonia radar, lat: 40.983, lon: 20.892}
+- {nation: MKD, kind: silo, name: North Macedonia batteries, lat: 41.722, lon: 21.697}
+- {nation: PSE, kind: port, name: Ramallah, lat: 31.881, lon: 35.212}
+- {nation: PSE, kind: air, name: Ben Gurion, lat: 32.001, lon: 34.871}
+- {nation: PSE, kind: radar, name: Palestine radar, lat: 32.318, lon: 35.528}
+- {nation: PSE, kind: silo, name: Palestine batteries, lat: 31.962, lon: 35.141}
+- {nation: PAN, kind: port, name: Colon, lat: 9.373, lon: -79.885}
+- {nation: PAN, kind: air, name: Tocumen, lat: 9.067, lon: -79.387}
+- {nation: PAN, kind: radar, name: Panama radar, lat: 8.084, lon: -82.545}
+- {nation: PAN, kind: silo, name: Panama batteries, lat: 8.634, lon: -80.774}
+- {nation: PNG, kind: port, name: Port Moresby, lat: -9.467, lon: 147.151}
+- {nation: PNG, kind: air, name: Port Moresby, lat: -9.439, lon: 147.211}
+- {nation: PNG, kind: radar, name: Papua New Guinea radar, lat: -3.082, lon: 141.367}
+- {nation: PNG, kind: silo, name: Papua New Guinea batteries, lat: -7.573, lon: 145.312}
+- {nation: PRY, kind: air, name: Silvio Pettirossi, lat: -25.242, lon: -57.514}
+- {nation: PRY, kind: radar, name: Paraguay radar, lat: -20.259, lon: -61.424}
+- {nation: PRY, kind: silo, name: Paraguay batteries, lat: -24.04, lon: -58.153}
+- {nation: RWA, kind: air, name: Kigali, lat: -1.964, lon: 30.135}
+- {nation: RWA, kind: radar, name: Rwanda radar, lat: -2.581, lon: 29.021}
+- {nation: RWA, kind: silo, name: Rwanda batteries, lat: -1.953, lon: 30.032}
+- {nation: SEN, kind: port, name: Dakar, lat: 14.682, lon: -17.425}
+- {nation: SEN, kind: air, name: Léopold Sedar Senghor, lat: 14.746, lon: -17.49}
+- {nation: SEN, kind: radar, name: Senegal radar, lat: 12.747, lon: -11.79}
+- {nation: SEN, kind: silo, name: Senegal batteries, lat: 14.574, lon: -15.602}
+- {nation: SLE, kind: port, name: Freetown, lat: 8.494, lon: -13.208}
+- {nation: SLE, kind: air, name: Freetown Lungi, lat: 8.615, lon: -13.2}
+- {nation: SLE, kind: radar, name: Sierra Leone radar, lat: 8.495, lon: -10.463}
+- {nation: SLE, kind: silo, name: Sierra Leone batteries, lat: 8.512, lon: -12.327}
+- {nation: SVN, kind: port, name: Koper, lat: 45.55, lon: 13.73}
+- {nation: SVN, kind: air, name: Ljubljana, lat: 46.231, lon: 14.455}
+- {nation: SVN, kind: radar, name: Slovenia radar, lat: 46.493, lon: 16.298}
+- {nation: SVN, kind: silo, name: Slovenia batteries, lat: 46.177, lon: 14.562}
+- {nation: SOM, kind: port, name: Mogadishu, lat: 2.03, lon: 45.34}
+- {nation: SOM, kind: air, name: Mogadishu, lat: 2.01, lon: 45.3}
+- {nation: SOM, kind: radar, name: Bosaso, lat: 11.28, lon: 49.15}
+- {nation: SOM, kind: silo, name: Somalia batteries, lat: 4.089, lon: 46.271}
+- {nation: SSD, kind: air, name: Yei, lat: 4.11, lon: 30.7}
+- {nation: SSD, kind: radar, name: South Sudan radar, lat: 11.573, lon: 32.435}
+- {nation: SSD, kind: silo, name: South Sudan batteries, lat: 6.609, lon: 29.645}
+- {nation: SUR, kind: port, name: Paramaribo, lat: 5.82, lon: -55.139}
+- {nation: SUR, kind: air, name: Pengel, lat: 5.456, lon: -55.2}
+- {nation: SUR, kind: radar, name: Suriname radar, lat: 2.246, lon: -56.461}
+- {nation: SUR, kind: silo, name: Suriname batteries, lat: 4.436, lon: -55.812}
+- {nation: TJK, kind: air, name: Dushanbe, lat: 38.58, lon: 68.794}
+- {nation: TJK, kind: radar, name: Tajikistan radar, lat: 37.516, lon: 74.603}
+- {nation: TJK, kind: silo, name: Tajikistan batteries, lat: 38.767, lon: 70.217}
+- {nation: TZA, kind: port, name: Dar es Salaam, lat: -6.834, lon: 39.293}
+- {nation: TZA, kind: air, name: Zanzibar, lat: -6.219, lon: 39.222}
+- {nation: TZA, kind: radar, name: Tanzania radar, lat: -1.728, lon: 30.977}
+- {nation: TZA, kind: silo, name: Tanzania batteries, lat: -6.309, lon: 35.88}
+- {nation: TGO, kind: port, name: Lome, lat: 6.139, lon: 1.285}
+- {nation: TGO, kind: air, name: Lomé Tokoin, lat: 6.167, lon: 1.251}
+- {nation: TGO, kind: radar, name: Togo radar, lat: 10.822, lon: -0.031}
+- {nation: TGO, kind: silo, name: Togo batteries, lat: 7.812, lon: 1.094}
+- {nation: TTO, kind: port, name: Point Lisas, lat: 10.388, lon: -61.49}
+- {nation: TTO, kind: air, name: Port-of-Spain, lat: 10.672, lon: -61.497}
+- {nation: TTO, kind: radar, name: Trinidad and Tobago radar, lat: 10.794, lon: -60.99}
+- {nation: TTO, kind: silo, name: Trinidad and Tobago batteries, lat: 10.517, lon: -61.339}
+- {nation: TKM, kind: air, name: Ashkhabad Northwest, lat: 37.985, lon: 58.364}
+- {nation: TKM, kind: radar, name: Turkmenistan radar, lat: 37.908, lon: 65.658}
+- {nation: TKM, kind: silo, name: Turkmenistan batteries, lat: 38.639, lon: 58.798}
+- {nation: UGA, kind: air, name: Entebbe, lat: 0.045, lon: 32.443}
+- {nation: UGA, kind: radar, name: Uganda radar, lat: 3.795, lon: 33.713}
+- {nation: UGA, kind: silo, name: Uganda batteries, lat: 0.935, lon: 32.604}
+- {nation: URY, kind: port, name: Montevideo, lat: -34.901, lon: -56.204}
+- {nation: URY, kind: air, name: Carrasco, lat: -34.841, lon: -56.027}
+- {nation: URY, kind: radar, name: Uruguay radar, lat: -30.422, lon: -56.86}
+- {nation: URY, kind: silo, name: Uruguay batteries, lat: -33.298, lon: -55.888}
+- {nation: ZMB, kind: air, name: Lusaka, lat: -15.327, lon: 28.446}
+- {nation: ZMB, kind: radar, name: Zambia radar, lat: -13.057, lon: 22.785}
+- {nation: ZMB, kind: silo, name: Zambia batteries, lat: -13.859, lon: 26.425}
+- {nation: ZWE, kind: air, name: Harare, lat: -17.923, lon: 31.101}
+- {nation: ZWE, kind: radar, name: Zimbabwe radar, lat: -17.939, lon: 25.811}
+- {nation: ZWE, kind: silo, name: Zimbabwe batteries, lat: -18.646, lon: 29.919}
+- {nation: AND, kind: air, name: Andorra, lat: 42.52, lon: 1.536}
+- {nation: AND, kind: radar, name: Andorra radar, lat: 42.561, lon: 1.741}
+- {nation: AND, kind: silo, name: Andorra batteries, lat: 42.531, lon: 1.553}
+- {nation: ATG, kind: port, name: Plymouth, lat: 16.703, lon: -62.22}
+- {nation: ATG, kind: air, name: V.C. Bird, lat: 17.14, lon: -61.792}
+- {nation: ATG, kind: radar, name: Antigua and Barbuda radar, lat: 17.0, lon: -61.743}
+- {nation: ATG, kind: silo, name: Antigua and Barbuda batteries, lat: 17.1, lon: -61.79}
+- {nation: BHS, kind: port, name: Nassau, lat: 25.077, lon: -77.321}
+- {nation: BHS, kind: air, name: Nassau, lat: 25.049, lon: -77.465}
+- {nation: BHS, kind: radar, name: Bahamas radar, lat: 24.614, lon: -78.384}
+- {nation: BHS, kind: silo, name: Bahamas batteries, lat: 26.653, lon: -78.335}
+- {nation: BRB, kind: port, name: Bridgetown, lat: 13.107, lon: -59.624}
+- {nation: BRB, kind: air, name: Grantley Adams, lat: 13.08, lon: -59.487}
+- {nation: BRB, kind: radar, name: Barbados radar, lat: 13.319, lon: -59.623}
+- {nation: BRB, kind: silo, name: Barbados batteries, lat: 13.156, lon: -59.54}
+- {nation: BLZ, kind: port, name: Belize City, lat: 17.48, lon: -88.202}
+- {nation: BLZ, kind: air, name: Philip S. W. Goldson, lat: 17.536, lon: -88.308}
+- {nation: BLZ, kind: radar, name: Belize radar, lat: 16.062, lon: -89.172}
+- {nation: BLZ, kind: silo, name: Belize batteries, lat: 17.31, lon: -88.586}
+- {nation: BTN, kind: air, name: Thimphu, lat: 27.493, lon: 89.659}
+- {nation: BTN, kind: radar, name: Bhutan radar, lat: 26.952, lon: 91.873}
+- {nation: BTN, kind: silo, name: Bhutan batteries, lat: 27.514, lon: 90.083}
+- {nation: CPV, kind: port, name: Praia, lat: 14.945, lon: -23.503}
+- {nation: CPV, kind: air, name: Praia, lat: 14.945, lon: -23.486}
+- {nation: CPV, kind: radar, name: Cabo Verde radar, lat: 15.284, lon: -23.762}
+- {nation: CPV, kind: silo, name: Cabo Verde batteries, lat: 17.062, lon: -25.18}
+- {nation: COM, kind: port, name: Moroni, lat: -11.701, lon: 43.243}
+- {nation: COM, kind: air, name: Prince Said Ibrahim, lat: -11.537, lon: 43.275}
+- {nation: COM, kind: radar, name: Comoros radar, lat: -11.895, lon: 43.457}
+- {nation: COM, kind: silo, name: Comoros batteries, lat: -12.226, lon: 44.419}
+- {nation: DMA, kind: port, name: Roseau, lat: 15.296, lon: -61.386}
+- {nation: DMA, kind: air, name: Roseau, lat: 15.321, lon: -61.367}
+- {nation: DMA, kind: radar, name: Dominica radar, lat: 15.61, lon: -61.456}
+- {nation: DMA, kind: silo, name: Dominica batteries, lat: 15.391, lon: -61.353}
+- {nation: SWZ, kind: air, name: Mbabane, lat: -26.297, lon: 31.153}
+- {nation: SWZ, kind: radar, name: Eswatini radar, lat: -27.226, lon: 31.91}
+- {nation: SWZ, kind: silo, name: Eswatini batteries, lat: -26.459, lon: 31.35}
+- {nation: FJI, kind: port, name: Suva, lat: -18.133, lon: 178.421}
+- {nation: FJI, kind: air, name: Nausori, lat: -18.046, lon: 178.56}
+- {nation: FJI, kind: radar, name: Fiji radar, lat: -17.855, lon: 177.351}
+- {nation: FJI, kind: silo, name: Fiji batteries, lat: -17.877, lon: 178.177}
+- {nation: GMB, kind: port, name: Banjul, lat: 13.444, lon: -16.57}
+- {nation: GMB, kind: air, name: Yundum, lat: 13.344, lon: -16.652}
+- {nation: GMB, kind: radar, name: Gambia radar, lat: 13.492, lon: -14.058}
+- {nation: GMB, kind: silo, name: Gambia batteries, lat: 13.443, lon: -14.34}
+- {nation: GRD, kind: port, name: Saint George's, lat: 12.047, lon: -61.751}
+- {nation: GRD, kind: air, name: Point Salines, lat: 12.007, lon: -61.786}
+- {nation: GRD, kind: radar, name: Grenada radar, lat: 12.211, lon: -61.615}
+- {nation: GRD, kind: silo, name: Grenada batteries, lat: 12.085, lon: -61.714}
+- {nation: GNB, kind: port, name: Bissau, lat: 11.858, lon: -15.573}
+- {nation: GNB, kind: air, name: Osvaldo Vieira, lat: 11.889, lon: -15.651}
+- {nation: GNB, kind: radar, name: Guinea-Bissau radar, lat: 12.599, lon: -13.872}
+- {nation: GNB, kind: silo, name: Guinea-Bissau batteries, lat: 11.831, lon: -14.786}
+- {nation: KIR, kind: port, name: Tarawa, lat: 1.734, lon: -157.175}
+- {nation: KIR, kind: air, name: Bonriki, lat: 1.381, lon: 173.146}
+- {nation: KIR, kind: radar, name: Kiribati radar, lat: 1.748, lon: -157.198}
+- {nation: KIR, kind: silo, name: Kiribati batteries, lat: -5.621, lon: -155.895}
+- {nation: LSO, kind: air, name: Moshoeshoe I, lat: -29.456, lon: 27.559}
+- {nation: LSO, kind: radar, name: Lesotho radar, lat: -29.356, lon: 29.277}
+- {nation: LSO, kind: silo, name: Lesotho batteries, lat: -29.562, lon: 27.963}
+- {nation: LIE, kind: air, name: Vaduz, lat: 47.154, lon: 9.537}
+- {nation: LIE, kind: radar, name: Liechtenstein radar, lat: 47.063, lon: 9.558}
+- {nation: LIE, kind: silo, name: Liechtenstein batteries, lat: 47.156, lon: 9.536}
+- {nation: MDV, kind: port, name: Male, lat: 4.175, lon: 73.507}
+- {nation: MDV, kind: air, name: Male, lat: 4.189, lon: 73.527}
+- {nation: MDV, kind: radar, name: Maldives radar, lat: 4.185, lon: 73.44}
+- {nation: MDV, kind: silo, name: Maldives batteries, lat: 4.196, lon: 73.532}
+- {nation: MLT, kind: port, name: Marsaxlokk, lat: 35.826, lon: 14.541}
+- {nation: MLT, kind: air, name: Luqa, lat: 35.849, lon: 14.495}
+- {nation: MLT, kind: radar, name: Malta radar, lat: 35.963, lon: 14.336}
+- {nation: MLT, kind: silo, name: Malta batteries, lat: 35.88, lon: 14.457}
+- {nation: MHL, kind: port, name: Majuro, lat: 7.102, lon: 171.38}
+- {nation: MHL, kind: air, name: Marshall Islands, lat: 7.068, lon: 171.282}
+- {nation: MHL, kind: radar, name: Marshall Islands radar, lat: 7.148, lon: 171.056}
+- {nation: MHL, kind: silo, name: Marshall Islands batteries, lat: 11.157, lon: 166.867}
+- {nation: MUS, kind: port, name: Port Louis, lat: -20.148, lon: 57.49}
+- {nation: MUS, kind: air, name: Sir Seewoosagur Ramgoolam, lat: -20.432, lon: 57.677}
+- {nation: MUS, kind: radar, name: Mauritius radar, lat: -20.015, lon: 57.603}
+- {nation: MUS, kind: silo, name: Mauritius batteries, lat: -20.313, lon: 57.614}
+- {nation: FSM, kind: port, name: Yap, lat: 9.513, lon: 138.119}
+- {nation: FSM, kind: air, name: Pohnpei, lat: 6.981, lon: 158.203}
+- {nation: FSM, kind: radar, name: Micronesia radar, lat: 6.809, lon: 158.296}
+- {nation: FSM, kind: silo, name: Micronesia batteries, lat: 6.917, lon: 158.233}
+- {nation: MCO, kind: port, name: Monaco, lat: 43.732, lon: 7.421}
+- {nation: MCO, kind: air, name: Monaco, lat: 43.76, lon: 7.427}
+- {nation: MCO, kind: radar, name: Monaco radar, lat: 43.725, lon: 7.37}
+- {nation: MCO, kind: silo, name: Monaco batteries, lat: 43.748, lon: 7.411}
+- {nation: NRU, kind: port, name: Nauru, lat: -0.527, lon: 166.955}
+- {nation: NRU, kind: air, name: Nauru, lat: -0.545, lon: 166.916}
+- {nation: NRU, kind: radar, name: Nauru radar, lat: -0.501, lon: 166.953}
+- {nation: NRU, kind: silo, name: Nauru batteries, lat: -0.529, lon: 166.927}
+- {nation: PLW, kind: port, name: Melekeok, lat: 7.487, lon: 134.627}
+- {nation: PLW, kind: air, name: Roman Tmetuchl, lat: 7.364, lon: 134.533}
+- {nation: PLW, kind: radar, name: Palau radar, lat: 7.706, lon: 134.628}
+- {nation: PLW, kind: silo, name: Palau batteries, lat: 7.484, lon: 134.565}
+- {nation: KNA, kind: port, name: Basseterre, lat: 17.279, lon: -62.75}
+- {nation: KNA, kind: air, name: Robert L. Bradshaw, lat: 17.311, lon: -62.714}
+- {nation: KNA, kind: radar, name: Saint Kitts and Nevis radar, lat: 17.387, lon: -62.842}
+- {nation: KNA, kind: silo, name: Saint Kitts and Nevis batteries, lat: 17.315, lon: -62.738}
+- {nation: LCA, kind: port, name: Castries, lat: 14.01, lon: -61.011}
+- {nation: LCA, kind: air, name: Hewanorra, lat: 13.737, lon: -60.95}
+- {nation: LCA, kind: radar, name: Saint Lucia radar, lat: 14.087, lon: -60.938}
+- {nation: LCA, kind: silo, name: Saint Lucia batteries, lat: 13.854, lon: -60.968}
+- {nation: VCT, kind: port, name: Kingstown, lat: 13.169, lon: -61.243}
+- {nation: VCT, kind: air, name: Kingstown, lat: 13.168, lon: -61.192}
+- {nation: VCT, kind: radar, name: Saint Vincent and the Grenadines radar, lat: 13.366, lon: -61.188}
+- {nation: VCT, kind: silo, name: Saint Vincent and the Grenadines batteries, lat: 13.231, lon: -61.195}
+- {nation: WSM, kind: port, name: Apia, lat: -13.828, lon: -171.758}
+- {nation: WSM, kind: air, name: Faleolo, lat: -13.833, lon: -171.997}
+- {nation: WSM, kind: radar, name: Samoa radar, lat: -13.534, lon: -172.741}
+- {nation: WSM, kind: silo, name: Samoa batteries, lat: -13.701, lon: -172.286}
+- {nation: SMR, kind: air, name: San Marino, lat: 43.956, lon: 12.462}
+- {nation: SMR, kind: radar, name: San Marino radar, lat: 43.907, lon: 12.405}
+- {nation: SMR, kind: silo, name: San Marino batteries, lat: 43.941, lon: 12.446}
+- {nation: SYC, kind: port, name: Victoria, lat: -4.618, lon: 55.459}
+- {nation: SYC, kind: air, name: Seychelles, lat: -4.671, lon: 55.512}
+- {nation: SYC, kind: radar, name: Seychelles radar, lat: -4.647, lon: 55.378}
+- {nation: SYC, kind: silo, name: Seychelles batteries, lat: -9.342, lon: 46.35}
+- {nation: SLB, kind: port, name: Viru Harbour, lat: -8.5, lon: 157.726}
+- {nation: SLB, kind: air, name: Honiara, lat: -9.428, lon: 160.046}
+- {nation: SLB, kind: radar, name: Solomon Islands radar, lat: -9.812, lon: 160.748}
+- {nation: SLB, kind: silo, name: Solomon Islands batteries, lat: -9.535, lon: 160.114}
+- {nation: STP, kind: port, name: São Tomé, lat: 0.341, lon: 6.744}
+- {nation: STP, kind: air, name: São Tomé Salazar, lat: 0.375, lon: 6.713}
+- {nation: STP, kind: radar, name: São Tomé and Príncipe radar, lat: 0.049, lon: 6.536}
+- {nation: STP, kind: silo, name: São Tomé and Príncipe batteries, lat: 0.269, lon: 6.638}
+- {nation: TLS, kind: port, name: Dili, lat: -8.547, lon: 125.583}
+- {nation: TLS, kind: air, name: Presidente Nicolau Lobato, lat: -8.549, lon: 125.525}
+- {nation: TLS, kind: radar, name: Timor-Leste radar, lat: -8.462, lon: 127.148}
+- {nation: TLS, kind: silo, name: Timor-Leste batteries, lat: -8.77, lon: 125.684}
+- {nation: TON, kind: port, name: Nuku'alofa, lat: -21.138, lon: -175.217}
+- {nation: TON, kind: air, name: Fua'amotu, lat: -21.249, lon: -175.136}
+- {nation: TON, kind: radar, name: Tonga radar, lat: -21.099, lon: -175.337}
+- {nation: TON, kind: silo, name: Tonga batteries, lat: -21.194, lon: -175.234}
+- {nation: TUV, kind: port, name: Funafuti, lat: -8.517, lon: 179.217}
+- {nation: TUV, kind: air, name: Funafuti, lat: -8.525, lon: 179.195}
+- {nation: TUV, kind: radar, name: Tuvalu radar, lat: -8.466, lon: 179.2}
+- {nation: TUV, kind: silo, name: Tuvalu batteries, lat: -7.48, lon: 178.684}
+- {nation: VUT, kind: port, name: Port Vila, lat: -17.747, lon: 168.306}
+- {nation: VUT, kind: air, name: Bauerfield, lat: -17.702, lon: 168.32}
+- {nation: VUT, kind: radar, name: Vanuatu radar, lat: -14.698, lon: 166.629}
+- {nation: VUT, kind: silo, name: Vanuatu batteries, lat: -17.684, lon: 168.343}
+- {nation: VAT, kind: air, name: Vatican City, lat: 41.923, lon: 12.473}
+- {nation: VAT, kind: radar, name: Vatican City radar, lat: 41.903, lon: 12.453}
+- {nation: VAT, kind: silo, name: Vatican City batteries, lat: 41.903, lon: 12.453}

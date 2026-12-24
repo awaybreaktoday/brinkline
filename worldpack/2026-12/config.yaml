@@ -1,0 +1,33 @@
+# Balance settings. Every change here must pass `brinkline sims` before it ships.
+config:
+  # friendships
+  pivots_per_match: 8
+  crises_per_match: 8
+  bystander_pct: 30        # share of a blow that onlookers feel
+  bystander_cap: 12        # points
+  fade_minor_h: 48
+  fade_major_h: 240
+  band_margin: 6
+  pivot_h: 36
+  pivot_warning_h: 20      # hours after the rumour when the embassy goes quiet
+  pivot_inherit_pct: 75    # share of the new partner's friends and enemies
+  pivot_max_shift: 85      # most a single pair can move in one pivot
+  pivot_save_points: 14    # goodwill that talks a wavering country round
+  # clock, in real seconds unless noted
+  match_days: 14
+  crisis_s_per_player: 240
+  crisis_s_world: 300
+  # nuclear
+  midnight_per_detonation_x10: 25
+  first_use_drop: 40
+  plume_h: 48
+  # defence
+  intercept_pct: 60
+  shots_per_missile: 2
+  # economy per tier, 1..5
+  budget_start: [620, 330, 210, 130, 90]
+  budget_day: [96, 52, 32, 22, 16]
+  interceptors: [36, 20, 11, 6, 4]
+  will_start: 60
+  will_day_x10: 60
+  live_wars_start_paused: true

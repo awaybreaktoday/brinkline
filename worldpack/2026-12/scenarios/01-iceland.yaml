@@ -1,0 +1,83 @@
+# The first match. Teaches the ledger, leases, sonar and bluffing with six units.
+id: iceland
+title: One good harbour
+kind: tutorial
+nation: ISL
+minutes: 12
+hours: 110
+seed: 41
+blurb: Six units, one port, and three large countries that all want it.
+brief:
+  - You run Iceland. You own six units and one harbour.
+  - Every submarine going from the Arctic to the Atlantic has to pass you.
+  - Britain, America and Russia have all noticed.
+look: [64.5, -20.0]
+ai: false
+start:
+  - budget: {nation: ISL, amount: 60}
+  - will: {nation: ISL, amount: 45}
+  - score: {between: [ISL, GBR], score: 41}
+  - score: {between: [ISL, USA], score: 58}
+  - score: {between: [ISL, RUS], score: -18}
+  - score: {between: [ISL, NOR], score: 66}
+  - leader: {nation: GBR, caution: 6, loyalty: 6, greed: 4, pride: 5, honesty: 7, patience: 6}
+  - leader: {nation: USA, caution: 5, loyalty: 5, greed: 3, pride: 6, honesty: 5, patience: 4}
+  - leader: {nation: RUS, caution: 8, loyalty: 3, greed: 6, pride: 4, honesty: 2, patience: 5}
+  - place: {nation: ISL, class: ship, no: 1, at: [63.6, -23.8]}
+steps:
+  - text: Britain is a friend, but not a close one. Click the United Kingdom to see why.
+    hint: Every score is a list of reasons. Good ones fade, betrayals do not.
+    look: [57.0, -8.0]
+    show: nation:GBR
+    done: {ordered: look}
+    then:
+      - ask: {kind: aid, from: GBR, amount: 15, hours: 30}
+      - alert: {title: Aid request, text: "London is asking a small favour. It will remember the answer", tone: blue, nation: GBR}
+  - text: Britain asks for 15 Budget after a storm. Answer the request.
+    hint: Yes, no or silence all go into the ledger. Silence costs the most.
+    show: prompts
+    done: {all: [{after: {minutes: 5}}, {settled: aid}]}
+    then:
+      - ask: {kind: lease_bid, from: USA, amount: 12, hours: 40}
+  - text: America wants to rent your harbour for 12 Budget a day.
+    hint: A lease is income and a friend. It also makes you part of somebody's plans.
+    look: [64.1, -21.9]
+    show: prompts
+    done: {all: [{after: {minutes: 5}}, {settled: lease_bid}]}
+    then:
+      - ask: {kind: lease_bid, from: RUS, amount: 20, hours: 30}
+      - alert: {title: A second bid, text: "Moscow heard. It offers 20 a day for the same quay", tone: orange, nation: RUS}
+  - text: Now Russia offers more for the same quay. You may take both, one or neither.
+    hint: Rent one port to two rivals and somebody will find out. Leasing in secret only makes it later.
+    show: prompts
+    done: {all: [{after: {minutes: 5}}, {settled: lease_bid}]}
+    then:
+      - place: {nation: RUS, class: sub, no: 5, at: [67.3, -17.2], to: [61.5, -27.5], knots: 12, deep: true}
+  - text: Something is coming through the Denmark Strait. Watch the sonar line for a contact.
+    hint: A contact starts as a ghost. More sensors and more time turn it into a name.
+    look: [66.3, -24.0]
+    show: contacts
+    done: {contact: {confidence: 30}}
+    then:
+      - alert: {title: Sonar, text: "That is a submarine. Send your ship to listen more closely", tone: red}
+  - text: Select your ship group, then right-click the contact and choose Follow. When you are close, ping.
+    hint: Pinging finds everything within 45 km. It also tells them where you are.
+    look: [65.8, -25.5]
+    show: contacts
+    done: {any: [{contact: {confidence: 60}}, {ordered: ping}, {after: {minutes: 1500}}]}
+    then:
+      - ask: {kind: ultimatum, from: RUS, amount: 0, hours: 24}
+      - alert: {title: Ultimatum, text: "Moscow says your ship is a provocation. Pull it back or else", tone: red, nation: RUS}
+  - text: Russia demands you withdraw. This leader is cautious. Is it a bluff?
+    hint: Click Russia to see what your people think of its leader. A leader who folds is remembered as one.
+    show: nation:RUS
+    done: {all: [{after: {minutes: 3}}, {settled: ultimatum}]}
+    then:
+      - alert: {title: The hotline, text: "Whatever you did, somebody is waiting for a call", tone: blue}
+  - text: Pick up the hotline and call any of the three. Ask for something, or offer it.
+    hint: The rules decide the answer. The words are only words.
+    show: hotline
+    done: {any: [{ordered: say}, {ordered: offer}]}
+win: {not: {any: [{at_war: {between: [ISL, RUS]}}, {at_war: {between: [ISL, USA]}}, {at_war: {between: [ISL, GBR]}}]}}
+win_text: Four days, six units, no shots. Now try a country with something to lose.
+lose_text: Time ran out with the phone still ringing.

@@ -1,0 +1,2499 @@
+# Nation roster, December 2026 pack. Force counts are game values, not estimates of real forces.
+# Cities and label points: Natural Earth (public domain).
+nations:
+- id: CHN
+  name: China
+  tier: 1
+  region: Eastern Asia
+  label: [32.5, 106.34]
+  align: -0.85
+  forces: {missiles: 16, ships: 14, subs: 9, fighters: 13, bombers: 6}
+  nukes: 12
+  groups: [BRICS, SCO]
+  trait:
+    name: Shipyard of the world
+    effect: Rebuilds ships at twice the normal rate. Breaking its no-first-use promise costs double trust.
+    mods: {ship_rebuild_x: 2.0, nfu: 1}
+  blurb: One treaty ally, a huge fleet and a long list of neighbours who are watching it.
+  cities:
+  - {name: Beijing, lat: 39.931, lon: 116.386, pop: 11106000}
+  - {name: Shanghai, lat: 31.218, lon: 121.435, pop: 14987000}
+  - {name: Guangzhou, lat: 23.147, lon: 113.323, pop: 8829000}
+  - {name: Shenzhen, lat: 22.554, lon: 114.12, pop: 7581000}
+  - {name: Wuhan, lat: 30.582, lon: 114.268, pop: 7243000}
+  - {name: Tianjin, lat: 39.132, lon: 117.198, pop: 7180000}
+  - {name: Chongqing, lat: 29.567, lon: 106.593, pop: 6461000}
+  - {name: Shenyang, lat: 41.807, lon: 123.448, pop: 4787000}
+- id: RUS
+  name: Russia
+  tier: 1
+  region: Eastern Europe
+  label: [58.25, 44.69]
+  align: -1
+  forces: {missiles: 17, ships: 9, subs: 11, fighters: 13, bombers: 8}
+  nukes: 33
+  groups: [BRICS, CSTO, EAEU, SCO]
+  trait:
+    name: Strategic depth
+    effect: Damaged bases repair twice as fast and at half the price.
+    mods: {repair_speed_x: 2.0, repair_cost_x: 0.5}
+  blurb: The largest arsenal on Earth and the shortest list of friends.
+  cities:
+  - {name: Moscow, lat: 55.754, lon: 37.614, pop: 10452000}
+  - {name: St.  Petersburg, lat: 59.941, lon: 30.314, pop: 4553000}
+  - {name: Novosibirsk, lat: 55.032, lon: 82.958, pop: 1389000}
+  - {name: Yekaterinburg, lat: 56.852, lon: 60.598, pop: 1313000}
+  - {name: Nizhny Novgorod, lat: 56.335, lon: 43.998, pop: 1278000}
+  - {name: Samara, lat: 53.197, lon: 50.149, pop: 1137000}
+  - {name: Omsk, lat: 54.992, lon: 73.398, pop: 1135000}
+  - {name: Kazan, lat: 55.752, lon: 49.124, pop: 1115000}
+- id: USA
+  name: United States
+  tier: 1
+  region: Northern America
+  label: [39.54, -97.48]
+  align: 0.85
+  forces: {missiles: 11, ships: 13, subs: 11, fighters: 15, bombers: 8}
+  nukes: 30
+  groups: [AUKUS, FVEY, NATO]
+  trait:
+    name: Everywhere at once
+    effect: Starts with bases on five continents. Each costs Will to keep if the host cools.
+    mods: {basing_will: 1}
+  blurb: The most of everything, and the most to lose. Every friend you have is somebody else's target.
+  cities:
+  - {name: 'Washington,  D.C.', lat: 38.901, lon: -77.011, pop: 4338000}
+  - {name: New York, lat: 40.752, lon: -73.982, pop: 19040000}
+  - {name: Los Angeles, lat: 33.992, lon: -118.182, pop: 12500000}
+  - {name: Chicago, lat: 41.832, lon: -87.752, pop: 8990000}
+  - {name: Miami, lat: 25.79, lon: -80.226, pop: 5585000}
+  - {name: Philadelphia, lat: 40.002, lon: -75.172, pop: 5492000}
+  - {name: Dallas, lat: 32.822, lon: -96.842, pop: 4798000}
+  - {name: Atlanta, lat: 33.832, lon: -84.402, pop: 4506000}
+- id: AUS
+  name: Australia
+  tier: 2
+  region: Australia and New Zealand
+  label: [-24.13, 134.05]
+  align: 0.95
+  forces: {missiles: 4, ships: 5, subs: 5, fighters: 5, bombers: 3}
+  groups: [AUKUS, COMMONWEALTH, FIVE_POWERS, FVEY, PIF]
+  trait:
+    name: Long warning
+    effect: Far from everyone. Launch warnings start 15 points more certain.
+    mods: {launch_conf: 15}
+  cities:
+  - {name: Canberra, lat: -35.283, lon: 149.129, pop: 327700}
+  - {name: Sydney, lat: -33.918, lon: 151.183, pop: 4630000}
+  - {name: Melbourne, lat: -37.818, lon: 144.973, pop: 4170000}
+  - {name: Brisbane, lat: -27.453, lon: 153.033, pop: 1860000}
+  - {name: Perth, lat: -31.953, lon: 115.838, pop: 1532000}
+- id: BRA
+  name: Brazil
+  tier: 2
+  region: South America
+  label: [-12.1, -49.56]
+  align: 0.1
+  forces: {missiles: 5, ships: 6, subs: 4, fighters: 5, bombers: 2}
+  groups: [BRICS, CPLP, MERCOSUR]
+  trait:
+    name: Good neighbour
+    effect: Kindness inside its own region counts for half as much again.
+    mods: {region_trust_x: 1.5}
+  cities:
+  - {name: Brasília, lat: -15.781, lon: -47.918, pop: 3716996}
+  - {name: São Paulo, lat: -23.557, lon: -46.627, pop: 18845000}
+  - {name: Rio de Janeiro, lat: -22.923, lon: -43.227, pop: 11748000}
+  - {name: Belo Horizonte, lat: -19.913, lon: -43.917, pop: 5575000}
+  - {name: Porto Alegre, lat: -30.048, lon: -51.202, pop: 3917000}
+- id: CAN
+  name: Canada
+  tier: 2
+  region: Northern America
+  label: [60.32, -101.91]
+  align: 0.95
+  forces: {missiles: 4, ships: 6, subs: 3, fighters: 7, bombers: 2}
+  groups: [COMMONWEALTH, FVEY, NATO]
+  trait:
+    name: Polar watch
+    effect: Radar reaches half as far again.
+    mods: {radar_x: 1.5}
+  cities:
+  - {name: Ottawa, lat: 45.419, lon: -75.702, pop: 1145000}
+  - {name: Toronto, lat: 43.702, lon: -79.422, pop: 5213000}
+  - {name: Montréal, lat: 45.502, lon: -73.585, pop: 3678000}
+  - {name: Vancouver, lat: 49.275, lon: -123.124, pop: 2313328}
+  - {name: Calgary, lat: 51.085, lon: -114.082, pop: 1110000}
+- id: EGY
+  name: Egypt
+  tier: 2
+  region: Northern Africa
+  label: [26.19, 29.45]
+  align: 0.1
+  forces: {missiles: 6, ships: 5, subs: 3, fighters: 7, bombers: 1}
+  groups: [ARAB, BRICS]
+  trait:
+    name: The canal
+    effect: Collects a toll of 8 Budget a day while Suez is open.
+    mods: {extra_income: 8}
+  cities:
+  - {name: Cairo, lat: 30.052, lon: 31.248, pop: 11893000}
+  - {name: Alexandria, lat: 31.202, lon: 29.948, pop: 4165000}
+  - {name: Ismaïlia, lat: 30.59, lon: 32.26, pop: 656135}
+  - {name: Bur Said, lat: 31.26, lon: 32.29, pop: 623864}
+  - {name: Luxor, lat: 25.7, lon: 32.65, pop: 609248}
+- id: FRA
+  name: France
+  tier: 2
+  region: Western Europe
+  label: [46.7, 2.55]
+  align: 0.9
+  forces: {missiles: 5, ships: 5, subs: 4, fighters: 6, bombers: 2}
+  nukes: 9
+  groups: [EU, NATO]
+  trait:
+    name: Decides alone
+    effect: May refuse a treaty call without spending Will.
+    mods: {refuse_free: 1}
+  blurb: You answer to nobody. That is a strength until you need somebody.
+  cities:
+  - {name: Paris, lat: 48.869, lon: 2.331, pop: 9904000}
+  - {name: Lyon, lat: 45.772, lon: 4.828, pop: 1423000}
+  - {name: Marseille, lat: 43.292, lon: 5.373, pop: 1400000}
+  - {name: Lille, lat: 50.652, lon: 3.078, pop: 1044000}
+  - {name: Nice, lat: 43.717, lon: 7.263, pop: 927000}
+- id: DEU
+  name: Germany
+  tier: 2
+  region: Western Europe
+  label: [50.96, 9.68]
+  align: 0.9
+  forces: {missiles: 5, ships: 4, subs: 4, fighters: 7, bombers: 2}
+  groups: [EU, NATO]
+  trait:
+    name: Workshop
+    effect: Repairs cost half as much.
+    mods: {repair_cost_x: 0.5}
+  blurb: You host weapons you do not own and allies who do not always agree.
+  cities:
+  - {name: Berlin, lat: 52.524, lon: 13.4, pop: 3406000}
+  - {name: Stuttgart, lat: 48.78, lon: 9.2, pop: 2944700}
+  - {name: Frankfurt, lat: 50.1, lon: 8.675, pop: 2895000}
+  - {name: Mannheim, lat: 49.5, lon: 8.47, pop: 2362000}
+  - {name: Hamburg, lat: 53.552, lon: 9.998, pop: 1757000}
+- id: IND
+  name: India
+  tier: 2
+  region: Southern Asia
+  label: [22.69, 79.36]
+  align: 0.1
+  forces: {missiles: 6, ships: 5, subs: 3, fighters: 7, bombers: 1}
+  nukes: 7
+  groups: [BRICS, COMMONWEALTH, SAARC, SCO]
+  trait:
+    name: Everyone's guest
+    effect: Can be Friend to two rival blocs with no penalty.
+    mods: {no_side_penalty: 1}
+  blurb: Everybody wants you on their side. You have borders with the two who do not.
+  cities:
+  - {name: New Delhi, lat: 28.6, lon: 77.2, pop: 317797}
+  - {name: Mumbai, lat: 19.019, lon: 72.855, pop: 18978000}
+  - {name: Kolkata, lat: 22.497, lon: 88.323, pop: 14787000}
+  - {name: Chennai, lat: 13.092, lon: 80.278, pop: 7163000}
+  - {name: Bengaluru, lat: 12.972, lon: 77.558, pop: 6787000}
+- id: IDN
+  name: Indonesia
+  tier: 2
+  region: South-Eastern Asia
+  label: [-0.95, 101.89]
+  align: 0.0
+  forces: {missiles: 4, ships: 7, subs: 3, fighters: 6, bombers: 2}
+  groups: [ASEAN, BRICS]
+  trait:
+    name: Seventeen thousand islands
+    effect: Its ships and submarines are heard at 70% of the usual range.
+    mods: {noise_x: 0.7}
+  cities:
+  - {name: Jakarta, lat: -6.172, lon: 106.827, pop: 9125000}
+  - {name: Surabaya, lat: -7.247, lon: 112.749, pop: 2845000}
+  - {name: Bandung, lat: -6.948, lon: 107.568, pop: 2394000}
+  - {name: Medan, lat: 3.582, lon: 98.648, pop: 2115000}
+  - {name: Palembang, lat: -2.978, lon: 104.748, pop: 1749000}
+- id: IRN
+  name: Iran
+  tier: 2
+  region: Southern Asia
+  label: [32.17, 54.93]
+  align: -1
+  forces: {missiles: 9, ships: 4, subs: 3, fighters: 4, bombers: 2}
+  groups: [BRICS, SCO]
+  trait:
+    name: The narrow strait
+    effect: Blockades cost no Will.
+    mods: {blockade_free: 1}
+  blurb: Under a pause, not a peace. The strait is your best card.
+  cities:
+  - {name: Tehran, lat: 35.674, lon: 51.422, pop: 7873000}
+  - {name: Mashhad, lat: 36.272, lon: 59.568, pop: 2469000}
+  - {name: Isfahan, lat: 32.702, lon: 51.698, pop: 1628000}
+  - {name: Karaj, lat: 35.802, lon: 50.968, pop: 1423000}
+  - {name: Tabriz, lat: 38.088, lon: 46.299, pop: 1413000}
+- id: ISR
+  name: Israel
+  tier: 2
+  region: Western Asia
+  label: [30.91, 34.85]
+  align: 0.6
+  forces: {missiles: 7, ships: 3, subs: 3, fighters: 8, bombers: 1}
+  nukes: 5
+  groups: []
+  trait:
+    name: Never confirmed
+    effect: Rivals see a range for its arsenal, never a number. Starts with half again as many interceptors.
+    mods: {nukes_hidden: 1, interceptors_x: 1.5}
+  blurb: Surrounded by history. Nobody knows quite what you have, and that is the point.
+  cities:
+  - {name: Haifa, lat: 32.822, lon: 34.978, pop: 1011000}
+  - {name: Beersheba, lat: 31.25, lon: 34.79, pop: 210000}
+  - {name: Netanya, lat: 32.33, lon: 34.86, pop: 220000}
+  - {name: Ashqelon, lat: 31.67, lon: 34.57, pop: 140000}
+- id: ITA
+  name: Italy
+  tier: 2
+  region: Southern Europe
+  label: [44.73, 11.08]
+  align: 0.9
+  forces: {missiles: 4, ships: 6, subs: 3, fighters: 7, bombers: 2}
+  groups: [EU, NATO]
+  trait:
+    name: Middle of the sea
+    effect: Port leases cost half as much.
+    mods: {lease_cost_x: 0.5}
+  cities:
+  - {name: Rome, lat: 41.898, lon: 12.481, pop: 3339000}
+  - {name: Milan, lat: 45.472, lon: 9.203, pop: 2945000}
+  - {name: Naples, lat: 40.842, lon: 14.243, pop: 2250000}
+  - {name: Turin, lat: 45.072, lon: 7.668, pop: 1652000}
+  - {name: Florence, lat: 43.78, lon: 11.25, pop: 1500000}
+- id: JPN
+  name: Japan
+  tier: 2
+  region: Eastern Asia
+  label: [36.14, 138.44]
+  align: 0.9
+  forces: {missiles: 3, ships: 7, subs: 4, fighters: 6, bombers: 2}
+  groups: []
+  trait:
+    name: Quiet boats
+    effect: Its submarines are heard at 60% of the usual range.
+    mods: {sub_noise_x: 0.6}
+  blurb: One treaty, quiet submarines and three nuclear neighbours.
+  cities:
+  - {name: Tokyo, lat: 35.687, lon: 139.749, pop: 35676000}
+  - {name: Ōsaka, lat: 34.752, lon: 135.458, pop: 11294000}
+  - {name: Nagoya, lat: 35.157, lon: 136.913, pop: 3230000}
+  - {name: Fukuoka, lat: 33.597, lon: 130.408, pop: 2792000}
+  - {name: Sapporo, lat: 43.077, lon: 141.338, pop: 2544000}
+- id: PRK
+  name: North Korea
+  tier: 2
+  region: Eastern Asia
+  label: [39.89, 126.44]
+  align: -1
+  forces: {missiles: 10, ships: 2, subs: 4, fighters: 4, bombers: 2}
+  nukes: 4
+  groups: []
+  trait:
+    name: Black box
+    effect: Alert level is hidden from everyone.
+    mods: {alert_hidden: 1}
+  blurb: Two allies, four packages and a closed door.
+  cities:
+  - {name: Pyongyang, lat: 39.021, lon: 125.753, pop: 3300000}
+  - {name: Hamhung, lat: 39.912, lon: 127.543, pop: 773000}
+  - {name: Chongjin, lat: 41.785, lon: 129.79, pop: 672614}
+  - {name: Sunchon, lat: 39.424, lon: 125.939, pop: 400629}
+  - {name: Kaesong, lat: 37.964, lon: 126.564, pop: 338155}
+- id: PAK
+  name: Pakistan
+  tier: 2
+  region: Southern Asia
+  label: [29.33, 68.55]
+  align: -0.1
+  forces: {missiles: 7, ships: 4, subs: 3, fighters: 7, bombers: 1}
+  nukes: 7
+  groups: [COMMONWEALTH, MAKKAH, SAARC, SCO]
+  trait:
+    name: Go-between
+    effect: Ceasefires it brokers last twice as long.
+    mods: {truce_x: 2.0}
+  blurb: One enemy you were born with, one you made, and two new allies.
+  cities:
+  - {name: Islamabad, lat: 33.702, lon: 73.165, pop: 780000}
+  - {name: Karachi, lat: 24.872, lon: 66.988, pop: 12130000}
+  - {name: Lahore, lat: 31.562, lon: 74.348, pop: 6577000}
+  - {name: Faisalabad, lat: 31.412, lon: 73.108, pop: 2617000}
+  - {name: Saidu, lat: 34.75, lon: 72.35, pop: 1860310}
+- id: POL
+  name: Poland
+  tier: 2
+  region: Eastern Europe
+  label: [51.99, 19.49]
+  align: 0.9
+  forces: {missiles: 7, ships: 3, subs: 2, fighters: 8, bombers: 2}
+  groups: [EU, NATO]
+  trait:
+    name: Front door
+    effect: Fighters rearm in half the time.
+    mods: {rearm_x: 0.5}
+  cities:
+  - {name: Warsaw, lat: 52.252, lon: 20.998, pop: 1707000}
+  - {name: Katowice, lat: 50.26, lon: 19.02, pop: 2746000}
+  - {name: Łódź, lat: 51.777, lon: 19.449, pop: 758000}
+  - {name: Kraków, lat: 50.062, lon: 19.958, pop: 756000}
+  - {name: Gdańsk, lat: 54.36, lon: 18.64, pop: 740000}
+- id: SAU
+  name: Saudi Arabia
+  tier: 2
+  region: Western Asia
+  label: [23.81, 44.7]
+  align: 0.3
+  forces: {missiles: 7, ships: 4, subs: 2, fighters: 8, bombers: 1}
+  groups: [ARAB, GCC, MAKKAH]
+  trait:
+    name: Deep pockets
+    effect: Aid buys half as much trust again.
+    mods: {aid_x: 1.5}
+  cities:
+  - {name: Riyadh, lat: 24.643, lon: 46.771, pop: 4465000}
+  - {name: Jeddah, lat: 21.519, lon: 39.217, pop: 3012000}
+  - {name: Dammam, lat: 26.43, lon: 50.098, pop: 2054710}
+  - {name: Tabuk, lat: 28.384, lon: 36.555, pop: 547957}
+  - {name: Buraydah, lat: 26.366, lon: 43.963, pop: 398581}
+- id: KOR
+  name: South Korea
+  tier: 2
+  region: Eastern Asia
+  label: [36.38, 128.13]
+  align: 0.85
+  forces: {missiles: 7, ships: 5, subs: 3, fighters: 6, bombers: 1}
+  groups: []
+  trait:
+    name: Always ready
+    effect: A scatter order saves every unit, not most of them.
+    mods: {scatter_full: 1}
+  blurb: The most watched border on the planet is an hour from your capital.
+  cities:
+  - {name: Seoul, lat: 37.568, lon: 126.998, pop: 9796000}
+  - {name: Busan, lat: 35.097, lon: 129.008, pop: 3480000}
+  - {name: Daegu, lat: 35.869, lon: 128.605, pop: 2460000}
+  - {name: Daejeon, lat: 36.337, lon: 127.423, pop: 1468000}
+  - {name: Gwangju, lat: 35.173, lon: 126.908, pop: 1440000}
+- id: ESP
+  name: Spain
+  tier: 2
+  region: Southern Europe
+  label: [40.09, -3.46]
+  align: 0.9
+  forces: {missiles: 4, ships: 6, subs: 3, fighters: 7, bombers: 2}
+  groups: [EU, NATO]
+  trait:
+    name: Two seas
+    effect: Friendships outside its own region grow half as fast again.
+    mods: {distant_trust_x: 1.5}
+  cities:
+  - {name: Madrid, lat: 40.402, lon: -3.685, pop: 5567000}
+  - {name: Barcelona, lat: 41.385, lon: 2.181, pop: 4920000}
+  - {name: Seville, lat: 37.405, lon: -5.98, pop: 1212045}
+  - {name: Bilbao, lat: 43.25, lon: -2.93, pop: 875552}
+  - {name: Valencia, lat: 39.487, lon: -0.402, pop: 808000}
+- id: TWN
+  name: Taiwan
+  tier: 2
+  region: Eastern Asia
+  label: [23.65, 120.87]
+  align: 0.85
+  forces: {missiles: 8, ships: 5, subs: 2, fighters: 6, bombers: 1}
+  groups: []
+  trait:
+    name: Indispensable
+    effect: Whoever strikes it loses double the trust, everywhere.
+    mods: {attack_trust_x: 2.0}
+  blurb: The most expensive neighbourhood in the world, and no treaty in writing.
+  cities:
+  - {name: Taipei, lat: 25.036, lon: 121.568, pop: 6900273}
+  - {name: Kaohsiung, lat: 22.633, lon: 120.267, pop: 2769072}
+  - {name: Taichung, lat: 24.152, lon: 120.682, pop: 2629323}
+  - {name: Tainan, lat: 23.0, lon: 120.2, pop: 1876312}
+  - {name: Hsinchu, lat: 24.817, lon: 120.977, pop: 750000}
+- id: TUR
+  name: Türkiye
+  tier: 2
+  region: Western Asia
+  label: [39.35, 34.51]
+  align: 0.5
+  forces: {missiles: 6, ships: 6, subs: 3, fighters: 6, bombers: 1}
+  groups: [MAKKAH, NATO, TURKIC]
+  trait:
+    name: Two keys
+    effect: Sits in two alliances. Both bid for its loyalty every match.
+    mods: {loyalty_bids: 1}
+  blurb: Two alliances, two sets of promises, one strait.
+  cities:
+  - {name: Ankara, lat: 39.929, lon: 32.862, pop: 3716000}
+  - {name: Istanbul, lat: 41.107, lon: 29.008, pop: 10061000}
+  - {name: İzmir, lat: 38.438, lon: 27.15, pop: 2587000}
+  - {name: Bursa, lat: 40.202, lon: 29.068, pop: 1492000}
+  - {name: Adana, lat: 36.997, lon: 35.318, pop: 1293000}
+- id: UKR
+  name: Ukraine
+  tier: 2
+  region: Eastern Europe
+  label: [49.72, 32.14]
+  align: 0.9
+  forces: {missiles: 7, ships: 2, subs: 2, fighters: 9, bombers: 2}
+  groups: []
+  trait:
+    name: Battle-tested
+    effect: Its interceptors hit 70% of the time instead of 60%.
+    mods: {intercept_p: 0.7}
+  blurb: A war under a ceasefire that can fail. Hold the friends who hold the line.
+  cities:
+  - {name: Kyiv, lat: 50.435, lon: 30.515, pop: 2709000}
+  - {name: Kharkiv, lat: 50.002, lon: 36.248, pop: 1461000}
+  - {name: Dnipro, lat: 48.482, lon: 34.998, pop: 1050000}
+  - {name: Odessa, lat: 46.492, lon: 30.708, pop: 991000}
+  - {name: Donetsk, lat: 48.002, lon: 37.828, pop: 988000}
+- id: GBR
+  name: United Kingdom
+  tier: 2
+  region: Northern Europe
+  label: [54.4, -2.12]
+  align: 0.95
+  forces: {missiles: 4, ships: 6, subs: 4, fighters: 6, bombers: 2}
+  nukes: 8
+  groups: [AUKUS, COMMONWEALTH, FIVE_POWERS, FVEY, NATO]
+  trait:
+    name: One boat always out
+    effect: Its weapons are all at sea. One submarine is always hidden and never sharpens past a Track.
+    mods: {hidden_sub: 1}
+  blurb: A mid-sized fleet, a hidden submarine and friends on every ocean. Keep them.
+  cities:
+  - {name: London, lat: 51.502, lon: -0.119, pop: 8567000}
+  - {name: Birmingham, lat: 52.477, lon: -1.922, pop: 2285000}
+  - {name: Manchester, lat: 53.502, lon: -2.25, pop: 2230000}
+  - {name: Leeds, lat: 53.832, lon: -1.582, pop: 1529000}
+  - {name: Sheffield, lat: 53.367, lon: -1.5, pop: 1292900}
+- id: AFG
+  name: Afghanistan
+  tier: 3
+  region: Southern Asia
+  label: [34.16, 66.5]
+  align: -0.5
+  forces: {missiles: 3, ships: 2, subs: 1, fighters: 3, bombers: 1}
+  navy_host: IND
+  groups: [SAARC]
+  blurb: Your navy is in India, and the shortest way there is through somebody who bombed you yesterday.
+  cities:
+  - {name: Kabul, lat: 34.519, lon: 69.181, pop: 3277000}
+  - {name: Kandahar, lat: 31.61, lon: 65.695, pop: 715542}
+  - {name: Jalalabad, lat: 34.442, lon: 70.436, pop: 597971}
+- id: DZA
+  name: Algeria
+  tier: 3
+  region: Northern Africa
+  label: [27.4, 2.81]
+  align: -0.4
+  forces: {missiles: 2, ships: 2, subs: 2, fighters: 3, bombers: 1}
+  groups: [ARAB]
+  cities:
+  - {name: Algiers, lat: 36.765, lon: 3.049, pop: 3354000}
+  - {name: Oran, lat: 35.712, lon: -0.622, pop: 798000}
+  - {name: Constantine, lat: 36.36, lon: 6.6, pop: 605179}
+- id: AGO
+  name: Angola
+  tier: 3
+  region: Middle Africa
+  label: [-12.18, 17.98]
+  align: 0.0
+  forces: {missiles: 3, ships: 2, subs: 1, fighters: 3, bombers: 1}
+  groups: [CPLP, SADC]
+  cities:
+  - {name: Luanda, lat: -8.836, lon: 13.232, pop: 5172900}
+  - {name: Huambo, lat: -12.748, lon: 15.758, pop: 1100000}
+  - {name: Lobito, lat: -12.37, lon: 13.541, pop: 207932}
+- id: ARG
+  name: Argentina
+  tier: 3
+  region: South America
+  label: [-33.5, -64.17]
+  align: 0.6
+  forces: {missiles: 2, ships: 2, subs: 1, fighters: 4, bombers: 1}
+  groups: [MERCOSUR]
+  cities:
+  - {name: Buenos Aires, lat: -34.601, lon: -58.399, pop: 12795000}
+  - {name: Córdoba, lat: -31.398, lon: -64.184, pop: 1452000}
+  - {name: Rosario, lat: -32.949, lon: -60.668, pop: 1203000}
+- id: AUT
+  name: Austria
+  tier: 3
+  region: Western Europe
+  label: [47.52, 14.13]
+  align: 0.8
+  forces: {missiles: 3, ships: 1, subs: 1, fighters: 4, bombers: 1}
+  navy_host: ITA
+  groups: [EU]
+  cities:
+  - {name: Vienna, lat: 48.202, lon: 16.365, pop: 2400000}
+  - {name: Linz, lat: 48.319, lon: 14.289, pop: 349161}
+  - {name: Graz, lat: 47.078, lon: 15.41, pop: 263234}
+- id: AZE
+  name: Azerbaijan
+  tier: 3
+  region: Western Asia
+  label: [40.4, 47.21]
+  align: -0.1
+  forces: {missiles: 4, ships: 1, subs: 1, fighters: 3, bombers: 1}
+  navy_host: TUR
+  groups: [TURKIC]
+  cities:
+  - {name: Baku, lat: 40.397, lon: 49.86, pop: 2122300}
+  - {name: Ganca, lat: 40.685, lon: 46.35, pop: 303268}
+  - {name: Naxcivan, lat: 39.209, lon: 45.412, pop: 94788}
+- id: BGD
+  name: Bangladesh
+  tier: 3
+  region: Southern Asia
+  label: [24.21, 89.68]
+  align: 0.0
+  forces: {missiles: 3, ships: 2, subs: 1, fighters: 3, bombers: 1}
+  groups: [COMMONWEALTH, SAARC]
+  cities:
+  - {name: Dhaka, lat: 23.725, lon: 90.407, pop: 12797394}
+  - {name: Chattogram, lat: 22.332, lon: 91.798, pop: 4529000}
+  - {name: Khulna, lat: 22.842, lon: 89.558, pop: 1553000}
+- id: BLR
+  name: Belarus
+  tier: 3
+  region: Eastern Europe
+  label: [53.82, 28.42]
+  align: -1
+  forces: {missiles: 5, ships: 1, subs: 1, fighters: 2, bombers: 1}
+  navy_host: RUS
+  groups: [CSTO, EAEU, SCO]
+  cities:
+  - {name: Minsk, lat: 53.902, lon: 27.565, pop: 1805000}
+  - {name: Homyel, lat: 52.43, lon: 31.0, pop: 480951}
+  - {name: Mahilyow, lat: 53.899, lon: 30.325, pop: 369200}
+- id: BEL
+  name: Belgium
+  tier: 3
+  region: Western Europe
+  label: [50.79, 4.8]
+  align: 0.9
+  forces: {missiles: 3, ships: 2, subs: 1, fighters: 3, bombers: 1}
+  groups: [EU, NATO]
+  cities:
+  - {name: Brussels, lat: 50.835, lon: 4.331, pop: 1743000}
+  - {name: Antwerpen, lat: 51.222, lon: 4.413, pop: 920000}
+  - {name: Liège, lat: 50.63, lon: 5.58, pop: 749110}
+- id: BGR
+  name: Bulgaria
+  tier: 3
+  region: Eastern Europe
+  label: [42.51, 25.16]
+  align: 0.9
+  forces: {missiles: 3, ships: 2, subs: 1, fighters: 3, bombers: 1}
+  groups: [EU, NATO]
+  cities:
+  - {name: Sofia, lat: 42.685, lon: 23.315, pop: 1185000}
+  - {name: Plovdiv, lat: 42.154, lon: 24.754, pop: 340494}
+  - {name: Varna, lat: 43.216, lon: 27.895, pop: 312770}
+- id: CHL
+  name: Chile
+  tier: 3
+  region: South America
+  label: [-38.15, -72.32]
+  align: 0.5
+  forces: {missiles: 2, ships: 2, subs: 2, fighters: 3, bombers: 1}
+  groups: []
+  cities:
+  - {name: Santiago, lat: -33.448, lon: -70.669, pop: 5720000}
+  - {name: Concepción, lat: -36.83, lon: -73.05, pop: 889725}
+  - {name: Valparaíso, lat: -33.046, lon: -71.623, pop: 854000}
+- id: COL
+  name: Colombia
+  tier: 3
+  region: South America
+  label: [3.37, -73.17]
+  align: 0.4
+  forces: {missiles: 2, ships: 2, subs: 2, fighters: 3, bombers: 1}
+  groups: [ANDEAN]
+  cities:
+  - {name: Bogota, lat: 4.598, lon: -74.085, pop: 7772000}
+  - {name: Medellín, lat: 6.277, lon: -75.577, pop: 3297000}
+  - {name: Cali, lat: 3.402, lon: -76.502, pop: 2254000}
+- id: CUB
+  name: Cuba
+  tier: 3
+  region: Caribbean
+  label: [21.33, -77.98]
+  align: -0.9
+  forces: {missiles: 4, ships: 2, subs: 1, fighters: 2, bombers: 1}
+  groups: []
+  blurb: Ninety miles from the country that is blockading you.
+  cities:
+  - {name: Havana, lat: 23.134, lon: -82.366, pop: 2174000}
+  - {name: Santiago de Cuba, lat: 20.025, lon: -75.821, pop: 555865}
+  - {name: Camagüey, lat: 21.381, lon: -77.917, pop: 347562}
+- id: CZE
+  name: Czechia
+  tier: 3
+  region: Eastern Europe
+  label: [49.88, 15.38]
+  align: 0.9
+  forces: {missiles: 3, ships: 2, subs: 1, fighters: 3, bombers: 1}
+  navy_host: DEU
+  groups: [EU, NATO]
+  cities:
+  - {name: Prague, lat: 50.085, lon: 14.464, pop: 1162000}
+  - {name: Ostrava, lat: 49.83, lon: 18.25, pop: 478963}
+  - {name: Brno, lat: 49.2, lon: 16.61, pop: 388277}
+- id: COD
+  name: DR Congo
+  tier: 3
+  region: Middle Africa
+  label: [-1.86, 23.46]
+  align: -0.1
+  forces: {missiles: 3, ships: 2, subs: 1, fighters: 3, bombers: 1}
+  groups: [EAC, SADC]
+  cities:
+  - {name: Kinshasa, lat: -4.328, lon: 15.313, pop: 7843000}
+  - {name: Lubumbashi, lat: -11.678, lon: 27.478, pop: 1352000}
+  - {name: Mbuji-Mayi, lat: -6.148, lon: 23.598, pop: 1295000}
+- id: DNK
+  name: Denmark
+  tier: 3
+  region: Northern Europe
+  label: [55.97, 9.02]
+  align: 0.9
+  forces: {missiles: 2, ships: 3, subs: 1, fighters: 3, bombers: 1}
+  groups: [EU, NATO, NORDIC]
+  cities:
+  - {name: København, lat: 55.681, lon: 12.562, pop: 1085000}
+  - {name: Århus, lat: 56.157, lon: 10.211, pop: 237551}
+  - {name: Odense, lat: 55.4, lon: 10.383, pop: 158222}
+- id: ETH
+  name: Ethiopia
+  tier: 3
+  region: Eastern Africa
+  label: [8.03, 39.09]
+  align: -0.05
+  forces: {missiles: 3, ships: 2, subs: 1, fighters: 3, bombers: 1}
+  navy_host: DJI
+  groups: [BRICS]
+  trait:
+    name: Seat of the union
+    effect: Kindness inside its own region counts double.
+    mods: {region_trust_x: 2.0}
+  cities:
+  - {name: Addis Ababa, lat: 9.035, lon: 38.698, pop: 3100000}
+  - {name: Nazret, lat: 8.55, lon: 39.27, pop: 476892}
+  - {name: Dire Dawa, lat: 9.59, lon: 41.86, pop: 252279}
+- id: FIN
+  name: Finland
+  tier: 3
+  region: Northern Europe
+  label: [63.25, 27.28]
+  align: 0.9
+  forces: {missiles: 3, ships: 2, subs: 1, fighters: 3, bombers: 1}
+  groups: [EU, NATO, NORDIC]
+  trait:
+    name: Shelters for everyone
+    effect: A scatter order saves every unit, not most of them.
+    mods: {scatter_full: 1}
+  cities:
+  - {name: Helsinki, lat: 60.178, lon: 24.932, pop: 1115000}
+  - {name: Tampere, lat: 61.5, lon: 23.75, pop: 259279}
+  - {name: Turku, lat: 60.454, lon: 22.255, pop: 175945}
+- id: GRC
+  name: Greece
+  tier: 3
+  region: Southern Europe
+  label: [39.49, 21.73]
+  align: 0.9
+  forces: {missiles: 2, ships: 3, subs: 2, fighters: 2, bombers: 1}
+  groups: [EU, NATO]
+  cities:
+  - {name: Athens, lat: 37.985, lon: 23.731, pop: 3242000}
+  - {name: Thessaloniki, lat: 40.698, lon: 22.883, pop: 828000}
+  - {name: Patra, lat: 38.23, lon: 21.73, pop: 163360}
+- id: HUN
+  name: Hungary
+  tier: 3
+  region: Eastern Europe
+  label: [47.09, 19.45]
+  align: 0.55
+  forces: {missiles: 3, ships: 2, subs: 1, fighters: 3, bombers: 1}
+  navy_host: HRV
+  groups: [EU, NATO]
+  cities:
+  - {name: Budapest, lat: 47.502, lon: 19.081, pop: 1679000}
+  - {name: Miskolc, lat: 48.1, lon: 20.78, pop: 247757}
+  - {name: Debrecen, lat: 47.53, lon: 21.63, pop: 231286}
+- id: IRQ
+  name: Iraq
+  tier: 3
+  region: Western Asia
+  label: [33.09, 43.26]
+  align: 0.0
+  forces: {missiles: 3, ships: 1, subs: 1, fighters: 4, bombers: 1}
+  groups: [ARAB]
+  cities:
+  - {name: Baghdad, lat: 33.341, lon: 44.392, pop: 5054000}
+  - {name: Mosul, lat: 36.347, lon: 43.143, pop: 1316000}
+  - {name: Duhok, lat: 36.867, lon: 43.0, pop: 986000}
+- id: JOR
+  name: Jordan
+  tier: 3
+  region: Western Asia
+  label: [30.81, 36.38]
+  align: 0.5
+  forces: {missiles: 3, ships: 1, subs: 1, fighters: 4, bombers: 1}
+  groups: [ARAB]
+  cities:
+  - {name: Amman, lat: 31.952, lon: 35.931, pop: 1060000}
+  - {name: Irbid, lat: 32.55, lon: 35.85, pop: 650000}
+  - {name: Al Aqabah, lat: 29.527, lon: 35.078, pop: 95048}
+- id: KAZ
+  name: Kazakhstan
+  tier: 3
+  region: Central Asia
+  label: [49.05, 68.69]
+  align: -0.35
+  forces: {missiles: 3, ships: 2, subs: 1, fighters: 3, bombers: 1}
+  navy_host: RUS
+  groups: [CSTO, EAEU, SCO, TURKIC]
+  cities:
+  - {name: Nur-Sultan, lat: 51.181, lon: 71.428, pop: 345604}
+  - {name: Almaty, lat: 43.327, lon: 76.913, pop: 1209000}
+  - {name: Shymkent, lat: 42.32, lon: 69.595, pop: 465392}
+- id: KEN
+  name: Kenya
+  tier: 3
+  region: Eastern Africa
+  label: [0.55, 37.91]
+  align: 0.35
+  forces: {missiles: 3, ships: 2, subs: 1, fighters: 3, bombers: 1}
+  groups: [COMMONWEALTH, EAC]
+  cities:
+  - {name: Nairobi, lat: -1.281, lon: 36.815, pop: 3010000}
+  - {name: Mombasa, lat: -4.038, lon: 39.688, pop: 882000}
+  - {name: Kisumu, lat: -0.09, lon: 34.75, pop: 395615}
+- id: KWT
+  name: Kuwait
+  tier: 3
+  region: Western Asia
+  label: [29.41, 47.31]
+  align: 0.3
+  forces: {missiles: 3, ships: 2, subs: 1, fighters: 3, bombers: 1}
+  groups: [ARAB, GCC]
+  cities:
+  - {name: Kuwait City, lat: 29.372, lon: 47.976, pop: 2063000}
+- id: LBY
+  name: Libya
+  tier: 3
+  region: Northern Africa
+  label: [26.64, 18.01]
+  align: 0.0
+  forces: {missiles: 3, ships: 2, subs: 1, fighters: 3, bombers: 1}
+  groups: [ARAB]
+  cities:
+  - {name: Tripoli, lat: 32.892, lon: 13.18, pop: 2189000}
+  - {name: Banghazi, lat: 32.119, lon: 20.065, pop: 1180000}
+  - {name: Misrata, lat: 32.38, lon: 15.1, pop: 386120}
+- id: MYS
+  name: Malaysia
+  tier: 3
+  region: South-Eastern Asia
+  label: [2.53, 113.84]
+  align: 0.05
+  forces: {missiles: 2, ships: 3, subs: 1, fighters: 3, bombers: 1}
+  groups: [ASEAN, COMMONWEALTH, FIVE_POWERS]
+  cities:
+  - {name: Kuala Lumpur, lat: 3.169, lon: 101.698, pop: 1448000}
+  - {name: George Town, lat: 5.414, lon: 100.329, pop: 2500000}
+  - {name: Johor Bahru, lat: 1.482, lon: 103.728, pop: 875000}
+- id: MEX
+  name: Mexico
+  tier: 3
+  region: Central America
+  label: [23.92, -102.29]
+  align: 0.3
+  forces: {missiles: 3, ships: 2, subs: 1, fighters: 3, bombers: 1}
+  groups: []
+  cities:
+  - {name: Mexico City, lat: 19.444, lon: -99.133, pop: 19028000}
+  - {name: Guadalajara, lat: 20.672, lon: -103.332, pop: 4198000}
+  - {name: Monterrey, lat: 25.672, lon: -100.332, pop: 3712000}
+- id: MAR
+  name: Morocco
+  tier: 3
+  region: Northern Africa
+  label: [31.65, -7.19]
+  align: 0.5
+  forces: {missiles: 3, ships: 2, subs: 1, fighters: 3, bombers: 1}
+  groups: [ARAB]
+  cities:
+  - {name: Rabat, lat: 34.025, lon: -6.836, pop: 1705000}
+  - {name: Casablanca, lat: 33.602, lon: -7.618, pop: 3181000}
+  - {name: Fez, lat: 34.057, lon: -5.002, pop: 1002000}
+- id: MMR
+  name: Myanmar
+  tier: 3
+  region: South-Eastern Asia
+  label: [21.57, 95.8]
+  align: -0.7
+  forces: {missiles: 3, ships: 2, subs: 1, fighters: 3, bombers: 1}
+  groups: [ASEAN]
+  cities:
+  - {name: Naypyidaw, lat: 19.769, lon: 96.117, pop: 930000}
+  - {name: Yangon, lat: 16.785, lon: 96.165, pop: 4088000}
+  - {name: Mandalay, lat: 21.972, lon: 96.083, pop: 1300000}
+- id: NLD
+  name: Netherlands
+  tier: 3
+  region: Western Europe
+  label: [52.42, 5.61]
+  align: 0.9
+  forces: {missiles: 2, ships: 3, subs: 1, fighters: 3, bombers: 1}
+  groups: [EU, NATO]
+  cities:
+  - {name: Amsterdam, lat: 52.352, lon: 4.915, pop: 1031000}
+  - {name: The Hague, lat: 52.08, lon: 4.27, pop: 1406000}
+  - {name: Eindhoven, lat: 51.43, lon: 5.5, pop: 398053}
+- id: NZL
+  name: New Zealand
+  tier: 3
+  region: Australia and New Zealand
+  label: [-39.76, 172.79]
+  align: 0.9
+  forces: {missiles: 2, ships: 4, subs: 1, fighters: 2, bombers: 1}
+  groups: [COMMONWEALTH, FIVE_POWERS, FVEY, PIF]
+  trait:
+    name: Clean hands
+    effect: Fallout from other people's weapons never touches its friendships.
+    mods: {fallout_immune: 1}
+  cities:
+  - {name: Wellington, lat: -41.3, lon: 174.783, pop: 393400}
+  - {name: Auckland, lat: -36.848, lon: 174.763, pop: 1377200}
+  - {name: Christchurch, lat: -43.535, lon: 172.63, pop: 363200}
+- id: NGA
+  name: Nigeria
+  tier: 3
+  region: Western Africa
+  label: [9.44, 7.5]
+  align: 0.15
+  forces: {missiles: 3, ships: 2, subs: 1, fighters: 3, bombers: 1}
+  groups: [COMMONWEALTH, ECOWAS]
+  cities:
+  - {name: Abuja, lat: 9.085, lon: 7.531, pop: 1576000}
+  - {name: Lagos, lat: 6.445, lon: 3.39, pop: 9466000}
+  - {name: Kano, lat: 12.002, lon: 8.518, pop: 3140000}
+- id: NOR
+  name: Norway
+  tier: 3
+  region: Northern Europe
+  label: [61.36, 9.68]
+  align: 0.9
+  forces: {missiles: 2, ships: 2, subs: 2, fighters: 3, bombers: 1}
+  groups: [NATO, NORDIC]
+  trait:
+    name: Listening coast
+    effect: Its sonar lines hear half as far again.
+    mods: {sonar_x: 1.5}
+  blurb: A short border with Russia and a long coast full of microphones.
+  cities:
+  - {name: Oslo, lat: 59.919, lon: 10.748, pop: 835000}
+  - {name: Bergen, lat: 60.391, lon: 5.325, pop: 213585}
+  - {name: Stavanger, lat: 58.97, lon: 5.68, pop: 173132}
+- id: OMN
+  name: Oman
+  tier: 3
+  region: Western Asia
+  label: [22.12, 57.34]
+  align: 0.3
+  forces: {missiles: 3, ships: 2, subs: 1, fighters: 3, bombers: 1}
+  groups: [ARAB, GCC]
+  trait:
+    name: Quiet channel
+    effect: Rivals weigh its offers as if it were Neutral.
+    mods: {quiet_channel: 1}
+  cities:
+  - {name: Muscat, lat: 23.613, lon: 58.593, pop: 734697}
+  - {name: Seeb, lat: 23.68, lon: 58.183, pop: 237816}
+  - {name: Salalah, lat: 17.025, lon: 54.085, pop: 203877}
+- id: PER
+  name: Peru
+  tier: 3
+  region: South America
+  label: [-12.98, -72.9]
+  align: 0.2
+  forces: {missiles: 2, ships: 2, subs: 2, fighters: 3, bombers: 1}
+  groups: [ANDEAN]
+  cities:
+  - {name: Lima, lat: -12.046, lon: -77.052, pop: 8012000}
+  - {name: Arequipa, lat: -16.418, lon: -71.532, pop: 815000}
+  - {name: Trujillo, lat: -8.12, lon: -79.02, pop: 765171}
+- id: PHL
+  name: Philippines
+  tier: 3
+  region: South-Eastern Asia
+  label: [11.2, 122.47]
+  align: 0.8
+  forces: {missiles: 2, ships: 4, subs: 1, fighters: 2, bombers: 1}
+  groups: [ASEAN]
+  cities:
+  - {name: Manila, lat: 14.606, lon: 120.98, pop: 11100000}
+  - {name: Davao, lat: 7.112, lon: 125.628, pop: 1402000}
+  - {name: Cagayan de Oro, lat: 8.451, lon: 124.685, pop: 1121561}
+- id: PRT
+  name: Portugal
+  tier: 3
+  region: Southern Europe
+  label: [39.61, -8.27]
+  align: 0.9
+  forces: {missiles: 2, ships: 2, subs: 2, fighters: 3, bombers: 1}
+  groups: [CPLP, EU, NATO]
+  cities:
+  - {name: Lisbon, lat: 38.725, lon: -9.147, pop: 2812000}
+  - {name: Porto, lat: 41.152, lon: -8.622, pop: 1337000}
+  - {name: Braga, lat: 41.555, lon: -8.421, pop: 826833}
+- id: QAT
+  name: Qatar
+  tier: 3
+  region: Western Asia
+  label: [25.24, 51.14]
+  align: 0.3
+  forces: {missiles: 3, ships: 2, subs: 1, fighters: 3, bombers: 1}
+  groups: [ARAB, GCC]
+  trait:
+    name: The back room
+    effect: Ceasefires it brokers are 20 points more likely to be accepted.
+    mods: {broker_bonus: 20}
+  cities:
+  - {name: Doha, lat: 25.287, lon: 51.533, pop: 1450000}
+- id: ROU
+  name: Romania
+  tier: 3
+  region: Eastern Europe
+  label: [45.73, 24.97]
+  align: 0.9
+  forces: {missiles: 3, ships: 2, subs: 1, fighters: 3, bombers: 1}
+  groups: [EU, NATO]
+  cities:
+  - {name: Bucharest, lat: 44.435, lon: 26.098, pop: 1942000}
+  - {name: Iași, lat: 47.168, lon: 27.575, pop: 325914}
+  - {name: Cluj-Napoca, lat: 46.788, lon: 23.598, pop: 316748}
+- id: SRB
+  name: Serbia
+  tier: 3
+  region: Southern Europe
+  label: [44.19, 20.79]
+  align: -0.2
+  forces: {missiles: 4, ships: 1, subs: 1, fighters: 3, bombers: 1}
+  navy_host: MNE
+  groups: []
+  cities:
+  - {name: Belgrade, lat: 44.821, lon: 20.466, pop: 1099000}
+  - {name: Niš, lat: 43.33, lon: 21.9, pop: 250000}
+  - {name: Novi Sad, lat: 45.25, lon: 19.85, pop: 225457}
+- id: SGP
+  name: Singapore
+  tier: 3
+  region: South-Eastern Asia
+  label: [1.37, 103.82]
+  align: 0.45
+  forces: {missiles: 2, ships: 2, subs: 2, fighters: 3, bombers: 1}
+  groups: [ASEAN, COMMONWEALTH, FIVE_POWERS]
+  trait:
+    name: The strait
+    effect: Collects a toll of 6 Budget a day while the strait is open.
+    mods: {extra_income: 6}
+  cities:
+  - {name: Singapore, lat: 1.295, lon: 103.854, pop: 5183700}
+- id: SVK
+  name: Slovakia
+  tier: 3
+  region: Eastern Europe
+  label: [48.73, 19.05]
+  align: 0.6
+  forces: {missiles: 3, ships: 2, subs: 1, fighters: 3, bombers: 1}
+  navy_host: POL
+  groups: [EU, NATO]
+  cities:
+  - {name: Bratislava, lat: 48.15, lon: 17.117, pop: 423737}
+  - {name: Košice, lat: 48.73, lon: 21.25, pop: 236563}
+  - {name: Žilina, lat: 49.22, lon: 18.749, pop: 87625}
+- id: ZAF
+  name: South Africa
+  tier: 3
+  region: Southern Africa
+  label: [-29.71, 23.67]
+  align: -0.25
+  forces: {missiles: 2, ships: 3, subs: 1, fighters: 3, bombers: 1}
+  groups: [BRICS, COMMONWEALTH, SADC]
+  cities:
+  - {name: Cape Town, lat: -33.918, lon: 18.433, pop: 3215000}
+  - {name: Pretoria, lat: -25.705, lon: 28.227, pop: 1338000}
+  - {name: Bloemfontein, lat: -29.12, lon: 26.23, pop: 463064}
+- id: LKA
+  name: Sri Lanka
+  tier: 3
+  region: Southern Asia
+  label: [7.58, 80.7]
+  align: 0.0
+  forces: {missiles: 3, ships: 2, subs: 1, fighters: 3, bombers: 1}
+  groups: [COMMONWEALTH, SAARC]
+  cities:
+  - {name: Colombo, lat: 6.932, lon: 79.858, pop: 217000}
+  - {name: Jaffna, lat: 9.675, lon: 80.005, pop: 250000}
+  - {name: Batticaloa, lat: 7.717, lon: 81.7, pop: 129222}
+- id: SDN
+  name: Sudan
+  tier: 3
+  region: Northern Africa
+  label: [16.33, 29.26]
+  align: -0.35
+  forces: {missiles: 3, ships: 2, subs: 1, fighters: 3, bombers: 1}
+  groups: [ARAB]
+  cities:
+  - {name: Khartoum, lat: 15.59, lon: 32.532, pop: 4754000}
+  - {name: Port Sudan, lat: 19.616, lon: 37.216, pop: 489725}
+  - {name: Kassala, lat: 15.46, lon: 36.39, pop: 401477}
+- id: SWE
+  name: Sweden
+  tier: 3
+  region: Northern Europe
+  label: [65.86, 19.02]
+  align: 0.9
+  forces: {missiles: 2, ships: 2, subs: 2, fighters: 3, bombers: 1}
+  groups: [EU, NATO, NORDIC]
+  cities:
+  - {name: Stockholm, lat: 59.353, lon: 18.095, pop: 1264000}
+  - {name: Göteborg, lat: 57.75, lon: 12.0, pop: 537797}
+  - {name: Malmö, lat: 55.583, lon: 13.033, pop: 269349}
+- id: CHE
+  name: Switzerland
+  tier: 3
+  region: Western Europe
+  label: [46.72, 7.46]
+  align: 0.75
+  forces: {missiles: 2, ships: 1, subs: 1, fighters: 5, bombers: 1}
+  navy_host: ITA
+  groups: []
+  trait:
+    name: Neutral ground
+    effect: Hosts hotline calls. Nobody can lie about troop positions on Swiss lines.
+    mods: {no_lies: 1, broker_bonus: 15}
+  blurb: Everyone's phone calls go through you. Do not pick a side out loud.
+  cities:
+  - {name: Bern, lat: 46.917, lon: 7.467, pop: 275329}
+  - {name: Geneva, lat: 46.21, lon: 6.14, pop: 1240000}
+  - {name: Zürich, lat: 47.382, lon: 8.548, pop: 1108000}
+- id: SYR
+  name: Syria
+  tier: 3
+  region: Western Asia
+  label: [35.01, 38.28]
+  align: 0.05
+  forces: {missiles: 4, ships: 1, subs: 1, fighters: 3, bombers: 1}
+  groups: [ARAB]
+  cities:
+  - {name: Damascus, lat: 33.502, lon: 36.298, pop: 2466000}
+  - {name: Aleppo, lat: 36.232, lon: 37.168, pop: 2738000}
+  - {name: Homs, lat: 34.732, lon: 36.718, pop: 1005000}
+- id: THA
+  name: Thailand
+  tier: 3
+  region: South-Eastern Asia
+  label: [15.46, 101.07]
+  align: 0.3
+  forces: {missiles: 3, ships: 2, subs: 1, fighters: 3, bombers: 1}
+  groups: [ASEAN]
+  cities:
+  - {name: Bangkok, lat: 13.752, lon: 100.515, pop: 6704000}
+  - {name: Chiang Mai, lat: 18.8, lon: 98.98, pop: 397211}
+  - {name: Nakhon Ratchasima, lat: 15.0, lon: 102.1, pop: 334984}
+- id: TUN
+  name: Tunisia
+  tier: 3
+  region: Northern Africa
+  label: [33.69, 9.01]
+  align: 0.1
+  forces: {missiles: 3, ships: 2, subs: 1, fighters: 3, bombers: 1}
+  groups: [ARAB]
+  cities:
+  - {name: Tunis, lat: 36.803, lon: 10.18, pop: 2412500}
+  - {name: Sfax, lat: 34.75, lon: 10.72, pop: 453050}
+  - {name: Sousse, lat: 35.83, lon: 10.625, pop: 327004}
+- id: ARE
+  name: United Arab Emirates
+  tier: 3
+  region: Western Asia
+  label: [23.47, 54.55]
+  align: 0.3
+  forces: {missiles: 3, ships: 2, subs: 1, fighters: 3, bombers: 1}
+  groups: [ARAB, BRICS, GCC]
+  cities:
+  - {name: Abu Dhabi, lat: 24.467, lon: 54.367, pop: 603492}
+  - {name: Dubai, lat: 25.232, lon: 55.278, pop: 1379000}
+  - {name: Al Ayn, lat: 24.23, lon: 55.74, pop: 408733}
+- id: UZB
+  name: Uzbekistan
+  tier: 3
+  region: Central Asia
+  label: [41.69, 64.01]
+  align: -0.2
+  forces: {missiles: 3, ships: 2, subs: 1, fighters: 3, bombers: 1}
+  navy_host: PAK
+  groups: [SCO, TURKIC]
+  cities:
+  - {name: Tashkent, lat: 41.314, lon: 69.293, pop: 2184000}
+  - {name: Fargona, lat: 40.39, lon: 71.78, pop: 750000}
+  - {name: Namangan, lat: 41.0, lon: 71.67, pop: 750000}
+- id: VEN
+  name: Venezuela
+  tier: 3
+  region: South America
+  label: [7.18, -64.6]
+  align: -0.2
+  forces: {missiles: 3, ships: 2, subs: 1, fighters: 3, bombers: 1}
+  groups: []
+  cities:
+  - {name: Caracas, lat: 10.503, lon: -66.919, pop: 2985000}
+  - {name: Maracaibo, lat: 10.732, lon: -71.662, pop: 2072000}
+  - {name: Valencia, lat: 10.232, lon: -67.982, pop: 1770000}
+- id: VNM
+  name: Vietnam
+  tier: 3
+  region: South-Eastern Asia
+  label: [21.72, 105.39]
+  align: 0.05
+  forces: {missiles: 3, ships: 2, subs: 2, fighters: 2, bombers: 1}
+  groups: [ASEAN]
+  cities:
+  - {name: Hanoi, lat: 21.035, lon: 105.848, pop: 4378000}
+  - {name: Ho Chi Minh City, lat: 10.782, lon: 106.693, pop: 5314000}
+  - {name: Haiphong, lat: 20.832, lon: 106.678, pop: 1969000}
+- id: YEM
+  name: Yemen
+  tier: 3
+  region: Western Asia
+  label: [15.33, 45.87]
+  align: -0.1
+  forces: {missiles: 5, ships: 2, subs: 1, fighters: 1, bombers: 1}
+  groups: [ARAB]
+  cities:
+  - {name: Sanaa, lat: 15.357, lon: 44.205, pop: 2008000}
+  - {name: Aden, lat: 12.78, lon: 45.009, pop: 1000000}
+  - {name: Al Hudaydah, lat: 14.8, lon: 42.951, pop: 780000}
+- id: ALB
+  name: Albania
+  tier: 4
+  region: Southern Europe
+  label: [40.65, 20.11]
+  align: 0.9
+  forces: {missiles: 2, ships: 1, subs: 1, fighters: 1, bombers: 1}
+  groups: [NATO]
+  cities:
+  - {name: Tirana, lat: 41.328, lon: 19.819, pop: 895350}
+  - {name: Shkodër, lat: 42.068, lon: 19.519, pop: 155767}
+- id: ARM
+  name: Armenia
+  tier: 4
+  region: Western Asia
+  label: [40.46, 44.8]
+  align: 0.25
+  forces: {missiles: 2, ships: 1, subs: 1, fighters: 1, bombers: 1}
+  navy_host: IND
+  groups: [EAEU]
+  cities:
+  - {name: Yerevan, lat: 40.183, lon: 44.512, pop: 1102000}
+  - {name: Gyumri, lat: 40.789, lon: 43.847, pop: 148381}
+- id: BHR
+  name: Bahrain
+  tier: 4
+  region: Western Asia
+  label: [26.06, 50.55]
+  align: 0.3
+  forces: {missiles: 2, ships: 1, subs: 1, fighters: 1, bombers: 1}
+  groups: [ARAB, GCC]
+  cities:
+  - {name: Manama, lat: 26.236, lon: 50.583, pop: 563920}
+- id: BEN
+  name: Benin
+  tier: 4
+  region: Western Africa
+  label: [10.32, 2.35]
+  align: -0.1
+  forces: {missiles: 2, ships: 1, subs: 1, fighters: 1, bombers: 1}
+  groups: [ECOWAS]
+  cities:
+  - {name: Cotonou, lat: 6.402, lon: 2.518, pop: 762000}
+  - {name: Djougou, lat: 9.7, lon: 1.68, pop: 202810}
+- id: BOL
+  name: Bolivia
+  tier: 4
+  region: South America
+  label: [-16.67, -64.59]
+  align: 0.1
+  forces: {missiles: 2, ships: 1, subs: 1, fighters: 1, bombers: 1}
+  navy_host: PER
+  groups: [ANDEAN, MERCOSUR]
+  cities:
+  - {name: La Paz, lat: -16.496, lon: -68.152, pop: 1590000}
+  - {name: Sucre, lat: -19.041, lon: -65.26, pop: 224838}
+- id: BIH
+  name: Bosnia and Herzegovina
+  tier: 4
+  region: Southern Europe
+  label: [44.09, 18.07]
+  align: 0.4
+  forces: {missiles: 2, ships: 1, subs: 1, fighters: 1, bombers: 1}
+  groups: []
+  cities:
+  - {name: Sarajevo, lat: 43.85, lon: 18.383, pop: 696731}
+  - {name: Banja Luka, lat: 44.78, lon: 17.18, pop: 221738}
+- id: BWA
+  name: Botswana
+  tier: 4
+  region: Southern Africa
+  label: [-22.1, 24.18]
+  align: -0.1
+  forces: {missiles: 2, ships: 1, subs: 1, fighters: 1, bombers: 1}
+  navy_host: NAM
+  groups: [COMMONWEALTH, SADC]
+  cities:
+  - {name: Gaborone, lat: -24.646, lon: 25.912, pop: 208411}
+  - {name: Francistown, lat: -21.17, lon: 27.5, pop: 89979}
+- id: BRN
+  name: Brunei
+  tier: 4
+  region: South-Eastern Asia
+  label: [4.45, 114.55]
+  align: 0.1
+  forces: {missiles: 2, ships: 1, subs: 1, fighters: 1, bombers: 1}
+  groups: [ASEAN, COMMONWEALTH]
+  cities:
+  - {name: Bandar Seri Begawan, lat: 4.883, lon: 114.933, pop: 296500}
+- id: BFA
+  name: Burkina Faso
+  tier: 4
+  region: Western Africa
+  label: [12.67, -1.36]
+  align: -0.75
+  forces: {missiles: 2, ships: 1, subs: 1, fighters: 1, bombers: 1}
+  navy_host: TGO
+  groups: [SAHEL]
+  cities:
+  - {name: Ouagadougou, lat: 12.372, lon: -1.527, pop: 1149000}
+  - {name: Bobo Dioulasso, lat: 11.18, lon: -4.29, pop: 360106}
+- id: BDI
+  name: Burundi
+  tier: 4
+  region: Eastern Africa
+  label: [-3.33, 29.92]
+  align: -0.1
+  forces: {missiles: 2, ships: 1, subs: 1, fighters: 1, bombers: 1}
+  navy_host: TZA
+  groups: [EAC]
+  cities:
+  - {name: Bujumbura, lat: -3.376, lon: 29.36, pop: 331700}
+  - {name: Muyinga, lat: -2.852, lon: 30.317, pop: 71076}
+- id: KHM
+  name: Cambodia
+  tier: 4
+  region: South-Eastern Asia
+  label: [12.65, 104.5]
+  align: -0.5
+  forces: {missiles: 2, ships: 1, subs: 1, fighters: 1, bombers: 1}
+  groups: [ASEAN]
+  cities:
+  - {name: Phnom Penh, lat: 11.552, lon: 104.915, pop: 1466000}
+  - {name: Battambang, lat: 13.1, lon: 103.2, pop: 154773}
+- id: CMR
+  name: Cameroon
+  tier: 4
+  region: Middle Africa
+  label: [4.59, 12.47]
+  align: -0.1
+  forces: {missiles: 2, ships: 1, subs: 1, fighters: 1, bombers: 1}
+  groups: [CEMAC, COMMONWEALTH]
+  cities:
+  - {name: Yaoundé, lat: 3.869, lon: 11.515, pop: 1611000}
+  - {name: Douala, lat: 4.062, lon: 9.708, pop: 1906000}
+- id: CAF
+  name: Central African Republic
+  tier: 4
+  region: Middle Africa
+  label: [6.99, 20.91]
+  align: -0.5
+  forces: {missiles: 2, ships: 1, subs: 1, fighters: 1, bombers: 1}
+  navy_host: CMR
+  groups: [CEMAC]
+  cities:
+  - {name: Bangui, lat: 4.367, lon: 18.558, pop: 831925}
+  - {name: Mbaïki, lat: 3.87, lon: 18.0, pop: 67132}
+- id: TCD
+  name: Chad
+  tier: 4
+  region: Middle Africa
+  label: [15.14, 18.65]
+  align: -0.1
+  forces: {missiles: 2, ships: 1, subs: 1, fighters: 1, bombers: 1}
+  navy_host: CMR
+  groups: [CEMAC]
+  cities:
+  - {name: N'Djamena, lat: 12.115, lon: 15.047, pop: 989000}
+  - {name: Bongor, lat: 10.286, lon: 15.387, pop: 193941}
+- id: COG
+  name: Congo
+  tier: 4
+  region: Middle Africa
+  label: [0.14, 15.9]
+  align: -0.1
+  forces: {missiles: 2, ships: 1, subs: 1, fighters: 1, bombers: 1}
+  groups: [CEMAC]
+  cities:
+  - {name: Brazzaville, lat: -4.257, lon: 15.283, pop: 1355000}
+  - {name: Pointe-Noire, lat: -4.77, lon: 11.88, pop: 659084}
+- id: CRI
+  name: Costa Rica
+  tier: 4
+  region: Central America
+  label: [10.07, -84.08]
+  align: 0.6
+  forces: {missiles: 2, ships: 1, subs: 1, fighters: 1, bombers: 1}
+  groups: [SICA]
+  cities:
+  - {name: San José, lat: 9.937, lon: -84.086, pop: 1284000}
+  - {name: Limón, lat: 10.0, lon: -83.033, pop: 85001}
+- id: HRV
+  name: Croatia
+  tier: 4
+  region: Southern Europe
+  label: [45.81, 16.37]
+  align: 0.9
+  forces: {missiles: 2, ships: 1, subs: 1, fighters: 1, bombers: 1}
+  groups: [EU, NATO]
+  cities:
+  - {name: Zagreb, lat: 45.8, lon: 16.0, pop: 722526}
+  - {name: Split, lat: 43.52, lon: 16.47, pop: 214741}
+- id: CYP
+  name: Cyprus
+  tier: 4
+  region: Western Asia
+  label: [34.91, 33.08]
+  align: 0.8
+  forces: {missiles: 2, ships: 1, subs: 1, fighters: 1, bombers: 1}
+  groups: [COMMONWEALTH, EU]
+  cities:
+  - {name: Nicosia, lat: 35.167, lon: 33.367, pop: 224300}
+  - {name: Lemosos, lat: 34.675, lon: 33.033, pop: 154000}
+- id: CIV
+  name: Côte d'Ivoire
+  tier: 4
+  region: Western Africa
+  label: [7.49, -5.57]
+  align: -0.1
+  forces: {missiles: 2, ships: 1, subs: 1, fighters: 1, bombers: 1}
+  groups: [ECOWAS]
+  cities:
+  - {name: Abidjan, lat: 5.322, lon: -4.042, pop: 3802000}
+  - {name: Yamoussoukro, lat: 6.818, lon: -5.276, pop: 206499}
+- id: DJI
+  name: Djibouti
+  tier: 4
+  region: Eastern Africa
+  label: [11.98, 42.5]
+  align: -0.1
+  forces: {missiles: 2, ships: 1, subs: 1, fighters: 1, bombers: 1}
+  groups: [ARAB]
+  trait:
+    name: Landlord
+    effect: Can rent the same port to two rivals. Neither finds out from the other.
+    mods: {double_lease_safe: 1}
+  blurb: Five foreign navies already rent your harbour. Try to keep them from meeting.
+  cities:
+  - {name: Djibouti, lat: 11.595, lon: 43.148, pop: 923000}
+  - {name: Ali Sabih, lat: 11.156, lon: 42.713, pop: 40074}
+- id: DOM
+  name: Dominican Republic
+  tier: 4
+  region: Caribbean
+  label: [19.1, -70.65]
+  align: 0.3
+  forces: {missiles: 2, ships: 1, subs: 1, fighters: 1, bombers: 1}
+  groups: [SICA]
+  cities:
+  - {name: Santo Domingo, lat: 18.472, lon: -69.902, pop: 2154000}
+  - {name: Santiago, lat: 19.5, lon: -70.67, pop: 1550753}
+- id: ECU
+  name: Ecuador
+  tier: 4
+  region: South America
+  label: [-1.26, -78.19]
+  align: 0.2
+  forces: {missiles: 2, ships: 1, subs: 1, fighters: 1, bombers: 1}
+  groups: [ANDEAN]
+  cities:
+  - {name: Quito, lat: -0.213, lon: -78.502, pop: 1701000}
+  - {name: Guayaquil, lat: -2.218, lon: -79.922, pop: 2514000}
+- id: SLV
+  name: El Salvador
+  tier: 4
+  region: Central America
+  label: [13.69, -88.89]
+  align: 0.3
+  forces: {missiles: 2, ships: 1, subs: 1, fighters: 1, bombers: 1}
+  groups: [SICA]
+  cities:
+  - {name: San Salvador, lat: 13.712, lon: -89.205, pop: 1433000}
+  - {name: Santa Ana, lat: 13.995, lon: -89.56, pop: 234478}
+- id: GNQ
+  name: Equatorial Guinea
+  tier: 4
+  region: Middle Africa
+  label: [2.33, 8.99]
+  align: -0.35
+  forces: {missiles: 2, ships: 1, subs: 1, fighters: 1, bombers: 1}
+  groups: [CEMAC, CPLP]
+  cities:
+  - {name: Malabo, lat: 3.75, lon: 8.783, pop: 155963}
+  - {name: Bata, lat: 1.87, lon: 9.77, pop: 173046}
+- id: ERI
+  name: Eritrea
+  tier: 4
+  region: Eastern Africa
+  label: [15.79, 38.29]
+  align: -0.75
+  forces: {missiles: 2, ships: 1, subs: 1, fighters: 1, bombers: 1}
+  groups: []
+  cities:
+  - {name: Asmara, lat: 15.333, lon: 38.933, pop: 620802}
+  - {name: Mendefera, lat: 14.886, lon: 38.816, pop: 257390}
+- id: EST
+  name: Estonia
+  tier: 4
+  region: Northern Europe
+  label: [58.72, 25.87]
+  align: 0.9
+  forces: {missiles: 2, ships: 1, subs: 1, fighters: 1, bombers: 1}
+  groups: [EU, NATO]
+  cities:
+  - {name: Tallinn, lat: 59.434, lon: 24.728, pop: 394024}
+  - {name: Tartu, lat: 58.384, lon: 26.71, pop: 101092}
+- id: GAB
+  name: Gabon
+  tier: 4
+  region: Middle Africa
+  label: [-0.44, 11.84]
+  align: -0.1
+  forces: {missiles: 2, ships: 1, subs: 1, fighters: 1, bombers: 1}
+  groups: [CEMAC, COMMONWEALTH]
+  cities:
+  - {name: Libreville, lat: 0.385, lon: 9.458, pop: 578156}
+  - {name: Port-Gentil, lat: -0.72, lon: 8.78, pop: 116836}
+- id: GEO
+  name: Georgia
+  tier: 4
+  region: Western Asia
+  label: [41.87, 43.74]
+  align: 0.0
+  forces: {missiles: 2, ships: 1, subs: 1, fighters: 1, bombers: 1}
+  groups: []
+  cities:
+  - {name: Tbilisi, lat: 41.727, lon: 44.789, pop: 1100000}
+  - {name: Kutaisi, lat: 42.25, lon: 42.73, pop: 183945}
+- id: GHA
+  name: Ghana
+  tier: 4
+  region: Western Africa
+  label: [7.72, -1.04]
+  align: 0.3
+  forces: {missiles: 2, ships: 1, subs: 1, fighters: 1, bombers: 1}
+  groups: [COMMONWEALTH, ECOWAS]
+  cities:
+  - {name: Accra, lat: 5.552, lon: -0.219, pop: 2121000}
+  - {name: Kumasi, lat: 6.692, lon: -1.632, pop: 1646000}
+- id: GTM
+  name: Guatemala
+  tier: 4
+  region: Central America
+  label: [14.98, -90.5]
+  align: 0.3
+  forces: {missiles: 2, ships: 1, subs: 1, fighters: 1, bombers: 1}
+  groups: [SICA]
+  cities:
+  - {name: Guatemala City, lat: 14.623, lon: -90.529, pop: 1024000}
+  - {name: Quetzaltenango, lat: 14.83, lon: -91.52, pop: 575263}
+- id: GIN
+  name: Guinea
+  tier: 4
+  region: Western Africa
+  label: [10.62, -10.02]
+  align: -0.1
+  forces: {missiles: 2, ships: 1, subs: 1, fighters: 1, bombers: 1}
+  groups: [ECOWAS]
+  cities:
+  - {name: Conakry, lat: 9.533, lon: -13.682, pop: 1494000}
+  - {name: Gueckedou, lat: 8.554, lon: -10.151, pop: 221715}
+- id: GUY
+  name: Guyana
+  tier: 4
+  region: South America
+  label: [5.12, -58.94]
+  align: 0.2
+  forces: {missiles: 2, ships: 1, subs: 1, fighters: 1, bombers: 1}
+  groups: [CARICOM, COMMONWEALTH]
+  cities:
+  - {name: Georgetown, lat: 6.802, lon: -58.167, pop: 264350}
+  - {name: New Amsterdam, lat: 6.25, lon: -57.53, pop: 46874}
+- id: HTI
+  name: Haiti
+  tier: 4
+  region: Caribbean
+  label: [19.26, -72.22]
+  align: 0.3
+  forces: {missiles: 2, ships: 1, subs: 1, fighters: 1, bombers: 1}
+  groups: [CARICOM]
+  cities:
+  - {name: Port-au-Prince, lat: 18.543, lon: -72.338, pop: 1998000}
+  - {name: Cap-Haïtien, lat: 19.759, lon: -72.213, pop: 281487}
+- id: HND
+  name: Honduras
+  tier: 4
+  region: Central America
+  label: [14.79, -86.89]
+  align: 0.3
+  forces: {missiles: 2, ships: 1, subs: 1, fighters: 1, bombers: 1}
+  groups: [SICA]
+  cities:
+  - {name: Tegucigalpa, lat: 14.104, lon: -87.219, pop: 946000}
+  - {name: San Pedro Sula, lat: 15.5, lon: -88.03, pop: 680091}
+- id: ISL
+  name: Iceland
+  tier: 4
+  region: Northern Europe
+  label: [64.78, -18.67]
+  align: 0.9
+  forces: {missiles: 1, ships: 2, subs: 1, fighters: 1, bombers: 1}
+  groups: [NATO, NORDIC]
+  trait:
+    name: The gate
+    effect: Sees any submarine crossing between Greenland and Britain.
+    mods: {gate: 1}
+  blurb: Six units and one of the most valuable ports on Earth. Three large countries want it.
+  cities:
+  - {name: Reykjavík, lat: 64.15, lon: -21.95, pop: 166212}
+  - {name: Akureyri, lat: 65.667, lon: -18.1, pop: 16563}
+- id: IRL
+  name: Ireland
+  tier: 4
+  region: Northern Europe
+  label: [53.08, -7.8]
+  align: 0.8
+  forces: {missiles: 2, ships: 1, subs: 1, fighters: 1, bombers: 1}
+  groups: [EU]
+  trait:
+    name: Blue helmets
+    effect: Ceasefires it brokers last half as long again.
+    mods: {truce_x: 1.5}
+  cities:
+  - {name: Dublin, lat: 53.335, lon: -6.251, pop: 1059000}
+  - {name: Cork, lat: 51.899, lon: -8.496, pop: 188907}
+- id: JAM
+  name: Jamaica
+  tier: 4
+  region: Caribbean
+  label: [18.14, -77.32]
+  align: 0.3
+  forces: {missiles: 2, ships: 1, subs: 1, fighters: 1, bombers: 1}
+  groups: [CARICOM, COMMONWEALTH]
+  cities:
+  - {name: Kingston, lat: 17.977, lon: -76.767, pop: 937700}
+  - {name: May Pen, lat: 17.967, lon: -77.233, pop: 135142}
+- id: XKX
+  name: Kosovo
+  tier: 4
+  region: Southern Europe
+  label: [42.59, 20.86]
+  align: 0.9
+  forces: {missiles: 2, ships: 1, subs: 1, fighters: 1, bombers: 1}
+  navy_host: ALB
+  groups: []
+  cities:
+  - {name: Pristina, lat: 42.667, lon: 21.166, pop: 465186}
+  - {name: Prizren, lat: 42.229, lon: 20.75, pop: 171464}
+- id: KGZ
+  name: Kyrgyzstan
+  tier: 4
+  region: Central Asia
+  label: [41.67, 74.53]
+  align: -0.6
+  forces: {missiles: 2, ships: 1, subs: 1, fighters: 1, bombers: 1}
+  navy_host: RUS
+  groups: [CSTO, EAEU, SCO, TURKIC]
+  cities:
+  - {name: Bishkek, lat: 42.875, lon: 74.583, pop: 837000}
+  - {name: Osh, lat: 40.54, lon: 72.79, pop: 391277}
+- id: LAO
+  name: Laos
+  tier: 4
+  region: South-Eastern Asia
+  label: [19.43, 102.53]
+  align: -0.6
+  forces: {missiles: 2, ships: 1, subs: 1, fighters: 1, bombers: 1}
+  navy_host: VNM
+  groups: [ASEAN]
+  cities:
+  - {name: Vientiane, lat: 17.967, lon: 102.6, pop: 754000}
+  - {name: Louangphrabang, lat: 19.885, lon: 102.142, pop: 107142}
+- id: LVA
+  name: Latvia
+  tier: 4
+  region: Northern Europe
+  label: [57.07, 25.46]
+  align: 0.9
+  forces: {missiles: 2, ships: 1, subs: 1, fighters: 1, bombers: 1}
+  groups: [EU, NATO]
+  cities:
+  - {name: Riga, lat: 56.95, lon: 24.1, pop: 742572}
+  - {name: Daugavpils, lat: 55.88, lon: 26.51, pop: 111564}
+- id: LBN
+  name: Lebanon
+  tier: 4
+  region: Western Asia
+  label: [34.13, 35.99]
+  align: 0.15
+  forces: {missiles: 2, ships: 1, subs: 1, fighters: 1, bombers: 1}
+  groups: [ARAB]
+  cities:
+  - {name: Beirut, lat: 33.874, lon: 35.508, pop: 1846000}
+  - {name: Ṭarābulus, lat: 34.422, lon: 35.868, pop: 530000}
+- id: LBR
+  name: Liberia
+  tier: 4
+  region: Western Africa
+  label: [6.45, -9.46]
+  align: 0.4
+  forces: {missiles: 2, ships: 1, subs: 1, fighters: 1, bombers: 1}
+  groups: [ECOWAS]
+  cities:
+  - {name: Monrovia, lat: 6.315, lon: -10.8, pop: 1041000}
+  - {name: Buchanan, lat: 5.916, lon: -10.052, pop: 48315}
+- id: LTU
+  name: Lithuania
+  tier: 4
+  region: Northern Europe
+  label: [55.1, 24.09]
+  align: 0.9
+  forces: {missiles: 2, ships: 1, subs: 1, fighters: 1, bombers: 1}
+  groups: [EU, NATO]
+  cities:
+  - {name: Vilnius, lat: 54.683, lon: 25.317, pop: 542366}
+  - {name: Kaunas, lat: 54.95, lon: 23.88, pop: 374643}
+- id: LUX
+  name: Luxembourg
+  tier: 4
+  region: Western Europe
+  label: [49.73, 6.08]
+  align: 0.9
+  forces: {missiles: 2, ships: 1, subs: 1, fighters: 1, bombers: 1}
+  navy_host: BEL
+  groups: [EU, NATO]
+  cities:
+  - {name: Luxembourg, lat: 49.612, lon: 6.13, pop: 107260}
+- id: MDG
+  name: Madagascar
+  tier: 4
+  region: Eastern Africa
+  label: [-18.63, 46.7]
+  align: -0.1
+  forces: {missiles: 2, ships: 1, subs: 1, fighters: 1, bombers: 1}
+  groups: [SADC]
+  cities:
+  - {name: Antananarivo, lat: -18.915, lon: 47.515, pop: 1697000}
+  - {name: Antsirabe, lat: -19.85, lon: 47.033, pop: 307921}
+- id: MWI
+  name: Malawi
+  tier: 4
+  region: Eastern Africa
+  label: [-13.39, 33.61]
+  align: -0.1
+  forces: {missiles: 2, ships: 1, subs: 1, fighters: 1, bombers: 1}
+  navy_host: MOZ
+  groups: [COMMONWEALTH, SADC]
+  cities:
+  - {name: Lilongwe, lat: -13.983, lon: 33.783, pop: 646750}
+  - {name: Blantyre, lat: -15.79, lon: 34.99, pop: 584877}
+- id: MLI
+  name: Mali
+  tier: 4
+  region: Western Africa
+  label: [18.69, -2.04]
+  align: -0.75
+  forces: {missiles: 2, ships: 1, subs: 1, fighters: 1, bombers: 1}
+  navy_host: SEN
+  groups: [SAHEL]
+  cities:
+  - {name: Bamako, lat: 12.652, lon: -8.002, pop: 1494000}
+  - {name: Sikasso, lat: 11.32, lon: -5.68, pop: 225753}
+- id: MRT
+  name: Mauritania
+  tier: 4
+  region: Western Africa
+  label: [19.59, -9.74]
+  align: -0.1
+  forces: {missiles: 2, ships: 1, subs: 1, fighters: 1, bombers: 1}
+  groups: [ARAB]
+  cities:
+  - {name: Nouakchott, lat: 18.086, lon: -15.975, pop: 742144}
+  - {name: Saint-Louis, lat: 16.02, lon: -16.51, pop: 220792}
+- id: MDA
+  name: Moldova
+  tier: 4
+  region: Eastern Europe
+  label: [47.43, 28.49]
+  align: 0.6
+  forces: {missiles: 2, ships: 1, subs: 1, fighters: 1, bombers: 1}
+  navy_host: ROU
+  groups: []
+  cities:
+  - {name: Chișinău, lat: 47.005, lon: 28.858, pop: 688134}
+  - {name: Tiraspol, lat: 46.853, lon: 29.64, pop: 157000}
+- id: MNG
+  name: Mongolia
+  tier: 4
+  region: Eastern Asia
+  label: [46.0, 104.15]
+  align: 0.15
+  forces: {missiles: 2, ships: 1, subs: 1, fighters: 1, bombers: 1}
+  navy_host: RUS
+  groups: []
+  trait:
+    name: Third neighbour
+    effect: Friendships with distant countries grow twice as fast.
+    mods: {distant_trust_x: 2.0}
+  blurb: Two giant neighbours and nowhere to hide. You win by being useful to both of them.
+  cities:
+  - {name: Ulaanbaatar, lat: 47.919, lon: 106.915, pop: 885000}
+  - {name: Erdenet, lat: 49.053, lon: 104.118, pop: 79647}
+- id: MNE
+  name: Montenegro
+  tier: 4
+  region: Southern Europe
+  label: [42.8, 19.14]
+  align: 0.9
+  forces: {missiles: 2, ships: 1, subs: 1, fighters: 1, bombers: 1}
+  groups: [NATO]
+  cities:
+  - {name: Podgorica, lat: 42.466, lon: 19.266, pop: 145850}
+- id: MOZ
+  name: Mozambique
+  tier: 4
+  region: Eastern Africa
+  label: [-13.94, 37.84]
+  align: -0.1
+  forces: {missiles: 2, ships: 1, subs: 1, fighters: 1, bombers: 1}
+  groups: [COMMONWEALTH, CPLP, SADC]
+  cities:
+  - {name: Maputo, lat: -25.953, lon: 32.587, pop: 1446000}
+  - {name: Beira, lat: -19.82, lon: 34.87, pop: 530604}
+- id: NAM
+  name: Namibia
+  tier: 4
+  region: Southern Africa
+  label: [-20.58, 17.11]
+  align: -0.2
+  forces: {missiles: 2, ships: 1, subs: 1, fighters: 1, bombers: 1}
+  groups: [COMMONWEALTH, SADC]
+  cities:
+  - {name: Windhoek, lat: -22.57, lon: 17.084, pop: 268132}
+  - {name: Rundu, lat: -17.92, lon: 19.75, pop: 58172}
+- id: NPL
+  name: Nepal
+  tier: 4
+  region: Southern Asia
+  label: [28.3, 83.64]
+  align: 0.0
+  forces: {missiles: 2, ships: 1, subs: 1, fighters: 1, bombers: 1}
+  navy_host: IND
+  groups: [SAARC]
+  cities:
+  - {name: Kathmandu, lat: 27.719, lon: 85.315, pop: 895000}
+  - {name: Hetauda, lat: 27.417, lon: 85.033, pop: 232334}
+- id: NIC
+  name: Nicaragua
+  tier: 4
+  region: Central America
+  label: [12.67, -85.07]
+  align: -0.8
+  forces: {missiles: 2, ships: 1, subs: 1, fighters: 1, bombers: 1}
+  groups: [SICA]
+  cities:
+  - {name: Managua, lat: 12.155, lon: -86.27, pop: 920000}
+  - {name: León, lat: 12.436, lon: -86.879, pop: 164441}
+- id: NER
+  name: Niger
+  tier: 4
+  region: Western Africa
+  label: [17.45, 9.5]
+  align: -0.75
+  forces: {missiles: 2, ships: 1, subs: 1, fighters: 1, bombers: 1}
+  navy_host: TGO
+  groups: [SAHEL]
+  cities:
+  - {name: Niamey, lat: 13.519, lon: 2.115, pop: 915000}
+  - {name: Niamey, lat: 13.492, lon: 7.096, pop: 232555}
+- id: MKD
+  name: North Macedonia
+  tier: 4
+  region: Southern Europe
+  label: [41.56, 21.56]
+  align: 0.9
+  forces: {missiles: 2, ships: 1, subs: 1, fighters: 1, bombers: 1}
+  navy_host: GRC
+  groups: [NATO]
+  cities:
+  - {name: Skopje, lat: 42.0, lon: 21.433, pop: 494087}
+  - {name: Bitola, lat: 41.039, lon: 21.34, pop: 86528}
+- id: PSE
+  name: Palestine
+  tier: 4
+  region: Western Asia
+  label: [32.05, 35.29]
+  align: -0.3
+  forces: {missiles: 2, ships: 1, subs: 1, fighters: 1, bombers: 1}
+  groups: [ARAB]
+  cities:
+  - {name: Ramallah, lat: 31.903, lon: 35.206, pop: 24599}
+- id: PAN
+  name: Panama
+  tier: 4
+  region: Central America
+  label: [8.72, -80.35]
+  align: 0.5
+  forces: {missiles: 2, ships: 1, subs: 1, fighters: 1, bombers: 1}
+  groups: [SICA]
+  trait:
+    name: The locks
+    effect: Collects a toll of 6 Budget a day while the canal is open.
+    mods: {extra_income: 6}
+  cities:
+  - {name: Panama City, lat: 8.97, lon: -79.535, pop: 1281000}
+  - {name: Colón, lat: 9.365, lon: -79.875, pop: 204000}
+- id: PNG
+  name: Papua New Guinea
+  tier: 4
+  region: Melanesia
+  label: [-5.7, 143.91]
+  align: 0.55
+  forces: {missiles: 2, ships: 1, subs: 1, fighters: 1, bombers: 1}
+  groups: [COMMONWEALTH, PIF]
+  cities:
+  - {name: Port Moresby, lat: -9.465, lon: 147.193, pop: 283733}
+  - {name: Lae, lat: -6.733, lon: 146.99, pop: 131052}
+- id: PRY
+  name: Paraguay
+  tier: 4
+  region: South America
+  label: [-21.67, -60.15]
+  align: 0.5
+  forces: {missiles: 2, ships: 1, subs: 1, fighters: 1, bombers: 1}
+  navy_host: URY
+  groups: [MERCOSUR]
+  cities:
+  - {name: Asunción, lat: -25.294, lon: -57.643, pop: 1870000}
+  - {name: Encarnación, lat: -27.347, lon: -55.874, pop: 357119}
+- id: RWA
+  name: Rwanda
+  tier: 4
+  region: Eastern Africa
+  label: [-1.9, 30.1]
+  align: 0.1
+  forces: {missiles: 2, ships: 1, subs: 1, fighters: 1, bombers: 1}
+  navy_host: KEN
+  groups: [COMMONWEALTH, EAC]
+  cities:
+  - {name: Kigali, lat: -1.952, lon: 30.059, pop: 860000}
+  - {name: Nyanza, lat: -2.35, lon: 29.74, pop: 225209}
+- id: SEN
+  name: Senegal
+  tier: 4
+  region: Western Africa
+  label: [15.14, -14.78]
+  align: 0.2
+  forces: {missiles: 2, ships: 1, subs: 1, fighters: 1, bombers: 1}
+  groups: [ECOWAS]
+  cities:
+  - {name: Dakar, lat: 14.718, lon: -17.475, pop: 2604000}
+  - {name: Thiès, lat: 14.81, lon: -16.93, pop: 293001}
+- id: SLE
+  name: Sierra Leone
+  tier: 4
+  region: Western Africa
+  label: [8.62, -11.76]
+  align: -0.1
+  forces: {missiles: 2, ships: 1, subs: 1, fighters: 1, bombers: 1}
+  groups: [COMMONWEALTH, ECOWAS]
+  cities:
+  - {name: Freetown, lat: 8.472, lon: -13.236, pop: 827000}
+  - {name: Bo, lat: 7.97, lon: -11.74, pop: 174354}
+- id: SVN
+  name: Slovenia
+  tier: 4
+  region: Southern Europe
+  label: [46.06, 14.92]
+  align: 0.9
+  forces: {missiles: 2, ships: 1, subs: 1, fighters: 1, bombers: 1}
+  groups: [EU, NATO]
+  cities:
+  - {name: Ljubljana, lat: 46.055, lon: 14.515, pop: 314807}
+  - {name: Maribor, lat: 46.54, lon: 15.65, pop: 114228}
+- id: SOM
+  name: Somalia
+  tier: 4
+  region: Eastern Africa
+  label: [3.57, 45.19]
+  align: -0.1
+  forces: {missiles: 2, ships: 1, subs: 1, fighters: 1, bombers: 1}
+  groups: [ARAB, EAC]
+  cities:
+  - {name: Mogadishu, lat: 2.069, lon: 45.365, pop: 1100000}
+  - {name: Kismaayo, lat: -0.357, lon: 42.518, pop: 234852}
+- id: SSD
+  name: South Sudan
+  tier: 4
+  region: Eastern Africa
+  label: [7.23, 30.39]
+  align: -0.1
+  forces: {missiles: 2, ships: 1, subs: 1, fighters: 1, bombers: 1}
+  navy_host: KEN
+  groups: [EAC]
+  cities:
+  - {name: Yei, lat: 4.09, lon: 30.68, pop: 185000}
+  - {name: Malakal, lat: 9.537, lon: 31.656, pop: 160765}
+- id: SUR
+  name: Suriname
+  tier: 4
+  region: South America
+  label: [4.14, -55.91]
+  align: 0.2
+  forces: {missiles: 2, ships: 1, subs: 1, fighters: 1, bombers: 1}
+  groups: [CARICOM]
+  cities:
+  - {name: Paramaribo, lat: 5.835, lon: -55.167, pop: 254169}
+  - {name: Cottica, lat: 3.85, lon: -54.233, pop: 29210}
+- id: TJK
+  name: Tajikistan
+  tier: 4
+  region: Central Asia
+  label: [38.2, 72.59]
+  align: -0.6
+  forces: {missiles: 2, ships: 1, subs: 1, fighters: 1, bombers: 1}
+  navy_host: PAK
+  groups: [CSTO, SCO]
+  cities:
+  - {name: Dushanbe, lat: 38.56, lon: 68.774, pop: 1086244}
+  - {name: Khujand, lat: 40.29, lon: 69.62, pop: 437684}
+- id: TZA
+  name: Tanzania
+  tier: 4
+  region: Eastern Africa
+  label: [-6.05, 34.96]
+  align: -0.1
+  forces: {missiles: 2, ships: 1, subs: 1, fighters: 1, bombers: 1}
+  groups: [COMMONWEALTH, EAC, SADC]
+  cities:
+  - {name: Dar es Salaam, lat: -6.798, lon: 39.266, pop: 2930000}
+  - {name: Moshi, lat: -3.34, lon: 37.34, pop: 721018}
+- id: TGO
+  name: Togo
+  tier: 4
+  region: Western Africa
+  label: [8.81, 1.06]
+  align: -0.1
+  forces: {missiles: 2, ships: 1, subs: 1, fighters: 1, bombers: 1}
+  groups: [COMMONWEALTH, ECOWAS]
+  cities:
+  - {name: Lomé, lat: 6.134, lon: 1.221, pop: 1452000}
+  - {name: Sokodé, lat: 8.99, lon: 1.15, pop: 117811}
+- id: TTO
+  name: Trinidad and Tobago
+  tier: 4
+  region: Caribbean
+  label: [11.0, -60.92]
+  align: 0.3
+  forces: {missiles: 2, ships: 1, subs: 1, fighters: 1, bombers: 1}
+  groups: [CARICOM, COMMONWEALTH]
+  cities:
+  - {name: Port-of-Spain, lat: 10.652, lon: -61.517, pop: 294934}
+  - {name: San Fernando, lat: 10.28, lon: -61.459, pop: 166039}
+- id: TKM
+  name: Turkmenistan
+  tier: 4
+  region: Central Asia
+  label: [39.86, 58.68]
+  align: -0.2
+  forces: {missiles: 2, ships: 1, subs: 1, fighters: 1, bombers: 1}
+  navy_host: TUR
+  groups: []
+  cities:
+  - {name: Ashgabat, lat: 37.95, lon: 58.383, pop: 727700}
+  - {name: Türkmenabat, lat: 39.11, lon: 63.58, pop: 234817}
+- id: UGA
+  name: Uganda
+  tier: 4
+  region: Eastern Africa
+  label: [1.97, 32.95]
+  align: -0.1
+  forces: {missiles: 2, ships: 1, subs: 1, fighters: 1, bombers: 1}
+  navy_host: KEN
+  groups: [COMMONWEALTH, EAC]
+  cities:
+  - {name: Kampala, lat: 0.319, lon: 32.581, pop: 1420000}
+  - {name: Mbale, lat: 1.09, lon: 34.17, pop: 402368}
+- id: URY
+  name: Uruguay
+  tier: 4
+  region: South America
+  label: [-32.96, -55.97]
+  align: 0.2
+  forces: {missiles: 2, ships: 1, subs: 1, fighters: 1, bombers: 1}
+  groups: [MERCOSUR]
+  cities:
+  - {name: Montevideo, lat: -34.856, lon: -56.173, pop: 1513000}
+  - {name: Rivera, lat: -30.9, lon: -55.56, pop: 200000}
+- id: ZMB
+  name: Zambia
+  tier: 4
+  region: Eastern Africa
+  label: [-14.66, 26.4]
+  align: -0.1
+  forces: {missiles: 2, ships: 1, subs: 1, fighters: 1, bombers: 1}
+  navy_host: TZA
+  groups: [COMMONWEALTH, SADC]
+  cities:
+  - {name: Lusaka, lat: -15.415, lon: 28.281, pop: 1328000}
+  - {name: Kitwe, lat: -12.81, lon: 28.22, pop: 404901}
+- id: ZWE
+  name: Zimbabwe
+  tier: 4
+  region: Eastern Africa
+  label: [-18.91, 29.93]
+  align: -0.5
+  forces: {missiles: 2, ships: 1, subs: 1, fighters: 1, bombers: 1}
+  navy_host: MOZ
+  groups: [SADC]
+  cities:
+  - {name: Harare, lat: -17.816, lon: 31.043, pop: 1572000}
+  - {name: Bulawayo, lat: -20.17, lon: 28.58, pop: 699385}
+- id: AND
+  name: Andorra
+  tier: 5
+  region: Southern Europe
+  label: [42.55, 1.54]
+  align: 0.8
+  forces: {missiles: 1, ships: 1, subs: 1, fighters: 1, bombers: 1}
+  navy_host: ESP
+  groups: []
+  cities:
+  - {name: Andorra, lat: 42.5, lon: 1.516, pop: 53998}
+- id: ATG
+  name: Antigua and Barbuda
+  tier: 5
+  region: Caribbean
+  label: [17.35, -61.79]
+  align: 0.3
+  forces: {missiles: 1, ships: 1, subs: 1, fighters: 1, bombers: 1}
+  groups: [CARICOM, COMMONWEALTH]
+  cities:
+  - {name: Saint John's, lat: 17.118, lon: -61.85, pop: 35499}
+- id: BHS
+  name: Bahamas
+  tier: 5
+  region: Caribbean
+  label: [26.4, -77.15]
+  align: 0.3
+  forces: {missiles: 1, ships: 1, subs: 1, fighters: 1, bombers: 1}
+  groups: [CARICOM, COMMONWEALTH]
+  cities:
+  - {name: Nassau, lat: 25.083, lon: -77.35, pop: 227940}
+- id: BRB
+  name: Barbados
+  tier: 5
+  region: Caribbean
+  label: [13.16, -59.57]
+  align: 0.3
+  forces: {missiles: 1, ships: 1, subs: 1, fighters: 1, bombers: 1}
+  groups: [CARICOM, COMMONWEALTH]
+  cities:
+  - {name: Bridgetown, lat: 13.102, lon: -59.617, pop: 191152}
+- id: BLZ
+  name: Belize
+  tier: 5
+  region: Central America
+  label: [17.2, -88.71]
+  align: 0.5
+  forces: {missiles: 1, ships: 1, subs: 1, fighters: 1, bombers: 1}
+  groups: [CARICOM, COMMONWEALTH, SICA]
+  cities:
+  - {name: Belmopan, lat: 17.252, lon: -88.767, pop: 15220}
+- id: BTN
+  name: Bhutan
+  tier: 5
+  region: Southern Asia
+  label: [27.54, 90.04]
+  align: 0.15
+  forces: {missiles: 1, ships: 1, subs: 1, fighters: 1, bombers: 1}
+  navy_host: IND
+  groups: [SAARC]
+  cities:
+  - {name: Thimphu, lat: 27.473, lon: 89.639, pop: 98676}
+- id: CPV
+  name: Cabo Verde
+  tier: 5
+  region: Western Africa
+  label: [15.07, -23.64]
+  align: -0.1
+  forces: {missiles: 1, ships: 1, subs: 1, fighters: 1, bombers: 1}
+  groups: [CPLP, ECOWAS]
+  cities:
+  - {name: Praia, lat: 14.917, lon: -23.517, pop: 113364}
+- id: COM
+  name: Comoros
+  tier: 5
+  region: Eastern Africa
+  label: [-11.73, 43.32]
+  align: -0.1
+  forces: {missiles: 1, ships: 1, subs: 1, fighters: 1, bombers: 1}
+  groups: [ARAB, SADC]
+  cities:
+  - {name: Moroni, lat: -11.704, lon: 43.24, pop: 128698}
+- id: DMA
+  name: Dominica
+  tier: 5
+  region: Caribbean
+  label: [15.46, -61.34]
+  align: 0.3
+  forces: {missiles: 1, ships: 1, subs: 1, fighters: 1, bombers: 1}
+  groups: [CARICOM, COMMONWEALTH]
+  cities:
+  - {name: Roseau, lat: 15.301, lon: -61.387, pop: 23336}
+- id: SWZ
+  name: Eswatini
+  tier: 5
+  region: Southern Africa
+  label: [-26.53, 31.47]
+  align: -0.1
+  forces: {missiles: 1, ships: 1, subs: 1, fighters: 1, bombers: 1}
+  navy_host: MOZ
+  groups: [COMMONWEALTH, SADC]
+  cities:
+  - {name: Mbabane, lat: -26.317, lon: 31.133, pop: 90138}
+- id: FJI
+  name: Fiji
+  tier: 5
+  region: Melanesia
+  label: [-17.83, 177.98]
+  align: 0.55
+  forces: {missiles: 1, ships: 1, subs: 1, fighters: 1, bombers: 1}
+  groups: [COMMONWEALTH, PIF]
+  cities:
+  - {name: Suva, lat: -18.133, lon: 178.442, pop: 175399}
+- id: GMB
+  name: Gambia
+  tier: 5
+  region: Western Africa
+  label: [13.64, -15.0]
+  align: -0.1
+  forces: {missiles: 1, ships: 1, subs: 1, fighters: 1, bombers: 1}
+  groups: [COMMONWEALTH, ECOWAS]
+  cities:
+  - {name: Banjul, lat: 13.454, lon: -16.592, pop: 43094}
+- id: GRD
+  name: Grenada
+  tier: 5
+  region: Caribbean
+  label: [12.11, -61.68]
+  align: 0.3
+  forces: {missiles: 1, ships: 1, subs: 1, fighters: 1, bombers: 1}
+  groups: [CARICOM, COMMONWEALTH]
+  cities:
+  - {name: Saint George's, lat: 12.053, lon: -61.742, pop: 33734}
+- id: GNB
+  name: Guinea-Bissau
+  tier: 5
+  region: Western Africa
+  label: [12.16, -14.52]
+  align: -0.1
+  forces: {missiles: 1, ships: 1, subs: 1, fighters: 1, bombers: 1}
+  groups: [CPLP, ECOWAS]
+  cities:
+  - {name: Bissau, lat: 11.865, lon: -15.598, pop: 403339}
+- id: KIR
+  name: Kiribati
+  tier: 5
+  region: Micronesia
+  label: [1.82, -157.38]
+  align: 0.1
+  forces: {missiles: 1, ships: 1, subs: 1, fighters: 1, bombers: 1}
+  groups: [COMMONWEALTH, PIF]
+  cities:
+  - {name: Tarawa, lat: 1.338, lon: 173.018, pop: 28802}
+- id: LSO
+  name: Lesotho
+  tier: 5
+  region: Southern Africa
+  label: [-29.48, 28.25]
+  align: -0.1
+  forces: {missiles: 1, ships: 1, subs: 1, fighters: 1, bombers: 1}
+  navy_host: ZAF
+  groups: [COMMONWEALTH, SADC]
+  cities:
+  - {name: Maseru, lat: -29.317, lon: 27.483, pop: 361324}
+- id: LIE
+  name: Liechtenstein
+  tier: 5
+  region: Western Europe
+  label: [47.11, 9.56]
+  align: 0.8
+  forces: {missiles: 1, ships: 1, subs: 1, fighters: 1, bombers: 1}
+  navy_host: ITA
+  groups: []
+  cities:
+  - {name: Vaduz, lat: 47.134, lon: 9.517, pop: 36281}
+- id: MDV
+  name: Maldives
+  tier: 5
+  region: Southern Asia
+  label: [4.17, 73.51]
+  align: -0.05
+  forces: {missiles: 1, ships: 1, subs: 1, fighters: 1, bombers: 1}
+  groups: [COMMONWEALTH, SAARC]
+  cities:
+  - {name: Malé, lat: 4.167, lon: 73.5, pop: 112927}
+- id: MLT
+  name: Malta
+  tier: 5
+  region: Southern Europe
+  label: [35.89, 14.43]
+  align: 0.7
+  forces: {missiles: 1, ships: 1, subs: 1, fighters: 1, bombers: 1}
+  groups: [COMMONWEALTH, EU]
+  cities:
+  - {name: Valletta, lat: 35.9, lon: 14.515, pop: 368250}
+- id: MHL
+  name: Marshall Islands
+  tier: 5
+  region: Micronesia
+  label: [7.08, 171.19]
+  align: 0.75
+  forces: {missiles: 1, ships: 1, subs: 1, fighters: 1, bombers: 1}
+  groups: [PIF]
+  cities:
+  - {name: Majuro, lat: 7.103, lon: 171.38, pop: 25400}
+- id: MUS
+  name: Mauritius
+  tier: 5
+  region: Eastern Africa
+  label: [-20.3, 57.57]
+  align: 0
+  forces: {missiles: 1, ships: 1, subs: 1, fighters: 1, bombers: 1}
+  groups: [COMMONWEALTH, SADC]
+  cities:
+  - {name: Port Louis, lat: -20.167, lon: 57.5, pop: 595491}
+- id: FSM
+  name: Micronesia
+  tier: 5
+  region: Micronesia
+  label: [6.89, 158.23]
+  align: 0.7
+  forces: {missiles: 1, ships: 1, subs: 1, fighters: 1, bombers: 1}
+  groups: [PIF]
+  cities:
+  - {name: Palikir, lat: 6.917, lon: 158.15, pop: 4645}
+- id: MCO
+  name: Monaco
+  tier: 5
+  region: Western Europe
+  label: [43.74, 7.4]
+  align: 0.8
+  forces: {missiles: 1, ships: 1, subs: 1, fighters: 1, bombers: 1}
+  groups: []
+  cities:
+  - {name: Monaco, lat: 43.74, lon: 7.407, pop: 36371}
+- id: NRU
+  name: Nauru
+  tier: 5
+  region: Micronesia
+  label: [-0.52, 166.93]
+  align: 0.4
+  forces: {missiles: 1, ships: 1, subs: 1, fighters: 1, bombers: 1}
+  groups: [COMMONWEALTH, PIF]
+  cities:
+  - {name: Nauru, lat: -0.52, lon: 166.933, pop: 12581}
+- id: PLW
+  name: Palau
+  tier: 5
+  region: Micronesia
+  label: [7.52, 134.58]
+  align: 0.8
+  forces: {missiles: 1, ships: 1, subs: 1, fighters: 1, bombers: 1}
+  groups: [PIF]
+  cities:
+  - {name: Melekeok, lat: 7.487, lon: 134.627, pop: 7026}
+- id: KNA
+  name: Saint Kitts and Nevis
+  tier: 5
+  region: Caribbean
+  label: [17.34, -62.76]
+  align: 0.3
+  forces: {missiles: 1, ships: 1, subs: 1, fighters: 1, bombers: 1}
+  groups: [CARICOM, COMMONWEALTH]
+  cities:
+  - {name: Basseterre, lat: 17.302, lon: -62.717, pop: 21887}
+- id: LCA
+  name: Saint Lucia
+  tier: 5
+  region: Caribbean
+  label: [13.89, -60.98]
+  align: 0.3
+  forces: {missiles: 1, ships: 1, subs: 1, fighters: 1, bombers: 1}
+  groups: [CARICOM, COMMONWEALTH]
+  cities:
+  - {name: Castries, lat: 14.002, lon: -61.0, pop: 37963}
+- id: VCT
+  name: Saint Vincent and the Grenadines
+  tier: 5
+  region: Caribbean
+  label: [13.09, -61.34]
+  align: 0.3
+  forces: {missiles: 1, ships: 1, subs: 1, fighters: 1, bombers: 1}
+  groups: [CARICOM, COMMONWEALTH]
+  cities:
+  - {name: Kingstown, lat: 13.148, lon: -61.212, pop: 49485}
+- id: WSM
+  name: Samoa
+  tier: 5
+  region: Polynesia
+  label: [-13.64, -172.44]
+  align: 0.55
+  forces: {missiles: 1, ships: 1, subs: 1, fighters: 1, bombers: 1}
+  groups: [COMMONWEALTH, PIF]
+  cities:
+  - {name: Apia, lat: -13.842, lon: -171.739, pop: 61916}
+- id: SMR
+  name: San Marino
+  tier: 5
+  region: Southern Europe
+  label: [43.93, 12.44]
+  align: 0.7
+  forces: {missiles: 1, ships: 1, subs: 1, fighters: 1, bombers: 1}
+  navy_host: ITA
+  groups: []
+  cities:
+  - {name: San Marino, lat: 43.936, lon: 12.442, pop: 29579}
+- id: SYC
+  name: Seychelles
+  tier: 5
+  region: Eastern Africa
+  label: [-4.68, 55.48]
+  align: 0
+  forces: {missiles: 1, ships: 1, subs: 1, fighters: 1, bombers: 1}
+  groups: [COMMONWEALTH, SADC]
+  cities:
+  - {name: Victoria, lat: -4.617, lon: 55.45, pop: 33576}
+- id: SLB
+  name: Solomon Islands
+  tier: 5
+  region: Melanesia
+  label: [-8.03, 159.17]
+  align: 0.0
+  forces: {missiles: 1, ships: 1, subs: 1, fighters: 1, bombers: 1}
+  groups: [COMMONWEALTH, PIF]
+  cities:
+  - {name: Honiara, lat: -9.438, lon: 159.95, pop: 76328}
+- id: STP
+  name: São Tomé and Príncipe
+  tier: 5
+  region: Middle Africa
+  label: [0.97, 7.02]
+  align: -0.1
+  forces: {missiles: 1, ships: 1, subs: 1, fighters: 1, bombers: 1}
+  groups: [CPLP]
+  cities:
+  - {name: São Tomé, lat: 0.333, lon: 6.733, pop: 88219}
+- id: TLS
+  name: Timor-Leste
+  tier: 5
+  region: South-Eastern Asia
+  label: [-8.8, 125.85]
+  align: 0.2
+  forces: {missiles: 1, ships: 1, subs: 1, fighters: 1, bombers: 1}
+  groups: [ASEAN, CPLP]
+  cities:
+  - {name: Dili, lat: -8.559, lon: 125.579, pop: 234331}
+- id: TON
+  name: Tonga
+  tier: 5
+  region: Polynesia
+  label: [-21.21, -175.16]
+  align: 0.55
+  forces: {missiles: 1, ships: 1, subs: 1, fighters: 1, bombers: 1}
+  groups: [COMMONWEALTH, PIF]
+  cities:
+  - {name: Nuku'alofa, lat: -21.139, lon: -175.221, pop: 42620}
+- id: TUV
+  name: Tuvalu
+  tier: 5
+  region: Polynesia
+  label: [-8.51, 179.21]
+  align: 0.55
+  forces: {missiles: 1, ships: 1, subs: 1, fighters: 1, bombers: 1}
+  groups: [COMMONWEALTH, PIF]
+  trait:
+    name: One of everything
+    effect: Five units, one vote, and nobody ever suspects it.
+    mods: {never_suspected: 1}
+  blurb: Five units, nine islands and one vote that counts the same as China's.
+  cities:
+  - {name: Funafuti, lat: -8.517, lon: 179.217, pop: 4749}
+- id: VUT
+  name: Vanuatu
+  tier: 5
+  region: Melanesia
+  label: [-15.37, 166.91]
+  align: 0.2
+  forces: {missiles: 1, ships: 1, subs: 1, fighters: 1, bombers: 1}
+  groups: [COMMONWEALTH, PIF]
+  cities:
+  - {name: Port Vila, lat: -17.733, lon: 168.317, pop: 44040}
+- id: VAT
+  name: Vatican City
+  tier: 5
+  region: Southern Europe
+  label: [41.9, 12.45]
+  align: 0.35
+  forces: {missiles: 1, ships: 1, subs: 1, fighters: 1, bombers: 1}
+  navy_host: ITA
+  groups: []
+  trait:
+    name: Moral weight
+    effect: A public apology is free, and its UN motions carry 15 extra votes.
+    mods: {apology_free: 1, vote_swing: 15}
+  blurb: No army worth the name, one vote, and a voice that carries.
+  cities:
+  - {name: Vatican City, lat: 41.903, lon: 12.453, pop: 832}

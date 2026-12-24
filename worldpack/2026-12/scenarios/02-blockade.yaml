@@ -1,0 +1,49 @@
+# A puzzle about lifting a blockade without firing first.
+id: blockade
+title: Bread and salt
+kind: crisis
+nation: EGY
+minutes: 12
+hours: 72
+seed: 77
+blurb: Two ship groups sit across your grain route. You have three days of bread.
+brief:
+  - You run Egypt. Türkiye has closed the sea to grain ships after a row over gas fields.
+  - Bread runs out in 72 hours.
+  - You can fight, bargain, or make somebody else care.
+look: [33.5, 29.5]
+ai: false
+start:
+  - budget: {nation: EGY, amount: 140}
+  - will: {nation: EGY, amount: 55}
+  - score: {between: [EGY, TUR], score: -34}
+  - score: {between: [EGY, GRC], score: 44}
+  - score: {between: [EGY, FRA], score: 38}
+  - score: {between: [EGY, SAU], score: 52}
+  - score: {between: [TUR, USA], score: 48}
+  - score: {between: [EGY, USA], score: 30}
+  - leader: {nation: TUR, caution: 6, loyalty: 4, greed: 7, pride: 7, honesty: 5, patience: 6}
+  - place: {nation: TUR, class: ship, no: 1, at: [32.4, 29.8]}
+  - place: {nation: TUR, class: ship, no: 2, at: [32.6, 31.2]}
+  - blockade: {by: TUR, of: EGY}
+steps:
+  - text: Find out what they want. Open Türkiye and read the ledger.
+    hint: A proud leader wants an apology. A greedy one wants money. This one is both.
+    show: nation:TUR
+    done: {ordered: look}
+  - text: Lift the blockade before the bread runs out.
+    hint: The hotline, a broker, a UN vote, sanctions, a threat, or force. All of them can work, and each leaves a mark.
+    look: [32.5, 30.5]
+    show: hotline
+    done: {not: {blockaded: {nation: EGY, by: TUR}}}
+events:
+  - at_min: 1500
+    do:
+      - alert: {title: Cairo, text: "Queues outside the bakeries. Two days left", tone: orange}
+  - at_min: 2880
+    do:
+      - alert: {title: Cairo, text: "Bread is being rationed. One day left", tone: red}
+win: {not: {blockaded: {nation: EGY, by: TUR}}}
+win_text: The first grain ship docks at dawn.
+lose: {fired: {nation: EGY}}
+lose_text: The blockade outlasted you, or you fired first and proved them right.

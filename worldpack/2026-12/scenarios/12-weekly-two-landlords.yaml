@@ -1,0 +1,43 @@
+id: two-landlords
+title: Two keys, one door
+kind: weekly
+nation: DJI
+minutes: 10
+hours: 96
+seed: 90
+blurb: Rent the same quay to two rivals and keep both of them happy for four days.
+brief:
+  - You run Djibouti, the best-placed small harbour on Earth.
+  - Everyone pays you, and none of them like each other.
+  - Finish with 160 Budget and no enemies.
+look: [11.6, 43.1]
+ai: true
+start:
+  - budget: {nation: DJI, amount: 30}
+  - will: {nation: DJI, amount: 50}
+  - score: {between: [DJI, FRA], score: 48}
+  - score: {between: [DJI, CHN], score: 32}
+  - score: {between: [DJI, USA], score: 38}
+steps:
+  - text: Collect rent. Keep every tenant above zero.
+    hint: Djibouti can rent one port to two rivals and neither hears it from the other. Other secrets are not so safe.
+    done: {after: {minutes: 5640}}
+events:
+  - at_min: 40
+    do:
+      - ask: {kind: lease_bid, from: IND, amount: 9, hours: 40}
+  - at_min: 700
+    do:
+      - ask: {kind: lease_bid, from: TUR, amount: 11, hours: 40}
+  - at_min: 1500
+    do:
+      - ask: {kind: ultimatum, from: CHN, other: USA, amount: 1, hours: 20}
+  - at_min: 2600
+    do:
+      - ask: {kind: spy, from: FRA, hours: 16}
+  - at_min: 3600
+    do:
+      - ask: {kind: tanker, from: IRN, amount: 14, hours: 14, look: [12.4, 45.0]}
+win: {all: [{at_least: {between: [DJI, FRA], score: 0}}, {at_least: {between: [DJI, CHN], score: 0}}, {at_least: {between: [DJI, USA], score: 0}}, {budget_over: 160}]}
+win_text: Everyone's flag is on the quay, and the rent is paid.
+lose_text: The rent did not cover what the friendships cost.

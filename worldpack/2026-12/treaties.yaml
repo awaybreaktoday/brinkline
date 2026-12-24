@@ -1,0 +1,94 @@
+# Defence treaties. Members are bound to answer a call to arms.
+# `affinity` is what shared membership adds to a generated starting score.
+treaties:
+- id: nato
+  name: NATO
+  group: NATO
+  affinity: 46
+  source: https://www.nato.int/cps/en/natohq/nato_countries.htm
+- id: csto
+  name: CSTO
+  group: CSTO
+  affinity: 52
+  source: https://en.wikipedia.org/wiki/Defense_pact
+  note: Armenia's membership is frozen, so it is not listed as a member.
+- id: gcc
+  name: Gulf Cooperation Council
+  group: GCC
+  affinity: 44
+  source: editorial
+- id: makkah-2026
+  name: Makkah Joint Defence Agreement
+  members: [PAK, SAU, TUR]
+  affinity: 40
+  source: https://www.iiss.org/online-analysis/online-analysis/2026/08/pakistan-saudi-arabia-and-turkiye-a-new-defence-pact/
+- id: aukus
+  name: AUKUS
+  members: [AUS, GBR, USA]
+  affinity: 30
+  source: editorial
+- id: sahel
+  name: Alliance of Sahel States
+  group: SAHEL
+  affinity: 60
+  source: editorial
+- id: usa-jpn
+  name: US-Japan treaty
+  members: [USA, JPN]
+  affinity: 40
+  source: https://en.wikipedia.org/wiki/Defense_pact
+- id: usa-kor
+  name: US-South Korea treaty
+  members: [USA, KOR]
+  affinity: 40
+  source: https://en.wikipedia.org/wiki/Defense_pact
+- id: usa-phl
+  name: US-Philippines treaty
+  members: [USA, PHL]
+  affinity: 40
+  source: https://en.wikipedia.org/wiki/Defense_pact
+- id: usa-tha
+  name: US-Thailand treaty
+  members: [USA, THA]
+  affinity: 44
+  source: https://en.wikipedia.org/wiki/Defense_pact
+- id: usa-aus
+  name: ANZUS
+  members: [USA, AUS]
+  affinity: 20
+  source: https://en.wikipedia.org/wiki/Defense_pact
+- id: rus-prk
+  name: Russia-North Korea treaty
+  members: [RUS, PRK]
+  affinity: 50
+  source: https://en.wikipedia.org/wiki/Defense_pact
+- id: chn-prk
+  name: China-North Korea treaty
+  members: [CHN, PRK]
+  affinity: 50
+  source: https://en.wikipedia.org/wiki/Defense_pact
+
+# Groups that colour a relationship without binding anyone to fight.
+blocs:
+- {group: EU, affinity: 26, source: editorial}
+- {group: FIVE_POWERS, affinity: 26, source: editorial}
+- {group: FVEY, affinity: 22, source: editorial}
+- {group: NORDIC, affinity: 12, source: editorial}
+- {group: ASEAN, affinity: 27, source: editorial}
+- {group: CARICOM, affinity: 32, source: editorial}
+- {group: PIF, affinity: 24, source: editorial}
+- {group: MERCOSUR, affinity: 24, source: editorial}
+- {group: ANDEAN, affinity: 20, source: editorial}
+- {group: SICA, affinity: 24, source: editorial}
+- {group: ECOWAS, affinity: 26, source: editorial}
+- {group: EAC, affinity: 22, source: editorial}
+- {group: SADC, affinity: 22, source: editorial}
+- {group: CEMAC, affinity: 24, source: editorial}
+- {group: ARAB, affinity: 18, source: editorial}
+- {group: EAEU, affinity: 16, source: editorial}
+- {group: SCO, affinity: 12, source: editorial}
+- {group: BRICS, affinity: 10, source: editorial}
+- {group: TURKIC, affinity: 24, source: editorial}
+- {group: CPLP, affinity: 16, source: editorial}
+- {group: COMMONWEALTH, affinity: 7, source: editorial}
+- {group: SAARC, affinity: 8, source: editorial}

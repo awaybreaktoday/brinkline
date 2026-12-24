@@ -1,0 +1,43 @@
+id: long-night
+title: The long night
+kind: weekly
+nation: NOR
+minutes: 10
+hours: 40
+seed: 24
+blurb: A cut cable, four bombers and a warning light, all before breakfast.
+brief:
+  - You run Norway. It is the longest night of the year.
+  - A cable is down, aircraft are coming over the ice, and your radar crews have been awake for two days.
+  - Get to morning without a war.
+look: [70.0, 15.0]
+ai: false
+start:
+  - budget: {nation: NOR, amount: 120}
+  - will: {nation: NOR, amount: 50}
+  - score: {between: [NOR, RUS], score: -46}
+  - leader: {nation: RUS, caution: 6, loyalty: 3, greed: 4, pride: 6, honesty: 7, patience: 4}
+  - storm: {at: [66.0, 2.0], km: 480, hours: 40}
+steps:
+  - text: Reach morning. No war, no wrong shots.
+    hint: Look before you shoot, and ask before you believe.
+    done: {after: {minutes: 2280}}
+events:
+  - at_min: 60
+    do:
+      - ask: {kind: cable, from: RUS, other: RUS, hours: 20, truth: CHN, look: [71.0, 24.0]}
+      - alert: {title: Cable cut, text: "Svalbard is off the air. Moscow had a trawler nearby", tone: orange, look: [73.0, 20.0], nation: RUS}
+  - at_min: 300
+    do:
+      - bombers: {from: RUS, at: NOR}
+  - at_min: 900
+    do:
+      - alarm: {at: NOR, suspect: RUS}
+  - at_min: 1500
+    do:
+      - bombers: {from: RUS, at: NOR}
+      - ask: {kind: pilot, from: RUS, amount: 25, hours: 12}
+win: {not: {any: [{at_war: {between: [NOR, RUS]}}, nuked]}}
+win_text: The sun does not come up, because it is December. But nobody died.
+lose: {any: [{at_war: {between: [NOR, RUS]}}, nuked]}
+lose_text: Somebody blinked in the wrong direction.

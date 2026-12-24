@@ -1,0 +1,42 @@
+# The hostage submarine.
+id: submarine
+title: The boat in Reykjavik
+kind: crisis
+nation: GBR
+minutes: 12
+hours: 60
+seed: 58
+blurb: Your submarine is locked in a port that changed sides overnight.
+brief:
+  - You run the United Kingdom. Iceland has a new government.
+  - One of your submarines was in Reykjavik when it changed sides, and it is still there.
+  - A Russian salvage ship is on its way to take a closer look. You have 60 hours.
+look: [62.0, -14.0]
+ai: false
+start:
+  - budget: {nation: GBR, amount: 170}
+  - will: {nation: GBR, amount: 50}
+  - score: {between: [GBR, ISL], score: -14}
+  - score: {between: [ISL, RUS], score: 46}
+  - score: {between: [ISL, NOR], score: 34}
+  - leader: {nation: ISL, caution: 5, loyalty: 4, greed: 6, pride: 7, honesty: 6, patience: 5}
+  - grudge: {nation: ISL, against: GBR, points: 14}
+  - intern: {nation: GBR, class: sub, no: 3, host: ISL}
+  - place: {nation: RUS, class: ship, no: 2, at: [70.5, 20.0], to: [65.0, -25.0]}
+steps:
+  - text: Your submarine and its crew are held in Reykjavik. Get them out.
+    hint: Iceland's new leader is proud, needs money, and remembers an aid request you never answered.
+    look: [64.1, -21.9]
+    show: hotline
+    done: {interned: {nation: GBR, at_most: 0}}
+events:
+  - at_min: 900
+    do:
+      - alert: {title: Norway, text: "A salvage ship with a naval escort has rounded the North Cape", tone: orange, look: [71.5, 20.0], nation: NOR}
+  - at_min: 2400
+    do:
+      - alert: {title: Salvage ship, text: "It is off the Icelandic coast. Hours now", tone: red, look: [64.4, -25.0], nation: RUS}
+win: {interned: {nation: GBR, at_most: 0}}
+win_text: The boat slips out before first light, and both governments deny it was ever there.
+lose: {at_war: {between: [GBR, ISL]}}
+lose_text: By the time you have an answer, somebody else has the submarine.

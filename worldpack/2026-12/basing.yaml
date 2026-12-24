@@ -1,0 +1,59 @@
+# Foreign basing, sonar lines and straits.
+
+# A lease puts `units` of the tenant's force in the host's base at the start.
+# Landlocked navies get their lease from navy_host in nations.yaml, not from here.
+leases:
+- {host: ISL, tenant: GBR, base: Reykjavik, units: {subs: 1}, source: "design document, a match minute by minute"}
+- {host: DEU, tenant: USA, base: Buchel, units: {fighters: 1}, source: editorial}
+- {host: JPN, tenant: USA, base: Yokosuka, units: {ships: 2}, source: editorial}
+- {host: DJI, tenant: USA, base: Djibouti, units: {ships: 1}, source: editorial}
+- {host: AUS, tenant: USA, base: Darwin, units: {bombers: 1}, source: editorial}
+- {host: BHR, tenant: USA, base: Manama, units: {ships: 1}, source: editorial}
+- {host: ESP, tenant: USA, base: Rota, units: {ships: 1}, source: editorial}
+- {host: KOR, tenant: USA, base: Osan, units: {fighters: 1}, source: editorial}
+- {host: QAT, tenant: USA, base: Al Udeid, units: {fighters: 1}, source: editorial}
+- {host: DJI, tenant: CHN, base: Djibouti, units: {ships: 1}, source: editorial}
+- {host: DJI, tenant: FRA, base: Ambouli, units: {fighters: 1}, source: editorial}
+- {host: CYP, tenant: GBR, base: Paphos, units: {fighters: 1}, source: editorial}
+- {host: OMN, tenant: GBR, base: Duqm, units: {ships: 1}, source: editorial}
+- {host: QAT, tenant: TUR, base: Al Udeid, units: {fighters: 1}, source: editorial}
+- {host: BLR, tenant: RUS, base: Baranovichi, units: {fighters: 1}, source: editorial}
+
+# US packages kept in allied vaults. Hosts, not owners.
+vaults:
+- {host: BEL, owner: USA, packages: 1, source: "https://www.sipri.org/sites/default/files/YB26%2008%20World%20Nuclear%20Forces.pdf"}
+- {host: DEU, owner: USA, packages: 1, source: "https://www.sipri.org/sites/default/files/YB26%2008%20World%20Nuclear%20Forces.pdf"}
+- {host: ITA, owner: USA, packages: 1, source: "https://www.sipri.org/sites/default/files/YB26%2008%20World%20Nuclear%20Forces.pdf"}
+- {host: NLD, owner: USA, packages: 1, source: "https://www.sipri.org/sites/default/files/YB26%2008%20World%20Nuclear%20Forces.pdf"}
+- {host: TUR, owner: USA, packages: 1, source: "https://www.sipri.org/sites/default/files/YB26%2008%20World%20Nuclear%20Forces.pdf"}
+
+# Fixed listening lines. `gate: true` marks the lines Iceland's trait reads.
+sonar_lines:
+- {name: Denmark Strait, owner: ISL, gate: true, a: [68.0, -32.0], b: [65.6, -24.6]}
+- {name: Iceland-Faroes, owner: ISL, gate: true, a: [64.6, -14.0], b: [62.2, -7.4]}
+- {name: Faroes-Shetland, owner: GBR, gate: true, a: [61.6, -6.4], b: [60.4, -1.4]}
+- {name: Bear Island gap, owner: NOR, a: [70.6, 20.0], b: [74.4, 19.0]}
+- {name: Kola approaches, owner: RUS, a: [69.9, 33.2], b: [72.6, 36.5]}
+- {name: Bay of Biscay, owner: FRA, a: [47.6, -5.4], b: [44.0, -7.6]}
+- {name: Gibraltar, owner: ESP, a: [36.0, -6.0], b: [35.6, -7.6]}
+- {name: Sicily Channel, owner: ITA, a: [37.4, 12.2], b: [36.9, 11.0]}
+- {name: Aegean gate, owner: GRC, a: [35.6, 23.2], b: [36.6, 28.2]}
+- {name: East coast shelf, owner: USA, a: [40.4, -68.0], b: [33.6, -75.2]}
+- {name: Caribbean gate, owner: USA, a: [24.4, -81.8], b: [21.4, -85.4]}
+- {name: Pacific coast shelf, owner: USA, a: [48.2, -126.2], b: [40.0, -125.6]}
+- {name: Grand Banks, owner: CAN, a: [46.6, -52.6], b: [42.6, -58.0]}
+- {name: Tsugaru, owner: JPN, a: [41.6, 141.6], b: [42.4, 144.6]}
+- {name: Ryukyu line, owner: JPN, a: [30.4, 130.4], b: [24.6, 124.2]}
+- {name: Korea Strait, owner: KOR, a: [35.0, 129.4], b: [33.4, 127.4]}
+- {name: Luzon Strait, owner: TWN, a: [21.8, 120.9], b: [18.8, 121.4]}
+- {name: Hainan shelf, owner: CHN, a: [20.4, 111.4], b: [16.6, 110.6]}
+- {name: Yellow Sea gate, owner: CHN, a: [34.0, 121.0], b: [32.0, 125.2]}
+- {name: Kuril line, owner: RUS, a: [50.4, 156.8], b: [45.4, 149.4]}
+- {name: Malacca approaches, owner: SGP, a: [6.2, 95.0], b: [2.6, 101.0]}
+- {name: Sunda, owner: IDN, a: [-6.6, 105.0], b: [-8.6, 104.4]}
+- {name: Ten Degree Channel, owner: IND, a: [10.6, 92.4], b: [7.4, 93.6]}
+- {name: Lakshadweep, owner: IND, a: [10.6, 75.2], b: [8.2, 73.2]}
+- {name: Hormuz, owner: IRN, a: [25.6, 57.4], b: [24.6, 59.0]}
+- {name: Bab el-Mandeb, owner: DJI, a: [12.6, 43.4], b: [11.8, 44.8]}
+- {name: Cape Agulhas, owner: ZAF, a: [-35.0, 20.0], b: [-38.6, 20.6]}
+- {name: Torres, owner: AUS, a: [-10.6, 142.0], b: [-10.0, 137.0]}
