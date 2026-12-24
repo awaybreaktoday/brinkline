@@ -19,7 +19,7 @@ jobs:
       - run: rustup toolchain install 1.97.0 --profile minimal && rustup default 1.97.0
       - uses: Swatinem/rust-cache@v2
       - run: cargo run --locked --release -p brinkline-cli -- pack validate "worldpack/${GITHUB_REF_NAME#pack/}"
-      - run: cargo run --locked --release -p brinkline-cli -- sims "worldpack/${GITHUB_REF_NAME#pack/}" -n 120 --gate
+      - run: cargo run --locked --release -p brinkline-cli -- sims "worldpack/${GITHUB_REF_NAME#pack/}" -n 300 --gate
   image:
     needs: gate
     runs-on: ubuntu-latest

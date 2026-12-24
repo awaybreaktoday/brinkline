@@ -26,6 +26,7 @@ config:
   shots_per_missile: 2
   # economy per tier, 1..5
   budget_start: [620, 330, 210, 130, 90]
+  friends_ruler: [15, 10, 8, 8, 6]   # by tier: the world reacts more to large countries. Fitted on 320 matches
   budget_day: [96, 52, 32, 22, 16]
   interceptors: [36, 20, 11, 6, 4]
   will_start: 60

@@ -3,20 +3,20 @@ name: nightly sims
 on:
   schedule: [{cron: "17 2 * * *"}]
   workflow_dispatch:
-    inputs: {matches: {description: Matches per shard, default: "60"}}
+    inputs: {matches: {description: Matches, default: "300"}}
 permissions: {contents: read}
 jobs:
   sims:
     runs-on: ubuntu-latest
     timeout-minutes: 45
-    strategy: {fail-fast: false, matrix: {shard: [0, 1, 2]}}
     steps:
       - uses: actions/checkout@v5
       - run: rustup toolchain install 1.97.0 --profile minimal && rustup default 1.97.0
       - uses: Swatinem/rust-cache@v2
-      # new seeds every night
+      # New seeds every night, in one pool: with 40 matches the small-country share is only good to about 0.13,
+      # which would fail a sound pack one night in ten
       - run: |
           set -o pipefail
-          cargo run --locked --release -p brinkline-cli -- sims worldpack/2026-12 -n "${N:-60}" -s "$((GITHUB_RUN_NUMBER * 1000 + SHARD * 300))" --gate | tee sims.txt
+          cargo run --locked --release -p brinkline-cli -- sims worldpack/2026-12 -n "${N:-300}" -s "$((GITHUB_RUN_NUMBER * 1000))" --gate | tee sims.txt
           { echo '```'; cat sims.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
-        env: {N: "${{ inputs.matches }}", SHARD: "${{ matrix.shard }}"}
+        env: {N: "${{ inputs.matches }}"}

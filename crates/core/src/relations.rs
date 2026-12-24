@@ -7,20 +7,59 @@ pub const HOUR: i64 = 3_600_000;
 pub const DAY: i64 = 24 * HOUR;
 
 #[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Debug, Serialize, Deserialize)]
-pub enum Band { Enemy, Rival, Neutral, Friend, Ally }
+pub enum Band {
+    Enemy,
+    Rival,
+    Neutral,
+    Friend,
+    Ally,
+}
 impl Band {
-    pub fn of(s: i64) -> Band { if s >= 60 { Band::Ally } else if s >= 25 { Band::Friend } else if s > -25 { Band::Neutral } else if s > -60 { Band::Rival } else { Band::Enemy } }
+    pub fn of(s: i64) -> Band {
+        if s >= 60 {
+            Band::Ally
+        } else if s >= 25 {
+            Band::Friend
+        } else if s > -25 {
+            Band::Neutral
+        } else if s > -60 {
+            Band::Rival
+        } else {
+            Band::Enemy
+        }
+    }
     /// A score must pass a boundary by `m` before the band moves.
     pub fn next(self, s: Fx, m: i64) -> Band {
         let raw = Band::of(s.round());
-        if raw == self { return self; }
-        if raw > self { let r = Band::of((s - Fx::int(m)).round()); if r > self { r } else { self } }
-        else { let r = Band::of((s + Fx::int(m)).round()); if r < self { r } else { self } }
+        if raw == self {
+            return self;
+        }
+        if raw > self {
+            let r = Band::of((s - Fx::int(m)).round());
+            if r > self {
+                r
+            } else {
+                self
+            }
+        } else {
+            let r = Band::of((s + Fx::int(m)).round());
+            if r < self {
+                r
+            } else {
+                self
+            }
+        }
     }
-    pub fn name(self) -> &'static str { ["Enemy", "Rival", "Neutral", "Friend", "Ally"][self as usize] }
+    pub fn name(self) -> &'static str {
+        ["Enemy", "Rival", "Neutral", "Friend", "Ally"][self as usize]
+    }
 }
 #[derive(Clone, Copy, PartialEq, Eq, Debug, Serialize, Deserialize)]
-pub enum Fade { Minor, Major, Never }
+pub enum Fade {
+    Minor,
+    Major,
+    Never,
+}
 
 /// Everything that can appear in a ledger. `{S}` is who did it, `{O}` the other side of the page, `{A}` a third country.
 macro_rules! kinds { ($($k:ident $p:expr, $f:ident, $t:expr;)*) => {
@@ -34,7 +73,29 @@ macro_rules! kinds { ($($k:ident $p:expr, $f:ident, $t:expr;)*) => {
 } }
 impl EK {
     /// something one government did for another, rather than how onlookers felt about it
-    pub fn deed(self) -> bool { matches!(self, EK::AidGiven | EK::Trade | EK::Drill | EK::RadarShared | EK::ArmsSale | EK::Apology | EK::PilotFreed | EK::Rescue | EK::AnsweredCall | EK::TreatySigned | EK::LeaseGood | EK::Released | EK::Peace | EK::Leaked | EK::Hush | EK::Gift | EK::Shelter | EK::Brokered) }
+    pub fn deed(self) -> bool {
+        matches!(
+            self,
+            EK::AidGiven
+                | EK::Trade
+                | EK::Drill
+                | EK::RadarShared
+                | EK::ArmsSale
+                | EK::Apology
+                | EK::PilotFreed
+                | EK::Rescue
+                | EK::AnsweredCall
+                | EK::TreatySigned
+                | EK::LeaseGood
+                | EK::Released
+                | EK::Peace
+                | EK::Leaked
+                | EK::Hush
+                | EK::Gift
+                | EK::Shelter
+                | EK::Brokered
+        )
+    }
 }
 kinds! {
     AidGiven 10, Major, "{S} sent aid";
@@ -115,16 +176,32 @@ kinds! {
 }
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
-pub struct Entry { pub k: EK, pub by: Nid, pub about: Nid, pub pts: Fx, pub t0: i64, pub fade: Fade, pub n: u8 }
+pub struct Entry {
+    pub k: EK,
+    pub by: Nid,
+    pub about: Nid,
+    pub pts: Fx,
+    pub t0: i64,
+    pub fade: Fade,
+    pub n: u8,
+}
 impl Entry {
     pub fn now(&self, t: i64, cfg: &Config) -> Fx {
-        let hl = match self.fade { Fade::Never => return self.pts, Fade::Minor => cfg.fade_minor_h, Fade::Major => cfg.fade_major_h } as i64 * HOUR;
+        let hl = match self.fade {
+            Fade::Never => return self.pts,
+            Fade::Minor => cfg.fade_minor_h,
+            Fade::Major => cfg.fade_major_h,
+        } as i64
+            * HOUR;
         self.pts * Fx::ratio(t - self.t0, hl).exp2_neg()
     }
 }
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct Pair {
-    pub base: Fx, pub score: Fx, pub band: Band, pub entries: Vec<Entry>,
+    pub base: Fx,
+    pub score: Fx,
+    pub band: Band,
+    pub entries: Vec<Entry>,
     /// defence treaties both belong to
     pub treaty: u32,
     /// 0 none, 1 blockade, 2 limited strikes, 3 open war
@@ -134,45 +211,108 @@ pub struct Pair {
     pub last_shot: i64,
     pub sanctions: bool,
 }
-pub struct Relations { pub n: usize, pub p: Vec<Pair>, pub pending: Vec<(Nid, Nid, Band, Band)> }
+pub struct Relations {
+    pub n: usize,
+    pub p: Vec<Pair>,
+    pub pending: Vec<(Nid, Nid, Band, Band)>,
+}
 
 impl Relations {
     pub fn new(pack: &Pack) -> Relations {
-        let p = pack.starts().into_iter().map(|s| Pair { base: Fx::int(s.score as i64), score: Fx::int(s.score as i64), band: Band::of(s.score as i64), entries: vec![],
-            treaty: if s.score >= 25 { s.treaty } else { 0 }, hostile: 0, aggressor: NONE, truce_until: 0, last_shot: -DAY, sanctions: false }).collect();
+        let p = pack
+            .starts()
+            .into_iter()
+            .map(|s| Pair {
+                base: Fx::int(s.score as i64),
+                score: Fx::int(s.score as i64),
+                band: Band::of(s.score as i64),
+                entries: vec![],
+                treaty: if s.score >= 25 { s.treaty } else { 0 },
+                hostile: 0,
+                aggressor: NONE,
+                truce_until: 0,
+                last_shot: -DAY,
+                sanctions: false,
+            })
+            .collect();
         Relations { n: pack.nations.len(), p, pending: vec![] }
     }
-    pub fn ix(&self, a: Nid, b: Nid) -> usize { pair_ix(self.n, a as usize, b as usize) }
-    pub fn get(&self, a: Nid, b: Nid) -> &Pair { &self.p[self.ix(a, b)] }
-    pub fn get_mut(&mut self, a: Nid, b: Nid) -> &mut Pair { let i = self.ix(a, b); &mut self.p[i] }
-    pub fn score(&self, a: Nid, b: Nid) -> Fx { if a == b { Fx::int(100) } else { self.get(a, b).score } }
-    pub fn s(&self, a: Nid, b: Nid) -> i64 { self.score(a, b).round() }
-    pub fn band(&self, a: Nid, b: Nid) -> Band { if a == b { Band::Ally } else { self.get(a, b).band } }
-    pub fn treaty(&self, a: Nid, b: Nid) -> bool { a != b && self.get(a, b).treaty != 0 }
+    pub fn ix(&self, a: Nid, b: Nid) -> usize {
+        pair_ix(self.n, a as usize, b as usize)
+    }
+    pub fn get(&self, a: Nid, b: Nid) -> &Pair {
+        &self.p[self.ix(a, b)]
+    }
+    pub fn get_mut(&mut self, a: Nid, b: Nid) -> &mut Pair {
+        let i = self.ix(a, b);
+        &mut self.p[i]
+    }
+    pub fn score(&self, a: Nid, b: Nid) -> Fx {
+        if a == b {
+            Fx::int(100)
+        } else {
+            self.get(a, b).score
+        }
+    }
+    pub fn s(&self, a: Nid, b: Nid) -> i64 {
+        self.score(a, b).round()
+    }
+    pub fn band(&self, a: Nid, b: Nid) -> Band {
+        if a == b {
+            Band::Ally
+        } else {
+            self.get(a, b).band
+        }
+    }
+    pub fn treaty(&self, a: Nid, b: Nid) -> bool {
+        a != b && self.get(a, b).treaty != 0
+    }
 
     /// Append to the ledger without any of the ripple effects. `World::act` is the usual way in.
     pub fn add(&mut self, a: Nid, b: Nid, e: Entry, cfg: &Config) {
-        let t = e.t0; let i = self.ix(a, b); let p = &mut self.p[i];
-        if let Some(x) = p.entries.iter_mut().find(|x| x.k == e.k && x.by == e.by && x.about == e.about && e.fade != Fade::Never) {
+        let t = e.t0;
+        let i = self.ix(a, b);
+        let p = &mut self.p[i];
+        if let Some(x) =
+            p.entries.iter_mut().find(|x| x.k == e.k && x.by == e.by && x.about == e.about && e.fade != Fade::Never)
+        {
             // the same thing again: it piles up, but each repeat counts for less
-            let v = x.now(t, cfg); let k = Fx::ratio(100, 100 + 35 * x.n as i64);
-            x.pts = v + e.pts * k; x.t0 = t; x.n = x.n.saturating_add(1);
-        } else { p.entries.push(e); }
+            let v = x.now(t, cfg);
+            let k = Fx::ratio(100, 100 + 35 * x.n as i64);
+            x.pts = v + e.pts * k;
+            x.t0 = t;
+            x.n = x.n.saturating_add(1);
+        } else {
+            p.entries.push(e);
+        }
         self.refresh(i, t, cfg);
     }
     pub fn refresh(&mut self, i: usize, t: i64, cfg: &Config) {
         let p = &mut self.p[i];
         let mut s = p.base;
-        p.entries.retain(|e| e.fade == Fade::Never || e.now(t, cfg).abs().0 > ONE.0 * 2 / 5 );
-        for e in &p.entries { s += e.now(t, cfg); }
+        p.entries.retain(|e| e.fade == Fade::Never || e.now(t, cfg).abs().0 > ONE.0 * 2 / 5);
+        for e in &p.entries {
+            s += e.now(t, cfg);
+        }
         p.score = s.clamp(Fx::int(-100), Fx::int(100));
         let nb = p.band.next(p.score, cfg.band_margin as i64);
         if nb != p.band {
-            let old = p.band; p.band = nb;
-            let (a, b) = self.unix(i); self.pending.push((a, b, old, nb));
+            let old = p.band;
+            p.band = nb;
+            let (a, b) = self.unix(i);
+            self.pending.push((a, b, old, nb));
         }
     }
-    pub fn unix(&self, mut i: usize) -> (Nid, Nid) { for a in 0..self.n { let k = self.n - 1 - a; if i < k { return (a as Nid, (a + 1 + i) as Nid); } i -= k; } unreachable!() }
+    pub fn unix(&self, mut i: usize) -> (Nid, Nid) {
+        for a in 0..self.n {
+            let k = self.n - 1 - a;
+            if i < k {
+                return (a as Nid, (a + 1 + i) as Nid);
+            }
+            i -= k;
+        }
+        unreachable!()
+    }
 }
 
 #[cfg(test)]
