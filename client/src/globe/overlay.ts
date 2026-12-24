@@ -54,7 +54,7 @@ export class Overlay {
     const c = this.c; const sel = new Set(G.sel?.k === 'units' ? G.sel.ids : []); const plan = new Set(v.plans.flatMap((p) => p.items.map((i) => i[0])))
     for (const u of v.units) { if (!u.path || (u.at !== null && !plan.has(u.id))) continue; const on = sel.has(u.id); if (!on && h > 9000) continue; const pts = u.path; const all: V[] = []; for (let i = 0; i + 1 < pts.length; i++) all.push(...this.arc(pts[i], pts[i + 1], clamp(Math.ceil(km(pts[i], pts[i + 1]) / 250), 2, 24))); c.strokeStyle = C.friend; c.globalAlpha = on ? 0.95 : 0.4; c.lineWidth = on ? 2.2 : 1.3; c.setLineDash(u.c === 'bomber' || u.c === 'fighter' ? [] : [7, 6]); if (this.line(all)) c.stroke(); c.setLineDash([]); c.globalAlpha = 1 }
     for (const p of v.plans) { const q = this.cam.at(vec(p.to)); if (q) { c.strokeStyle = p.nuke ? C.red : C.ink; c.lineWidth = 1.8; for (const r of [6, 15]) { c.beginPath(); c.ellipse(q[0], q[1], r * 1.25, r, 0, 0, 7); c.stroke() } this.text(p.name, q[0], q[1] + 28, 15, C.ink, { al: 'center', w: 600 }) } for (const [id] of p.items) { const u = v.units.find((x) => x.id === id); if (!u || u.at === null) continue; c.strokeStyle = 'rgba(90,176,255,.6)'; c.setLineDash([6, 6]); c.lineWidth = 1.4; if (this.line(this.arc(u.p, p.to))) c.stroke(); c.setLineDash([]) } }
-    if (G.sel?.k === 'units' && h < 7000) for (const u of v.units) if (sel.has(u.id) && u.reach && u.st !== 'lost') { c.strokeStyle = 'rgba(239,233,220,.38)'; c.lineWidth = 1; c.setLineDash([2, 5]); if (this.line(this.ring(u.p, u.reach))) c.stroke(); c.setLineDash([]); if (u.c === 'sub' && u.kn) { c.strokeStyle = 'rgba(111,224,208,.6)'; if (this.line(this.ring(u.p, u.kn <= 5 ? 8 : u.kn <= 12 ? 30 : 120))) c.stroke() } }
+    if (G.sel?.k === 'units' && h < 7000) for (const u of v.units) if (sel.has(u.id) && reach(u) < 6000 && u.st !== 'lost') { c.strokeStyle = 'rgba(239,233,220,.38)'; c.lineWidth = 1; c.setLineDash([2, 5]); if (this.line(this.ring(u.p, reach(u)))) c.stroke(); c.setLineDash([]); if (u.c === 'sub' && u.kn) { c.strokeStyle = 'rgba(111,224,208,.6)'; if (this.line(this.ring(u.p, u.kn <= 5 ? 8 : u.kn <= 12 ? 30 : 120))) c.stroke() } }
   }
   private bases(v: View, h: number) {
     if (h > 4200) return; const c = this.c; const hp = new Map(G.slow.bases ?? []); const sel = G.sel; const lease = new Set((G.slow.leases ?? []).filter((l) => l[1] === v.me).map((l) => l[2])); const near = h < 2200
@@ -94,6 +94,12 @@ export class Overlay {
   mouse: [number, number] | null = null
   private aim(now: number) { const a = G.aim; if (!a || !this.mouse) return; const c = this.c; const [x, y] = this.mouse; const g = this.cam.pick(x, y); const hot = a.k === 'strike' || a.k === 'nuke'; c.strokeStyle = hot ? C.red : C.ink; c.lineWidth = 1.6; c.beginPath(); c.arc(x, y, 13, 0, 7); c.stroke(); for (let i = 0; i < 4; i++) { const w = (i * Math.PI) / 2; c.beginPath(); c.moveTo(x + Math.cos(w) * 9, y + Math.sin(w) * 9); c.lineTo(x + Math.cos(w) * 19, y + Math.sin(w) * 19); c.stroke() } if (g) for (const id of a.units) { const u = G.v!.units.find((q) => q.id === id); if (!u) continue; c.setLineDash([5, 6]); c.strokeStyle = hot ? 'rgba(255,74,58,.6)' : 'rgba(239,233,220,.55)'; if (this.line(this.arc(this.where(u, now), g))) c.stroke(); c.setLineDash([]) } }
 
+  /** choosing a country: names, the one you are looking at, and where its ships live */
+  menu(dpr: number, id: number) {
+    const c = this.c; c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, this.cam.w, this.cam.h); this.hits = []; this.boxes = []; const st = G.st; if (!st) return; const h = this.cam.s.h; const max = h > 11000 ? 2 : h > 6500 ? 3 : h > 3000 ? 4 : 5
+    if (id >= 0) { const ports = st.bases.filter((b) => b[1] === 'port' && b[0] === id); const n = G.v?.units.length ? null : null; void n; const cap = st.names[id].cap; if (!ports.length && G.navy) { const q = this.cam.at(vec(G.navy.p)); c.strokeStyle = C.gold; c.lineWidth = 2.6; if (this.line(this.arc(cap, G.navy.p))) c.stroke(); if (q) { badge(c, q[0], q[1], 14, 'circle', 'ship', C.gold); this.mark(q[0], q[1], 16); this.text('Your navy', q[0] + 22, q[1] - 7, 16, '#fff', { w: 600 }); this.text(`${G.navy.name}, leased`, q[0] + 22, q[1] + 9, 14, '#b8c2c4') } } }
+    const L = st.names.map((n, i) => ({ n, i, p: (i === id ? 9 : 0) + 5 - n.tier })).filter((x) => x.n.tier <= max || x.i === id).sort((a, b) => b.p - a.p); for (const { n, i } of L) { const V = vec(n.label); if (dot(V, norm(this.cam.pos)) < 0.3 && h > 4000) continue; const q = this.cam.at(V); if (!q) continue; const b = G.lens?.rel[i]?.[0] ?? 2; if (this.text(n.name, q[0], q[1], i === id ? 23 : 18 - n.tier, i === id ? '#fff' : b === 2 ? '#a3aeb0' : C.ink, { al: 'center', w: i === id ? 600 : 500 })) this.hits.push({ x: q[0], y: q[1], r: 16, z: 0, k: 'nation', id: i }) }
+  }
   /** a launch: the arc, where it came from, where it may fall. Nothing else. */
   private launch(v: View, now: number) {
     const c = this.c; for (const s of v.salvos) if (s.mine && s.k === 'nuke') { c.strokeStyle = C.friend; c.lineWidth = 2; if (this.line(this.arc(s.from, s.to))) c.stroke() }
@@ -107,4 +113,6 @@ export class Overlay {
 }
 export const word = (c: string) => ({ missile: 'missile battery', ship: 'ship group', sub: 'submarine', fighter: 'fighters', bomber: 'bombers' })[c] ?? c
 export const label = (x: Contact) => x.name ?? (x.o !== undefined ? `${name(x.o)}, ${x.c ? word(x.c) : 'unknown'}` : `Contact ${String(x.no).padStart(2, '0')}`)
+/** how far its weapons go, in km */
+export const reach = (u: Unit) => u.reach ?? { missile: 2000, ship: 1500, sub: 1500, fighter: 1200, bomber: 10000 }[u.c]
 export { dest }

@@ -174,6 +174,8 @@ impl World {
         Ok(if hits == 0 { "Ping: nothing within 45 km".into() } else { format!("Ping: {hits} echo{}", if hits == 1 { "" } else { "es" }) })
     }
     /// a short human name for a patch of sea or land
+    /// the same place, ready for a sentence
+    pub fn whereabouts(&self, p: V3) -> String { let sea = self.geo.is_sea(p) || self.geo.owner_at(p) == NOBODY; format!("{} {}{}", if sea { "in" } else { "near" }, if sea { "the " } else { "" }, self.place(p)) }
     pub fn place(&self, p: V3) -> String {
         const SEAS: [(&str, f64, f64); 46] = [("Norwegian Sea", 68.0, 3.0), ("Barents Sea", 73.0, 38.0), ("Greenland Sea", 76.0, -8.0), ("Denmark Strait", 66.5, -28.0), ("North Sea", 56.0, 3.0), ("Baltic Sea", 57.0, 19.5), ("Bay of Biscay", 45.5, -5.0),
             ("English Channel", 50.0, -2.0), ("North Atlantic", 50.0, -30.0), ("mid-Atlantic", 30.0, -45.0), ("Labrador Sea", 57.0, -53.0), ("Gulf of Mexico", 25.0, -90.0), ("Caribbean", 15.0, -75.0), ("western Mediterranean", 39.0, 5.0), ("eastern Mediterranean", 34.0, 27.0), ("Adriatic", 43.0, 15.0),

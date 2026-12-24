@@ -22,6 +22,9 @@ impl World {
         let due: Vec<Salvo> = self.salvos.iter().filter(|s| self.now >= s.t1).cloned().collect();
         self.salvos.retain(|s| self.now < s.t1);
         for s in due { if s.real { self.impact(&s); } self.warning_done(&s); }
+        // a player gets to watch their own missiles arrive
+        let mine = self.salvos.iter().filter(|s| s.kind == SK::Cruise && self.human(s.owner) && s.t1 - self.now < 14 * MIN).map(|s| s.owner).next();
+        if let Some(h) = mine { self.hold_clock(Mode::Crisis, 700, h, "Missiles in the air"); }
         // cruise missiles that somebody friendly can see are worth an alert
         for k in 0..self.salvos.len() {
             let s = &self.salvos[k]; if s.kind != SK::Cruise || !self.human(s.victim) || s.seen.contains(&s.victim) { continue; }

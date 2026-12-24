@@ -13,6 +13,8 @@ pub struct Director {
     pub running: Vec<i64>,
     /// a false flag that will surface: when, who did it, to whom, and who was blamed
     pub exposures: Vec<(i64, Nid, Nid, Nid)>,
+    /// leaders do not all lie at once: the earliest the next one will
+    pub next_lie: i64,
     /// evidence somebody paid to collect: when, for whom, the truth, and the accused
     pub inquiries: Vec<(i64, Nid, Nid, Nid)>,
     pub off: bool, pub nudged: bool, pub quiet_until: i64,
@@ -30,7 +32,7 @@ impl Director {
         };
         let pivots = spread(cfg.pivots_per_match, DAY / 2, span - 3 * DAY / 2);
         let crises = spread(cfg.crises_per_match, DAY, span - DAY / 2);
-        Director { pivots, crises, alarms: vec![], running: vec![], exposures: vec![], inquiries: vec![], off: false, nudged: false, quiet_until: 0 }
+        Director { pivots, crises, alarms: vec![], running: vec![], exposures: vec![], next_lie: 7 * HOUR, inquiries: vec![], off: false, nudged: false, quiet_until: 0 }
     }
 }
 pub fn ideal(now: i64) -> i32 { let d = (now / DAY).clamp(0, 13) as usize; let f = (now % DAY * 100 / DAY) as i32; CURVE[d] + (CURVE[d + 1] - CURVE[d]) * f / 100 }

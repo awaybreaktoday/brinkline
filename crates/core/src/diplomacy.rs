@@ -170,7 +170,7 @@ impl World {
         self.spend(i, 40, 8)?; let risk = self.lie_risk(i, "false_flag"); self.nm(i).lies += 1;
         let p = self.capital(v); self.act(blame, v, EK::Cable, NONE); let (a, b, c) = (self.the(i), self.the(v), self.the(blame));
         self.log("cable", format!("{a} cuts a cable off {b} to make it blame {c}"), Some(p), true, i, v); self.tension_add(9);
-        self.news("orange", "Cable cut", format!("An undersea cable off {b} is cut. {b} blames {c}"), Some(p), &[v, blame], 10);
+        let wet = self.bases_of(v).any(|(_, x)| x.kind == BaseKind::Port && x.nation == v); self.news("orange", if wet { "Cable cut" } else { "Pipeline blown" }, if wet { format!("An undersea cable off {b} is cut. {b} blames {c}") } else { format!("A gas pipeline into {b} is blown up. {b} blames {c}") }, Some(p), &[v, blame], 10);
         if self.human(v) { self.ask(v, PK::Cable, blame, blame, 0, 16, Some(p), i); } else if self.human(blame) { self.alert(blame, "red", "Accused", format!("{b} says you cut its cable"), Some(p), v, true); }
         // the evidence builds slowly and can surface days later
         if self.rng.pct(risk) { let t = self.now + self.rng.range(20, 96) as i64 * HOUR; self.dir.exposures.push((t, i, v, blame)); } Ok(())

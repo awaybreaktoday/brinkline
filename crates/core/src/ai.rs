@@ -103,7 +103,7 @@ impl World {
                 let p = self.threat_pct(i, f); if will > 30 && near { m.put(Act::Threat(f), format!("Make {fnm} back down"), 26 + l.pride * 2, p, 9, -4, g / 5, &[(p / 2, if p > 45 { "They fold under pressure".into() } else { "It might work".into() })]); }
             }
             // break up somebody else's alliance and let a third country take the blame
-            if l.honesty <= 4 && self.md(i).no_lies == 0 && me.lies < 2 && t <= 3 && purse > 80 && will > 20 { for a in &me.agendas { if let Agenda::BreakAlliance(x, y) = *a { if self.ally(x, y) && x != i && y != i { let risk = self.lie_risk(i, "false_flag") - hard as i32 * 8; let (xn, yn) = (self.the(x), self.the(y)); m.put(Act::FalseFlag(y, x), format!("Turn {yn} against {xn}"), 46 + (5 - l.honesty) * 3, 100 - risk, 26, -6, 0, &[(40, format!("{xn} and {yn} are too close")), (-risk / 3, "It could come out".into())]); } } } }
+            if l.honesty <= 4 && self.now >= self.dir.next_lie && self.md(i).no_lies == 0 && me.lies < 2 && t <= 3 && purse > 80 && will > 20 { for a in &me.agendas { if let Agenda::BreakAlliance(x, y) = *a { if self.ally(x, y) && x != i && y != i { let risk = self.lie_risk(i, "false_flag") - hard as i32 * 8; let (xn, yn) = (self.the(x), self.the(y)); m.put(Act::FalseFlag(y, x), format!("Turn {yn} against {xn}"), 46 + (5 - l.honesty) * 3, 100 - risk, 26, -6, 0, &[(40, format!("{xn} and {yn} are too close")), (-risk / 3, "It could come out".into())]); } } } }
         }
         if sore.1 != NONE && sore.0 > 18 && wars.is_empty() && !self.rel.get(i, sore.1).sanctions && self.rel.band(i, sore.1) <= Band::Neutral { let n = self.the(sore.1); m.put(Act::Sanction(sore.1), format!("Make {n} pay"), 14, 85, 6, -3, sore.0 / 2, &[(sore.0, format!("{n} humiliated us"))]); }
 
@@ -187,7 +187,7 @@ impl World {
             Act::Vote(a, b) => { let _ = self.motion(i, a, b); }
             Act::Repair => { let mut v: Vec<(i32, Bid)> = self.bases.iter().enumerate().filter(|(_, b)| b.nation == i && !b.gone && b.hp < 85).map(|(k, b)| (b.hp, k as Bid)).collect(); v.sort(); for (_, b) in v.into_iter().take(2) { let _ = self.repair(i, b); } }
             Act::Build(c) => { let _ = self.build(i, c); }
-            Act::FalseFlag(v, b) => { let _ = self.false_flag(i, v, b); }
+            Act::FalseFlag(v, b) => { if self.now >= self.dir.next_lie && self.false_flag(i, v, b).is_ok() { self.dir.next_lie = self.now + self.rng.range(8, 22) as i64 * HOUR; } }
             Act::Apology(o) => { if self.spend(i, 0, 5).is_ok() { self.apology(i, o); } }
             Act::Nuke(o) => self.ai_nuke(i, o),
             Act::Hunt(u) => { let p = self.units[u as usize].pos; if let Some(s) = self.units_of(i).filter(|(_, x)| x.class == Class::Ship && x.usable()).min_by_key(|(k, x)| (x.pos.chord2(p), *k)).map(|x| x.0) { let _ = self.send(s, p, Task::Shadow(u)); let o = self.units[u as usize].owner; let n = self.uname(u); self.alert(o, "red", "Sonar", format!("{n} has company. A ship of {me} is following"), Some(p), i, true); } }

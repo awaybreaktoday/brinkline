@@ -125,7 +125,7 @@ impl World {
     }
     fn decoy(&mut self, h: Nid, c: Class, p: V3) -> Result<String, String> {
         if !(c.sea() || c == Class::Bomber) { return Err("Decoys look like ships, submarines or bombers".into()); } if c.sea() && !self.geo.is_sea(p) { return Err("That is dry land".into()); }
-        if self.decoys.iter().filter(|d| d.by == h && d.until > self.now).count() >= 3 { return Err("Three at a time".into()); } self.spend(h, 9, 0)?; let risk = self.lie_risk(h, "decoy"); self.nm(h).lies += 1; let id = DECOY0 + self.decoys.len() as Uid; self.decoys.push(Decoy { by: h, class: c, pos: p, until: self.now + 30 * HOUR, from: p }); let me = self.the(h); let pl = self.place(p); self.log("decoy", format!("{me} drops a decoy, {pl}"), Some(p), true, h, NONE);
+        if self.decoys.iter().filter(|d| d.by == h && d.until > self.now).count() >= 3 { return Err("Three at a time".into()); } self.spend(h, 9, 0)?; let risk = self.lie_risk(h, "decoy"); self.nm(h).lies += 1; let id = DECOY0 + self.decoys.len() as Uid; self.decoys.push(Decoy { by: h, class: c, pos: p, until: self.now + 30 * HOUR, from: p }); let me = self.the(h); let pl = self.whereabouts(p); self.log("decoy", format!("{me} drops a decoy {pl}"), Some(p), true, h, NONE);
         // whoever is close and unfriendly comes to look
         let t = (0..self.count()).filter(|o| *o != h && !self.human(*o) && !self.n(*o).exile && self.rel.band(h, *o) <= Band::Neutral && self.fleet_near(*o, p)).min_by_key(|o| (self.rel.s(h, *o), *o));
         let Some(t) = t else { return Ok("Nobody close enough to be fooled".into()) }; let tn = self.the(t);

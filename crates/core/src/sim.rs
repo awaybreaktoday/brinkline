@@ -132,8 +132,8 @@ impl World {
             }
             if new >= Band::Friend && old < Band::Friend { for v in self.vaults.iter_mut() { if (v.host == a && v.owner == b) || (v.host == b && v.owner == a) { v.locked = false; } } }
             for (h, o) in [(a, b), (b, a)] { if !self.human(h) { continue; }
-                let up = new > old; let word = ["an enemy", "a rival", "neutral", "a friend", "an ally"][new as usize]; let c = self.capital(o); let nm = self.name(o).to_string();
-                if self.tier(o) <= 3 || self.cares(h, o) >= 40 { self.alert(h, if up { "blue" } else if new <= Band::Rival { "red" } else { "orange" }, &nm, format!("{} {word}", if up { "Now" } else { "No longer what they were. Now" }), Some(c), o, !up && old >= Band::Friend); } }
+                let up = new > old; const WORDS: [&str; 5] = ["an enemy", "a rival", "neutral", "a friend", "an ally"]; let word = WORDS[new as usize]; let c = self.capital(o); let nm = self.name(o).to_string();
+                if self.tier(o) <= 3 || self.cares(h, o) >= 40 { self.alert(h, if up { "blue" } else if new <= Band::Rival { "red" } else { "orange" }, &nm, format!("{} {word}", if up { "Now".to_string() } else { format!("Was {}, now", WORDS[old as usize]) }), Some(c), o, !up && old >= Band::Friend); } }
         }
     }
 
