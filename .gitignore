@@ -5,3 +5,4 @@ dist
 /client/public/pack.json
 /client/src/wasm/
 /client/test-results
+/client/public/brinkline.wasm

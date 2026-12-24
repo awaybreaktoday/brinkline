@@ -1,0 +1,23 @@
+{
+  "name": "brinkline-client",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "core": "node tools/core.mjs",
+    "dev": "npm run core && vite",
+    "build": "npm run core && tsc --noEmit && vite build",
+    "check": "tsc --noEmit",
+    "test": "node tools/play.mjs"
+  },
+  "dependencies": {
+    "@fontsource/barlow-condensed": "^5.3.1",
+    "@fontsource/jetbrains-mono": "^5.3.1",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.188.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5"
+  }
+}

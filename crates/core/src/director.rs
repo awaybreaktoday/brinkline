@@ -112,7 +112,7 @@ impl World {
             let Some(p) = self.n(i).pivot.clone() else { continue }; let c = self.capital(i); let a = self.the(i);
             if p.saved >= save && !p.forced {
                 self.nm(i).pivot = None; self.nm(i).stability += 15; let hero = p.start_goodwill.iter().max_by_key(|x| (*x.1, *x.0)).map_or(NONE, |x| *x.0); let hn = self.the(hero);
-                self.act(hero, i, EK::PivotSaved, NONE); self.log("saved", format!("{a} stays put. {hn} talked it round"), Some(c), true, i, hero);
+                self.act(hero, i, EK::PivotSaved, NONE); self.log("saved", format!("{a} stays put. {hn} talked it round"), Some(c), true, hero, i);
                 for h in self.humans() { if self.cares(h, i) >= 26 { self.alert(h, "blue", self.name(i).to_string().as_str(), "The government has steadied".into(), Some(c), i, h == hero); } }
                 continue;
             }

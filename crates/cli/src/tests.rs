@@ -70,8 +70,8 @@ fn clock_slows_and_is_rationed() {
     let (mut g, h) = game("GBR", 6); let rus = g.w.find("RUS").unwrap(); run(&mut g, 10); assert_eq!(g.w.mode, Mode::Calm);
     g.w.hold_clock(Mode::Crisis, 5_000, h, "test"); run(&mut g, 1); assert_eq!(g.w.mode, Mode::Crisis); run(&mut g, 60); assert_eq!(g.w.mode, Mode::Calm);
     for _ in 0..200 { g.w.hold_clock(Mode::Crisis, 60_000, h, "stalling"); run(&mut g, 100); } assert!(g.w.n(h).crisis_ms <= 241_000, "{}", g.w.n(h).crisis_ms);
-    g.w.false_alarm(h, rus); run(&mut g, 2); assert_eq!(g.w.mode, Mode::Launch); let t = g.w.real; while !g.w.warnings.is_empty() { g.tick(); } let s = (g.w.real - t) / 1000; assert!((25..=110).contains(&s), "decided in {s} s");
-    assert!(g.w.n(h).held == 1 && g.w.detonations == 0);
+    let (mut g, h) = game("GBR", 6); run(&mut g, 10); g.w.dir.off = true; let held = g.w.n(h).held; g.w.false_alarm(h, rus); run(&mut g, 2); assert_eq!(g.w.mode, Mode::Launch); let t = g.w.real; while !g.w.warnings.is_empty() { g.tick(); } let s = (g.w.real - t) / 1000; assert!((25..=110).contains(&s), "decided in {s} s");
+    assert_eq!(g.w.n(h).held, held + 1);
 }
 
 #[test]

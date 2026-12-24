@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Brinkline</title>
+    <meta name="claude:search" content="Brinkline: a 45-minute strategy game about friendship and nuclear brinkmanship on a real globe. 197 countries, secret agendas, a clock that slows when a missile flies." />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#04070b" />
+  </head>
+  <body>
+    <canvas id="gl" aria-hidden="true"></canvas>
+    <canvas id="map" tabindex="0" aria-label="Globe. Drag to turn, scroll to zoom, click a country or a unit."></canvas>
+    <div id="ui"></div>
+    <div id="live" class="sr" aria-live="polite"></div>
+    <noscript>Brinkline needs JavaScript and WebGL 2.</noscript>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
