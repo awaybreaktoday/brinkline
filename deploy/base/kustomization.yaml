@@ -1,0 +1,12 @@
+# The fleet: a stateless front, and one pod per match run by Agones.
+# Set the image in an overlay. Rolling back a pack is reverting the commit that changed the tag:
+# Agones never evicts an allocated pod, so running matches finish on the pack they started with.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources: [rbac.yaml, front.yaml, fleet.yaml, networkpolicy.yaml]
+labels:
+  - {pairs: {app.kubernetes.io/part-of: brinkline}, includeTemplates: true}
+images:
+  - name: brinkline
+    newName: ghcr.io/awaybreaktoday/brinkline
+    newTag: latest

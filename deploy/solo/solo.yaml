@@ -1,0 +1,31 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: brinkline}
+spec:
+  replicas: 1
+  # matches live in this process, so two of them would split the lobby
+  strategy: {type: Recreate}
+  selector: {matchLabels: {app.kubernetes.io/name: brinkline}}
+  template:
+    metadata:
+      labels: {app.kubernetes.io/name: brinkline}
+    spec:
+      automountServiceAccountToken: false
+      terminationGracePeriodSeconds: 300
+      securityContext: {runAsNonRoot: true, runAsUser: 65532, runAsGroup: 65532, seccompProfile: {type: RuntimeDefault}}
+      containers:
+        - name: brinkline
+          image: brinkline
+          env: [{name: BRINKLINE_GRACE_S, value: "290"}]
+          ports: [{name: http, containerPort: 7350}, {name: metrics, containerPort: 9350}]
+          readinessProbe: {httpGet: {path: /readyz, port: http}, periodSeconds: 5}
+          livenessProbe: {httpGet: {path: /healthz, port: http}, periodSeconds: 10, failureThreshold: 6}
+          resources: {requests: {cpu: 250m, memory: 256Mi}, limits: {memory: 1Gi}}
+          securityContext: {allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: {drop: [ALL]}}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: brinkline}
+spec:
+  selector: {app.kubernetes.io/name: brinkline}
+  ports: [{name: http, port: 80, targetPort: http}]

@@ -11,7 +11,10 @@ impl Front {
     }
     fn ns(&self) -> &str { self.fleet.split('|').next().unwrap_or("") } fn fleet(&self) -> &str { self.fleet.split('|').nth(1).unwrap_or("") }
     async fn call(&self, r: reqwest::RequestBuilder) -> Result<Value, String> { let r = match std::fs::read_to_string(&self.token) { Ok(t) => r.bearer_auth(t.trim()), Err(_) => r }; r.send().await.and_then(|r| r.error_for_status()).map_err(|e| e.to_string())?.json().await.map_err(|e| e.to_string()) }
-    fn place(s: &Value) -> Option<String> { Some(format!("{}:{}", s["address"].as_str()?, s["ports"][0]["port"].as_u64()?)) }
+    /// the pod's own address if Agones gives it, so a match never needs a port on its node
+    fn place(s: &Value) -> Option<String> {
+        let pod = s["addresses"].as_array().into_iter().flatten().find(|a| a["type"] == "PodIP").and_then(|a| a["address"].as_str()); let host = pod.or(s["address"].as_str())?; let port = s["ports"][0]["port"].as_u64()?; Some(if host.contains(':') { format!("[{host}]:{port}") } else { format!("{host}:{port}") })
+    }
     async fn allocate(&self, code: &str) -> Result<String, String> {
         let b = json!({"apiVersion": "allocation.agones.dev/v1", "kind": "GameServerAllocation", "spec": {"selectors": [{"matchLabels": {"agones.dev/fleet": self.fleet()}}], "metadata": {"labels": {LABEL: code}}}});
         let v = self.call(self.http.post(format!("{}/allocation.agones.dev/v1/namespaces/{}/gameserverallocations", self.base, self.ns())).json(&b)).await?; if v["status"]["state"] != "Allocated" { return Err(format!("allocation: {}", v["status"]["state"])) } Self::place(&v["status"]).ok_or("allocation: no address".into())

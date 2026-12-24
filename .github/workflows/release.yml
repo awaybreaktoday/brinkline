@@ -1,0 +1,38 @@
+# A release is a signed, dated tag:  git tag -s pack/2026-12 -m "World pack 2026-12" && git push origin pack/2026-12
+name: release
+on: {push: {tags: ["pack/*"]}}
+permissions: {contents: read, packages: write, id-token: write}
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+      - name: The tag is annotated and signed
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          read -r type sha <<< "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/${GITHUB_REF_NAME}" --jq '.object.type + " " + .object.sha')"
+          [ "$type" = tag ] || { echo "::error::$GITHUB_REF_NAME is a lightweight tag"; exit 1; }
+          gh api "repos/$GITHUB_REPOSITORY/git/tags/$sha" --jq '.verification' | tee /dev/stderr | jq -e '.verified'
+      - name: The tag names a pack in this commit
+        run: test -d "worldpack/${GITHUB_REF_NAME#pack/}"
+      - run: rustup toolchain install 1.97.0 --profile minimal && rustup default 1.97.0
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo run --locked --release -p brinkline-cli -- pack validate "worldpack/${GITHUB_REF_NAME#pack/}"
+      - run: cargo run --locked --release -p brinkline-cli -- sims "worldpack/${GITHUB_REF_NAME#pack/}" -n 120 --gate
+  image:
+    needs: gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with: {registry: ghcr.io, username: "${{ github.actor }}", password: "${{ github.token }}"}
+      - id: name
+        run: echo "image=ghcr.io/${GITHUB_REPOSITORY,,}:${GITHUB_REF_NAME//\//-}" >> "$GITHUB_OUTPUT"
+      - id: build
+        uses: docker/build-push-action@v6
+        with: {context: ., file: deploy/Dockerfile, push: true, tags: "${{ steps.name.outputs.image }}", provenance: mode=max, sbom: true, cache-from: type=gha, cache-to: "type=gha,mode=max"}
+      - uses: sigstore/cosign-installer@v3
+      - run: cosign sign --yes "ghcr.io/${GITHUB_REPOSITORY,,}@${{ steps.build.outputs.digest }}"

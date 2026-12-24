@@ -1,0 +1,23 @@
+# Only the front may speak to a match. Metrics are reachable from namespaces labelled for it.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: brinkline-match}
+spec:
+  podSelector: {matchLabels: {app.kubernetes.io/name: brinkline-match}}
+  policyTypes: [Ingress]
+  ingress:
+    - from: [{podSelector: {matchLabels: {app.kubernetes.io/name: brinkline-front}}}]
+      ports: [{port: 7350, protocol: TCP}]
+    - from: [{namespaceSelector: {matchLabels: {brinkline.dev/metrics: allowed}}}]
+      ports: [{port: 9350, protocol: TCP}]
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: brinkline-front}
+spec:
+  podSelector: {matchLabels: {app.kubernetes.io/name: brinkline-front}}
+  policyTypes: [Ingress]
+  ingress:
+    - ports: [{port: 7350, protocol: TCP}]
+    - from: [{namespaceSelector: {matchLabels: {brinkline.dev/metrics: allowed}}}]
+      ports: [{port: 9350, protocol: TCP}]

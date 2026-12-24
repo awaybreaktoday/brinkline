@@ -1,0 +1,39 @@
+apiVersion: agones.dev/v1
+kind: Fleet
+metadata: {name: brinkline}
+spec:
+  replicas: 2
+  scheduling: Packed
+  strategy: {type: RollingUpdate, rollingUpdate: {maxSurge: 50%, maxUnavailable: 25%}}
+  template:
+    metadata:
+      labels: {app.kubernetes.io/name: brinkline-match}
+    spec:
+      container: match
+      # the front reaches the pod directly, so nothing is opened on the node
+      ports: [{name: ws, portPolicy: None, containerPort: 7350, protocol: TCP}]
+      health: {initialDelaySeconds: 5, periodSeconds: 5, failureThreshold: 4}
+      # a match is about 45 minutes of somebody's evening: not something to drain
+      eviction: {safe: Never}
+      template:
+        metadata:
+          labels: {app.kubernetes.io/name: brinkline-match, app.kubernetes.io/part-of: brinkline}
+        spec:
+          securityContext: {runAsNonRoot: true, runAsUser: 65532, runAsGroup: 65532, seccompProfile: {type: RuntimeDefault}}
+          terminationGracePeriodSeconds: 60
+          containers:
+            - name: match
+              image: brinkline
+              env:
+                - {name: BRINKLINE_ROLE, value: match}
+                - {name: BRINKLINE_GRACE_S, value: "45"}
+              ports: [{name: metrics, containerPort: 9350}]
+              resources: {requests: {cpu: 150m, memory: 96Mi}, limits: {memory: 256Mi}}
+              securityContext: {allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: {drop: [ALL]}}
+---
+apiVersion: autoscaling.agones.dev/v1
+kind: FleetAutoscaler
+metadata: {name: brinkline}
+spec:
+  fleetName: brinkline
+  policy: {type: Buffer, buffer: {bufferSize: 2, minReplicas: 2, maxReplicas: 40}}

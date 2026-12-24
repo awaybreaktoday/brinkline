@@ -1,0 +1,5 @@
+# teaches kustomize where a Fleet names its ConfigMaps, so a change of model rolls the fleet
+nameReference:
+  - kind: ConfigMap
+    version: v1
+    fieldSpecs: [{path: spec/template/spec/template/spec/containers/envFrom/configMapRef/name, kind: Fleet}]

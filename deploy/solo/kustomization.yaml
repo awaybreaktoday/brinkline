@@ -1,0 +1,10 @@
+# One pod, many matches, no Agones. Good to a few dozen matches; a restart ends the ones it holds.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources: [solo.yaml]
+labels:
+  - {pairs: {app.kubernetes.io/part-of: brinkline}, includeTemplates: true}
+images:
+  - name: brinkline
+    newName: ghcr.io/awaybreaktoday/brinkline
+    newTag: latest

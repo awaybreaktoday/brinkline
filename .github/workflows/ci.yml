@@ -1,0 +1,61 @@
+name: ci
+on: push
+permissions: {contents: read}
+concurrency: {group: "ci-${{ github.ref }}", cancel-in-progress: true}
+env: {CARGO_TERM_COLOR: always}
+jobs:
+  core:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+      - run: rustup toolchain install 1.97.0 --profile minimal -t wasm32-unknown-unknown -c clippy && rustup default 1.97.0
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo run --locked --release -p brinkline-cli -- pack validate worldpack/2026-12
+      # the server's tests load the built pack
+      - run: node client/tools/core.mjs
+      - run: cargo test --locked --workspace
+      # the same match, to the last bit, in both builds
+      - run: node client/tools/replay.mjs
+      - run: cargo build --locked -p brinkline-server
+      - uses: actions/upload-artifact@v4
+        with:
+          name: built
+          retention-days: 2
+          path: |
+            client/public/pack.json
+            client/public/brinkline.wasm
+            target/debug/brinkline-server
+  play:
+    needs: core
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy: {fail-fast: false, matrix: {run: [iceland, war phone, flashpoint, server]}}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: {node-version: 22, cache: npm, cache-dependency-path: client/package-lock.json}
+      - uses: actions/download-artifact@v4
+        with: {name: built}
+      - run: chmod +x target/debug/brinkline-server
+      - run: npm ci
+        working-directory: client
+      - run: npx tsc --noEmit && npx vite build
+        working-directory: client
+      # not a dependency of the game, so it is not in package.json
+      - run: npm install --no-save @playwright/test@1.56 && npx playwright install --with-deps chromium
+        working-directory: client
+      - run: node tools/play.mjs ${{ matrix.run }} --shots shots
+        working-directory: client
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "shots-${{ strategy.job-index }}", path: client/shots, if-no-files-found: ignore, retention-days: 7}
+  manifests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - run: |
+          kubectl kustomize deploy/solo > /dev/null
+          mkdir .all && printf 'apiVersion: kustomize.config.k8s.io/v1beta1\nkind: Kustomization\nresources: [../deploy/base]\ncomponents: [../deploy/components/voice, ../deploy/components/podmonitor, ../deploy/components/gateway]\n' > .all/kustomization.yaml
+          kubectl kustomize .all

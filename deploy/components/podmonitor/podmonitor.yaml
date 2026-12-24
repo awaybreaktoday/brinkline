@@ -1,0 +1,22 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PodMonitor
+metadata: {name: brinkline}
+spec:
+  selector: {matchLabels: {app.kubernetes.io/part-of: brinkline}}
+  podMetricsEndpoints: [{port: metrics, interval: 30s}]
+---
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata: {name: brinkline}
+spec:
+  groups:
+    - name: brinkline
+      rules:
+        - alert: BrinklineTicksLate
+          expr: sum by (namespace, pod) (rate(brinkline_ticks_late_total[5m])) > 0.05
+          for: 5m
+          annotations: {summary: "{{ $labels.pod }} cannot keep ten ticks a second. Players see the world stutter"}
+        - alert: BrinklineVoiceFallingBack
+          expr: sum(rate(brinkline_voice_fallbacks_total[15m])) > sum(rate(brinkline_voice_lines_total[15m]))
+          for: 15m
+          annotations: {summary: "Most hotline lines are templates. The model is slow, refusing or over budget"}

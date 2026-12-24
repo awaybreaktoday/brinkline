@@ -1,0 +1,20 @@
+# Hotline replies worded by a model. Players still have to say yes, each for themselves.
+# Needs a Secret called brinkline-voice with ANTHROPIC_API_KEY, and the model's name in the ConfigMap below.
+# For your own model instead: BRINKLINE_VOICE=http and BRINKLINE_VOICE_URL. The contract is in docs/voice.md.
+apiVersion: kustomize.config.k8s.io/v1alpha1
+kind: Component
+configMapGenerator:
+  - name: brinkline-voice
+    literals: [BRINKLINE_VOICE=hosted, BRINKLINE_VOICE_MODEL=set-me, BRINKLINE_VOICE_TOKENS_PER_DAY=2000000]
+patches:
+  - target: {kind: Fleet, name: brinkline}
+    patch: |-
+      - op: add
+        path: /spec/template/spec/template/spec/containers/0/envFrom
+        value: [{configMapRef: {name: brinkline-voice}}, {secretRef: {name: brinkline-voice}}]
+  - target: {kind: Deployment, name: brinkline-front}
+    patch: |-
+      - op: add
+        path: /spec/template/spec/containers/0/env/-
+        value: {name: BRINKLINE_VOICE_TOLD, value: "true"}
+configurations: [names.yaml]

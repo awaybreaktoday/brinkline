@@ -1,0 +1,22 @@
+# The balance gate. A pack that fails here does not ship, and neither does a change to the rules.
+name: nightly sims
+on:
+  schedule: [{cron: "17 2 * * *"}]
+  workflow_dispatch:
+    inputs: {matches: {description: Matches per shard, default: "60"}}
+permissions: {contents: read}
+jobs:
+  sims:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy: {fail-fast: false, matrix: {shard: [0, 1, 2]}}
+    steps:
+      - uses: actions/checkout@v5
+      - run: rustup toolchain install 1.97.0 --profile minimal && rustup default 1.97.0
+      - uses: Swatinem/rust-cache@v2
+      # new seeds every night
+      - run: |
+          set -o pipefail
+          cargo run --locked --release -p brinkline-cli -- sims worldpack/2026-12 -n "${N:-60}" -s "$((GITHUB_RUN_NUMBER * 1000 + SHARD * 300))" --gate | tee sims.txt
+          { echo '```'; cat sims.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+        env: {N: "${{ inputs.matches }}", SHARD: "${{ matrix.shard }}"}

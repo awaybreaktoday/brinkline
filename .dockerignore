@@ -1,0 +1,9 @@
+**/node_modules
+target
+client/dist
+client/public/pack.json
+client/public/brinkline.wasm
+.git
+.github
+docs
+deploy
