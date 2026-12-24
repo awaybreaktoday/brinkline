@@ -128,7 +128,18 @@ function lines(b: Bits) {
   g.setIndex(new THREE.BufferAttribute(ix.subarray(0, q), 1))
   return g
 }
-async function grab(url: string, name: string, on: Bytes) {
+/** Some hosts do not hand out .bin files. Next to each there may be the same bytes as base64 text: tools/artifact.mjs */
+async function grab(url: string, name: string, on: Bytes): Promise<Uint8Array<ArrayBuffer>> {
+  try {
+    return await bytes(url, name, on)
+  } catch (e) {
+    const t = await bytes(url.replace(/\.bin$/, '.txt'), name, on).catch(() => {
+      throw e
+    })
+    return Uint8Array.from(atob(new TextDecoder().decode(t).trim()), (c) => c.charCodeAt(0))
+  }
+}
+async function bytes(url: string, name: string, on: Bytes) {
   const r = await fetch(url)
   if (!r.ok) throw new Error(`${name}: ${r.status}`)
   const all = +(r.headers.get('content-length') ?? 0)
@@ -495,7 +506,9 @@ export class Earth {
       )
       let base = t.mix(sat.mul(0.86), table, u.near.mul(0.86))
       base = t.mix(base.mul(t.mix(t.float(0.66), t.float(1.05), dayK)), base, u.near.mul(0.7))
-      const lit = t.mix(l.mul(1.35).add(0.24), l.mul(0.7).add(re.mul(0.4)).add(0.17), u.near)
+      // ice is white already: tinted at full strength it glows like a sign
+      const li = l.min(0.5)
+      const lit = t.mix(li.mul(1.35).add(0.24), li.mul(0.7).add(re.mul(0.4)).add(0.17), u.near)
       const col = tint.rgb.mul(lit)
       let c = t.mix(base, col, tint.a.mul(t.mix(t.float(1), t.float(0.72), u.near)))
       c = c.add(t.vec3(0.14, 0.38, 0.72).mul(t.pow(rim, 3)).mul(0.55))
