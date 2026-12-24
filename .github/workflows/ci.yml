@@ -43,7 +43,7 @@ jobs:
       - run: npx tsc --noEmit && npx vite build
         working-directory: client
       # not a dependency of the game, so it is not in package.json
-      - run: npm install --no-save @playwright/test@1.56 && npx playwright install --with-deps chromium
+      - run: npm install --no-save @playwright/test@1.66.1 && npx playwright install --with-deps chromium
         working-directory: client
       - run: node tools/play.mjs ${{ matrix.run }} --shots shots
         working-directory: client
