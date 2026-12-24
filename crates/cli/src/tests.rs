@@ -19,7 +19,7 @@ fn same_orders_same_match() {
     let (mut g, h) = game("GBR", 9); let nor = g.w.find("NOR").unwrap(); let isl = g.w.find("ISL").unwrap();
     let ship = g.w.units_of(h).find(|(_, u)| u.class == Class::Ship).unwrap().0;
     run(&mut g, 40); g.order(h, Order::Move { units: vec![ship], lat: 62.0, lon: -8.0, standing: false }).unwrap(); g.order(h, Order::Aid { to: isl, amt: 40 }).unwrap(); run(&mut g, 300);
-    g.order(h, Order::Call { to: nor }).unwrap(); g.order(h, Order::Say { text: "Share your radar with us, 20 in aid".into() }).unwrap(); let _ = g.order(h, Order::Aid { to: isl, amt: 9999 }); run(&mut g, 900);
+    g.order(h, Order::Call { to: nor }).unwrap(); g.order(h, Order::Say { text: "Share your radar with us, 20 in aid".into(), heard: None }).unwrap(); let _ = g.order(h, Order::Aid { to: isl, amt: 9999 }); run(&mut g, 900);
     let r: Replay = serde_json::from_str(&serde_json::to_string(&g.replay()).unwrap()).unwrap();
     assert_eq!(Game::play(pack(), &r).unwrap().replay().digest, r.digest);
     let mut other = r.clone(); other.setup.seed += 1; assert_ne!(Game::play(pack(), &other).unwrap().replay().digest, r.digest);
@@ -94,6 +94,6 @@ fn iceland_can_be_won() {
     while !g.w.over { g.tick(); let st = g.w.script.as_ref().unwrap().step; if st != last { println!("step {st} at game minute {} real {:.1} min", g.w.now / MIN, g.w.real as f64 / 60_000.0); last = st; }
         if let Some(p) = g.w.prompts.first().map(|p| p.id) { if g.w.tick_no % 50 == 0 { let _ = g.order(h, Order::Answer { id: p, opt: if st == 6 { 1 } else { 0 } }); } }
         if st == 5 && g.w.tick_no % 60 == 0 { if let Some(c) = g.w.contacts[&h].iter().filter(|c| g.w.units.get(c.uid as usize).map_or(false, |u| u.class == Class::Sub)).map(|c| c.no).next() { let _ = g.order(h, Order::Shadow { unit: ship, contact: c }); let _ = g.order(h, Order::Ping { unit: ship }); } }
-        if st == 7 && g.w.tick_no % 40 == 0 { let _ = g.order(h, Order::Call { to: gbr }); let _ = g.order(h, Order::Say { text: "Thank you for the help".into() }); } }
+        if st == 7 && g.w.tick_no % 40 == 0 { let _ = g.order(h, Order::Call { to: gbr }); let _ = g.order(h, Order::Say { text: "Thank you for the help".into(), heard: None }); } }
     assert_eq!(g.w.script.as_ref().unwrap().won, Some(true)); assert!(g.w.real < 13 * 60_000);
 }

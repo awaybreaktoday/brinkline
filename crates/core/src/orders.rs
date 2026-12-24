@@ -30,7 +30,8 @@ pub enum Order {
     Strike { units: Vec<Uid>, target: Tgt, #[serde(default)] nuke: bool }, Cancel { plan: u32 },
     Build { class: Class }, Repair { base: Bid },
     // hotline
-    Call { to: Nid }, Say { text: String }, Intent { intent: Intent, #[serde(default)] amt: i32 }, Offer { to: Nid, deal: Deal }, HangUp,
+    Call { to: Nid }, /// `heard` is what a language model made of the text. The server fills it in, and it is only ever an intent from the closed list
+    Say { text: String, #[serde(default, skip_serializing_if = "Option::is_none")] heard: Option<(Intent, i32)> }, Intent { intent: Intent, #[serde(default)] amt: i32 }, Offer { to: Nid, deal: Deal }, HangUp,
     /// opened a country's page; only the lessons care
     Look { at: Nid },
     // the clock, solo only
@@ -105,7 +106,7 @@ impl World {
             Cancel { plan } => { let k = self.plans.iter().position(|p| p.id == *plan && p.by == h).ok_or("Too late")?; if self.plans[k].items.iter().any(|i| i.2) { self.plans[k].items.retain(|i| i.2); return ok("The rest are recalled"); } self.plans.remove(k); ok("Stood down") }
             Build { class } => { self.build(h, *class)?; ok("Ordered") } Repair { base } => { if *base as usize >= self.bases.len() { return Err("No such base".into()); } self.repair(h, *base)?; ok("Crews are on the way") }
             Call { to } => { self.other(h, *to)?; self.call(h, *to)?; ok(OK) }
-            Say { text } => { let (i, a) = crate::voice::parse(text); self.say(h, i, a, text)?; ok(OK) } Intent { intent, amt } => { self.say(h, *intent, (*amt).clamp(0, 500), "")?; ok(OK) }
+            Say { text, heard } => { let (i, a) = heard.map(|(i, a)| (i, a.clamp(0, 500))).unwrap_or_else(|| crate::voice::parse(text)); self.say(h, i, a, text)?; ok(OK) } Intent { intent, amt } => { self.say(h, *intent, (*amt).clamp(0, 500), "")?; ok(OK) }
             Offer { to, deal } => { self.other(h, *to)?; if deal.want.iter().any(|w| matches!(w, Want::Sanction(t) if *t >= self.count())) { return Err("No such country".into()); } self.offer(h, *to, deal.clone())?; ok(OK) } HangUp => { self.calls.remove(&h); ok(OK) }
             Look { .. } => ok(OK),
             Pause { on } => { if !solo { return Err("Nobody can pause a shared match".into()); } self.paused = *on; ok(OK) }

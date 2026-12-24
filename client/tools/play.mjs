@@ -1,0 +1,57 @@
+// Plays the built game in a real browser through its own buttons.  npm run build && npm test
+// Every run opens its own page, so they go side by side.  node tools/play.mjs [name...] [--shots dir]
+import { createRequire } from 'node:module'; import { mkdirSync } from 'node:fs'; import { serve } from './serve.mjs'
+const require = createRequire(import.meta.url); let pw; try { pw = require('playwright') } catch { pw = require('@playwright/test') }
+const args = process.argv.slice(2); const si = args.indexOf('--shots'); const dir = si >= 0 ? args.splice(si, 2)[1] : ''; if (dir) mkdirSync(dir, { recursive: true })
+const server = await serve(0); const url = `http://localhost:${server.address().port}/`; const browser = await pw.chromium.launch({ executablePath: process.env.CHROMIUM || undefined }); let bad = 0
+
+async function page(name, o = {}) {
+  const p = await browser.newPage({ viewport: { width: 1280, height: 720 }, ...o }); const errors = []
+  p.on('pageerror', (e) => errors.push(e.message)); p.on('console', (m) => { if (m.type() === 'error' && !/404/.test(m.text())) errors.push(m.text()) })
+  await p.goto(url + (o.query ?? '')); await p.waitForFunction(() => document.querySelector('#load')?.classList.contains('gone'), null, { timeout: 40000 })
+  const B = (f, a) => p.evaluate(f, a); let n = 0
+  const ok = (what, v) => { console.log(`${v ? 'ok  ' : 'FAIL'} ${name}: ${what}`); if (!v) bad++ }
+  const until = (what, f, a, ms = 30000) => p.waitForFunction(f, a, { timeout: ms }).then(() => ok(what, true), () => ok(what, false))
+  const shot = async () => { if (dir) await p.screenshot({ path: `${dir}/${name}-${++n}.png` }) }
+  /** click a map point through the page, as a hand would */
+  const at = async (la, lo, button = 'left') => { const q = await B(([a, b]) => { const c = window.brinkline.cam; const d = Math.PI / 180; return c.at([Math.cos(a * d) * Math.cos(b * d), Math.sin(a * d), -Math.cos(a * d) * Math.sin(b * d)]) }, [la, lo]); if (!q) throw new Error('that point is behind the globe'); await p.mouse.move(q[0], q[1]); await p.mouse.click(q[0], q[1], { button }) }
+  const btn = (t) => p.locator('button:visible', { hasText: t }).first(); const press = async (t) => { await btn(t).click({ timeout: 8000 }); await p.waitForTimeout(120) }
+  const end = async () => { ok(`no script errors ${errors.slice(0, 2).join(' / ')}`, !errors.length); await p.close() }
+  return { p, B, ok, until, shot, at, press, btn, end }
+}
+const fast = (x) => (window.brinkline.speed(x), 0)
+const runs = {
+  /** the first match, start to finish, by its own instructions */
+  async iceland() {
+    const g = await page('iceland'); const { p, B, ok, until, press, at, shot } = g; const step = (n) => until(`lesson ${n}`, (k) => window.brinkline.G.slow.crisis?.step >= k, n)
+    await press('First match'); await until('match starts', () => window.brinkline.G.slow.crisis?.id === 'iceland'); await p.waitForTimeout(1800); await shot(); await press('Show me'); await p.waitForTimeout(1200); ok('the ledger opens', (await p.locator('#right').innerText()).includes('Friend')); await step(1); await shot()
+    await p.locator('.card.ask').first().click(); await p.waitForTimeout(300); await shot(); await p.locator('#right button', { hasText: /Send|Pay|Yes|Agree/ }).first().click(); await B(fast, 4); await step(2); await p.locator('.card.ask').first().waitFor(); await p.locator('.card.ask').first().click(); await p.waitForTimeout(250); await shot(); await p.locator('#right button', { hasText: /Rent|Sign|Accept|Yes|Lease|Take/ }).first().click(); await step(3)
+    await p.locator('.card.ask').first().waitFor(); await p.locator('.card.ask').first().click(); await p.waitForTimeout(250); await p.locator('#right button', { hasText: /Refuse|No|Turn/ }).first().click(); await step(4); await B(fast, 6); await step(5); await B(fast, 1); await press('Show me'); await p.waitForTimeout(1200); await shot()
+    // the ship, then the contact, by hand
+    const ship = await B(() => window.brinkline.G.v.units.find((u) => u.c === 'ship').p); await B((s) => window.brinkline.cam.fly({ la: s[0] + 1, lo: s[1], h: 1500 }), ship); await p.waitForTimeout(1300); await at(...(await B(() => window.brinkline.G.v.units.find((u) => u.c === 'ship').p))); await p.waitForTimeout(300); ok('clicking a ship selects it', await B(() => window.brinkline.G.sel?.k === 'units')); await shot()
+    const c = await B(() => window.brinkline.G.v.contacts.sort((a, b) => b.conf - a.conf)[0]?.p); ok('a contact is on the map', !!c); if (c) { await at(c[0], c[1], 'right'); await p.waitForTimeout(200); await shot(); await press('Follow it') } await B(fast, 6); await until('lesson 6', () => { const G = window.brinkline.G; const ship = G.v.units.find((u) => u.c === 'ship'); if (ship && !window.__t || Date.now() - window.__t > 900) { window.__t = Date.now(); window.brinkline.G.link.order({ do: 'ping', unit: ship.id }) } return G.slow.crisis?.step >= 6 }, null, 40000); await B(fast, 1)
+    await p.locator('.card.ask').first().waitFor(); await p.locator('.card.ask').first().click(); await p.waitForTimeout(250); await shot(); await p.locator('#right button', { hasText: /bluff|Stay|Hold|Refuse|No/i }).first().click(); await step(7)
+    await B(() => window.brinkline.A.close()); await B(() => { const i = window.brinkline.G.st.names.findIndex((n) => n.id === 'NOR'); window.brinkline.A.nation(i) }); await p.waitForTimeout(500); await p.locator('#right button', { hasText: 'Call' }).first().click(); await p.locator('#hot').waitFor(); await p.waitForTimeout(600); await p.fill('#say', 'Will you share your radar with us?'); await p.keyboard.press('Enter'); await p.waitForTimeout(700); await shot(); ok('the leader answers', (await p.locator('.lines').innerText()).split('\n').filter(Boolean).length >= 3)
+    await until('won', () => window.brinkline.G.slow.crisis?.won, null, 60000); await p.waitForTimeout(500); await shot(); await press('What really happened'); await p.waitForTimeout(2500); await shot(); ok('the reveal plays', await B(() => window.brinkline.G.shown === 'reveal')); await g.end()
+  },
+  /** a full 14 days on fast forward, poking at everything on the way */
+  async flashpoint() {
+    const g = await page('flashpoint'); const { p, B, ok, until, press, shot } = g; await press('New match'); await p.fill('#q', 'turk'); await p.keyboard.press('Enter'); await p.fill('#q', 'türk'); await p.keyboard.press('Enter'); await p.waitForTimeout(900); await shot(); await press('Play Türkiye'); await until('match starts', () => window.brinkline.G.st && document.querySelector('#top').innerText.includes('Budget')); await p.waitForTimeout(1500); await shot()
+    await p.locator('.me').click(); await p.waitForTimeout(500); await shot(); for (const t of ['Forces', 'Ladder', 'Build']) { const b = p.locator('#right button', { hasText: t }).first(); if (await b.count()) { await b.click(); await p.waitForTimeout(250); await shot() } }
+    await p.keyboard.press('Escape'); await B(fast, 25); for (let i = 0; i < 14; i++) { await p.waitForTimeout(700); await B(async () => { const b = window.brinkline, v = b.G.v; if (!v || v.over) return; for (const q of v.prompts.slice(0, 2)) await b.order({ do: 'answer', id: q.id, opt: 0 }); if (v.warnings.length) await b.order({ do: 'launch', choice: 3 }); if (v.call) await b.order({ do: 'hang_up' }) }) } await shot()
+    await B(fast, 60); await until('fourteen days pass and the reveal opens', () => window.brinkline.G.shown === 'reveal', null, 90000); await p.waitForTimeout(3000); await shot(); await B(() => window.brinkline.rev.seek(1)); await p.waitForTimeout(900); await shot(); await g.end()
+  },
+  /** orders, a strike and a false alarm in the sandbox */
+  async war() {
+    const g = await page('war'); const { p, B, ok, until, press, shot } = g; await press('Sandbox'); await p.fill('#q', 'united k'); await p.keyboard.press('Enter'); await p.waitForTimeout(700); await press('Play United Kingdom'); await until('match starts', () => document.querySelector('#top').innerText.includes('Budget')); await press('Sandbox tools'); await p.waitForTimeout(600); await shot()
+    const id = (n) => B((q) => window.brinkline.G.st.names.findIndex((x) => x.id === q), n); await p.selectOption('#sx-a', String(await id('GBR'))); await p.selectOption('#sx-b', String(await id('RUS'))); await press('500 Budget'); await press('Start a war'); await press('Close'); const rus = await id('RUS'); await until('war shows', (r) => window.brinkline.G.v && window.brinkline.G.slow.nations[r][0] <= 1, rus); await B(async (r) => { const b = window.brinkline; b.P.tab = 'force'; b.A.nation(r) }, rus); await p.waitForTimeout(1600); await shot(); ok('targets are listed', (await p.locator('#right').innerText()).length > 80)
+    await B(() => { const b = window.brinkline; b.A.target({ base: b.G.st.bases.findIndex((x) => x[2] === 'Severomorsk') }) }); await p.waitForTimeout(1700); await shot(); await p.locator('#plan button', { hasText: /Go|Launch|Strike/ }).first().click(); await until('missiles fly', () => window.brinkline.G.v.salvos.length > 0, null, 15000); await p.waitForTimeout(700); await shot(); await until('missiles land', () => window.brinkline.G.v.alerts.some((a) => a.title === 'Strike'), null, 60000)
+    await p.keyboard.press('Escape'); await press('Sandbox tools'); await p.selectOption('#sx-a', String(rus)); await press('False alarm'); await until('the warning takes the screen', () => !!document.querySelector('#launch'), null, 15000); await p.waitForTimeout(1500); await shot(); await p.keyboard.press('3'); await p.waitForTimeout(300); ok('intercept is chosen by key', await B(() => window.brinkline.G.v.warnings[0]?.choice === 3)); await p.keyboard.press(' '); await until('space pauses a launch', () => window.brinkline.G.v.paused); await p.keyboard.press(' '); await B(fast, 8); await until('the track ends', () => !window.brinkline.G.v.warnings.length, null, 60000); await g.end()
+  },
+  /** a phone, held upright, larger text */
+  async phone() {
+    const g = await page('phone', { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true }); const { p, B, ok, until, press, shot } = g; const fits = async (w) => ok(`${w} fits`, await B(() => document.documentElement.scrollWidth <= innerWidth + 1 && ![...document.querySelectorAll('button')].some((b) => { const r = b.getBoundingClientRect(); return r.width && (r.right > innerWidth + 2 || r.left < -2) && !b.closest('.tabs, .five') })))
+    await fits('title'); await shot(); await press('Settings'); await p.waitForTimeout(200); await fits('settings'); await shot(); await press('Done'); await press('New match'); await p.waitForTimeout(900); await fits('choosing'); await shot(); await press('Play '); await until('match starts', () => document.querySelector('#top').innerText.includes('Budget')); await p.waitForTimeout(1400); await fits('match'); await shot(); await B(() => { const b = window.brinkline; b.A.call(b.G.st.names.findIndex((n) => n.id === 'FRA')) }); await p.waitForTimeout(900); await fits('hotline'); await shot(); await g.end()
+  }
+}
+const want = args.filter((a) => runs[a]); await Promise.all((want.length ? want : Object.keys(runs)).map((k) => runs[k]().catch((e) => { bad++; console.log(`FAIL ${k}: ${e.message.split('\n')[0]}`) }))); await browser.close(); server.close(); console.log(bad ? `${bad} failed` : 'all good'); process.exit(bad ? 1 : 0)

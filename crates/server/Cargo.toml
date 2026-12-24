@@ -6,3 +6,22 @@ license.workspace = true
 publish.workspace = true
 
 [dependencies]
+brinkline-core = { path = "../core" }
+serde.workspace = true
+serde_json.workspace = true
+axum = { version = "0.8", features = ["ws"] }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "sync", "time", "signal", "net"] }
+tower-http = { version = "0.6", features = ["fs", "compression-gzip", "set-header"] }
+futures-util = "0.3"
+getrandom = "0.3"
+tokio-tungstenite = "0.29"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls-native-roots"] }
+# the hosted voice. Off unless configured
+anthropic = { version = "0.5", features = ["schemars"], optional = true }
+schemars = { version = "1", optional = true }
+
+[features]
+default = ["hosted-voice"]
+hosted-voice = ["dep:anthropic", "dep:schemars"]

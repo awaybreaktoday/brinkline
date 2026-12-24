@@ -52,7 +52,7 @@ steps:
     show: prompts
     done: {all: [{after: {minutes: 5}}, {settled: lease_bid}]}
     then:
-      - place: {nation: RUS, class: sub, no: 5, at: [67.3, -17.2], to: [61.5, -27.5], knots: 12, deep: true}
+      - place: {nation: RUS, class: sub, no: 5, at: [67.5, -20.6], to: [61.5, -27.5], knots: 12, deep: true}
   - text: Something is coming through the Denmark Strait. Watch the sonar line for a contact.
     hint: A contact starts as a ghost. More sensors and more time turn it into a name.
     look: [66.3, -24.0]

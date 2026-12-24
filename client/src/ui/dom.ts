@@ -10,11 +10,22 @@ let pressed = false; const late = new Map<HTMLElement, string>(); const last = n
 addEventListener('pointerdown', () => { pressed = true }, true)
 const flush = () => { pressed = false; setTimeout(() => { if (pressed) return; for (const [e, s] of late) put(e, s); late.clear() }, 0) }
 addEventListener('pointerup', flush, true); addEventListener('pointercancel', flush, true)
+/** change what differs and leave the rest alone, so hover, focus, typing and scrolling survive a countdown */
+function patch(a: Node, b: Node) {
+  const old = [...a.childNodes], now = [...b.childNodes]; let o = 0; const key = (n: Node | undefined) => (n instanceof HTMLElement ? n.dataset.k || n.id : '') || ''
+  for (const n of now) {
+    let x: ChildNode | undefined = old[o]; const k = key(n); if (k && key(x) !== k) { const at = old.findIndex((q, i) => i > o && key(q) === k); if (at > 0) { for (; o < at; o++) old[o].remove(); x = old[o] } }
+    if (!x) { a.appendChild(n); continue } if (x.nodeType !== n.nodeType || x.nodeName !== n.nodeName || key(x) !== k) { if (!k && key(x) && old.slice(o).length <= now.length - now.indexOf(n) - 1) { a.insertBefore(n, x); continue } x.replaceWith(n); o++; continue } o++
+    if (!(x instanceof Element)) { if (x.nodeValue !== n.nodeValue) x.nodeValue = n.nodeValue; continue }
+    const e = n as Element; for (const t of [...x.attributes]) if (!e.hasAttribute(t.name)) x.removeAttribute(t.name); for (const t of [...e.attributes]) if (x.getAttribute(t.name) !== t.value) x.setAttribute(t.name, t.value)
+    if (x instanceof HTMLInputElement) { if (x.type === 'checkbox') x.checked = e.hasAttribute('checked'); else if (document.activeElement !== x && e.hasAttribute('value')) x.value = e.getAttribute('value')! } else if (x instanceof SVGElement) { if (x.innerHTML !== e.innerHTML) x.innerHTML = e.innerHTML } else patch(x, e)
+    if (x instanceof HTMLSelectElement && document.activeElement !== x) { const i = [...x.options].findIndex((q) => q.hasAttribute('selected')); if (i >= 0) x.selectedIndex = i }
+  }
+  for (; o < old.length; o++) old[o].remove()
+}
 function put(el: HTMLElement, s: string) {
-  if (last.get(el) === s) return; last.set(el, s); const f = document.activeElement as HTMLElement | null; const key = f && el.contains(f) ? f.dataset.k || f.id : ''; const v = f instanceof HTMLInputElement ? { v: f.value, a: f.selectionStart, b: f.selectionEnd } : null; const sc = [...el.querySelectorAll<HTMLElement>('[data-scroll]')].map((e) => [e.dataset.scroll!, e.scrollTop, e.scrollHeight - e.clientHeight - e.scrollTop < 8] as const); const top = el.scrollTop
-  el.innerHTML = s; el.scrollTop = top
-  for (const [k, y, end] of sc) { const e = el.querySelector<HTMLElement>(`[data-scroll="${k}"]`); if (e) e.scrollTop = end && k.startsWith('chat') ? 1e6 : y }
-  if (key) { const n = el.querySelector<HTMLElement>(`[data-k="${CSS.escape(key)}"], #${CSS.escape(key)}`); if (n) { n.focus({ preventScroll: true }); if (v && n instanceof HTMLInputElement) { n.value = v.v; try { n.setSelectionRange(v.a, v.b) } catch { /* not a text box */ } } } }
+  if (last.get(el) === s) return; last.set(el, s); const ends = [...el.querySelectorAll<HTMLElement>('[data-scroll^="chat"]')].filter((e) => e.scrollHeight - e.clientHeight - e.scrollTop < 8)
+  const t = document.createElement('template'); t.innerHTML = s; patch(el, t.content); for (const e of ends) e.scrollTop = 1e6
 }
 /** draw a region, but never under a finger that is still pressing one of its buttons */
 export function paint(el: HTMLElement, s: Raw | '') { const x = String(s); if (pressed && el.innerHTML && last.get(el) !== x) late.set(el, x); else { late.delete(el); put(el, x) } }

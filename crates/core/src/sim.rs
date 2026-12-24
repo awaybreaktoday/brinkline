@@ -150,7 +150,7 @@ impl World {
             if let Some((_, o, p)) = near.first().copied() {
                 let us: Vec<Uid> = near.iter().filter(|x| x.1 == o).map(|x| x.0).collect(); for (k, _, _) in &near { let l = self.units[*k as usize].launched; self.bombers_told.push((*k, l)); } 
                 let id = self.ask(h, PK::Bombers, o, NONE, 0, 2, Some(p), NONE); let n = us.len() as i32 * 4; if let Some(q) = self.prompts.iter_mut().find(|q| q.id == id) { q.units = us; q.amt = n; }
-                let pl = self.place(p); self.alert(h, "red", "Air defence", format!("{n} bombers heading your way, {pl}"), Some(p), o, true); self.act_x(o, h, EK::Buzzed, NONE, Fx::ratio(1, 2)); self.hold_clock(Mode::Crisis, 30_000, NONE, "Bombers inbound");
+                let pl = self.place(p); self.alert(h, "red", "Air defence", format!("{n} bombers heading your way, near {pl}"), Some(p), o, true); self.act_x(o, h, EK::Buzzed, NONE, Fx::ratio(1, 2)); self.hold_clock(Mode::Crisis, 30_000, NONE, "Bombers inbound");
             }
             // weapon range of somebody you are at war with
             let ws = self.wars(h); if ws.is_empty() { continue; }
