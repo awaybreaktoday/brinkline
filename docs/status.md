@@ -18,7 +18,7 @@ Built from the game design document of December 2026. This page says what exists
 | The 90-second reveal, saved as a clip | Done. Clips are recorded by the browser, so format and support vary with it |
 | Colour-blind shapes, text to 150%, no flashing, one hand, touch, controller | Built. The controller has never been tried with a real one |
 | Match server with redacted views, reconnecting, staff for absent players | Done |
-| World pack pipeline, nightly gate, signed releases, AI traces | Done. CI runs on GitHub on every push. The nightly and release workflows have never run there: a schedule only starts from the default branch, and no pack tag exists yet |
+| World pack pipeline, nightly gate, signed releases, AI traces | Done. CI runs on GitHub on every push. The nightly and release workflows have not run there yet: the nightly starts at 02:17 UTC from the default branch, and a release needs a signed pack tag |
 
 ## Not built
 
