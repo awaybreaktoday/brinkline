@@ -8,7 +8,7 @@ pub enum Msg {
     Join { name: String, seat: String, tx: mpsc::Sender<String>, reply: oneshot::Sender<Result<(usize, u64), String>> }, From { i: usize, c: u64, m: Value }, Left { i: usize, c: u64 },
     Heard { i: usize, id: Value, text: String, got: Option<(brinkline_core::diplomacy::Intent, i32)> }, Worded { h: Nid, t0: i64, n: usize, line: Option<String> },
 }
-struct Seat { name: String, nation: Option<usize>, token: String, tx: Option<mpsc::Sender<String>>, conn: u64, voice: bool, fresh: bool, lines: u32, busy: bool }
+struct Seat { name: String, nation: Option<usize>, token: String, tx: Option<mpsc::Sender<String>>, conn: u64, voice: bool, fresh: bool, lines: u32, busy: bool, gone: Option<Instant> }
 
 pub fn random(n: usize) -> String { const A: &[u8] = b"ABCDEFGHJKLMNPQRSTUVWXYZ"; let mut b = vec![0u8; n * 2]; getrandom::fill(&mut b).expect("randomness"); b.iter().filter(|x| (**x as usize) < 240).take(n).map(|x| A[*x as usize % 24] as char).collect::<String>() }
 fn tidy(s: &str, n: usize) -> String { s.chars().filter(|c| !c.is_control()).take(n).collect::<String>().trim().to_string() }
@@ -75,10 +75,10 @@ impl Room {
         match m {
             Msg::Join { name, seat, tx, reply } => {
                 let back = if seat.is_empty() { None } else { self.seats.iter().position(|s| s.token == seat) };
-                let i = match back { Some(i) => i, None => { if self.game.is_some() { let _ = reply.send(Err("That match has already started".into())); return } if self.seats.len() >= SEATS { let _ = reply.send(Err("That match is full".into())); return } self.seats.push(Seat { name, nation: None, token: random(24), tx: None, conn: 0, voice: false, fresh: true, lines: 0, busy: false }); self.seats.len() - 1 } };
-                self.conns += 1; let s = &mut self.seats[i]; s.tx = Some(tx); s.conn = self.conns; s.fresh = true; let c = self.conns; if reply.send(Ok((i, c))).is_err() { self.seats[i].tx = None; } self.quiet(); self.lobby(); if self.game.is_some() { self.say(i, json!({"t": "ready"}).to_string()); self.show(i, true); }
+                let i = match back { Some(i) => i, None => { if self.game.is_some() { let _ = reply.send(Err("That match has already started".into())); return } if self.seats.len() >= SEATS { let _ = reply.send(Err("That match is full".into())); return } self.seats.push(Seat { name, nation: None, token: random(24), tx: None, conn: 0, voice: false, fresh: true, lines: 0, busy: false, gone: None }); self.seats.len() - 1 } };
+                self.conns += 1; let s = &mut self.seats[i]; s.tx = Some(tx); s.conn = self.conns; s.fresh = true; s.gone = None; let c = self.conns; self.away(i, false); if reply.send(Ok((i, c))).is_err() { self.seats[i].tx = None; } self.quiet(); self.lobby(); if self.game.is_some() { self.say(i, json!({"t": "ready"}).to_string()); self.show(i, true); }
             }
-            Msg::Left { i, c } => { if self.seats.get(i).is_some_and(|s| s.conn == c) { self.seats[i].tx = None; if self.game.is_none() { self.seats.remove(i); } self.quiet(); self.lobby(); } }
+            Msg::Left { i, c } => { if self.seats.get(i).is_some_and(|s| s.conn == c) { self.seats[i].tx = None; self.seats[i].gone = Some(Instant::now()); if self.game.is_none() { self.seats.remove(i); } self.quiet(); self.lobby(); } }
             // seats move up when somebody leaves the lobby, so the connection number is what counts
             Msg::From { i, c, m } => { let Some(i) = self.seats.get(i).filter(|s| s.conn == c).map(|_| i).or_else(|| self.seats.iter().position(|s| s.conn == c)) else { return }; self.from(i, m); }
             Msg::Heard { i, id, text, got } => { if self.seats.get(i).is_none() { return } self.seats[i].busy = false; self.order(i, id, Order::Say { text, heard: got }); }
@@ -98,6 +98,7 @@ impl Room {
             "order" => {
                 if self.game.is_none() { let s = reply(json!({"err": "The match has not started"})); self.say(i, s); return }
                 let mut o = match serde_json::from_value::<Order>(m["o"].clone()) { Ok(o) => o, Err(e) => { let s = reply(json!({"err": format!("Bad order: {e}")})); self.say(i, s); return } };
+                if matches!(o, Order::Away { .. }) { let s = reply(json!({"err": "Not yours to give"})); self.say(i, s); return }
                 if let Order::Say { text, heard } = &mut o {
                     *heard = None; let app = self.app.clone(); if self.hosted(i) {
                         if self.seats[i].busy { let s = reply(json!({"err": "They are still answering"})); self.say(i, s); return } self.seats[i].busy = true; let (me, text, spent) = (self.me.clone(), text.clone(), self.spent.clone());
@@ -127,7 +128,10 @@ impl Room {
         let g = serde_json::from_value::<Setup>(setup).map_err(|e| e.to_string()).and_then(|s| Game::new(self.app.pack.clone(), s)); match g { Ok(mut g) => { g.w.trace_on = mode == "sandbox"; self.game = Some(g); } Err(e) => { tracing::error!(error = %e, "match did not start"); self.all(&json!({"t": "note", "text": "The match could not start"})); return } }
         up(&self.app.m.started); tracing::info!(room = %self.code, players = self.seats.len(), mode, "match started"); let a = self.app.clone(); if a.cfg.role == Role::Match { tokio::spawn(async move { a.agones.allocated().await }); } self.lobby(); self.all(&json!({"t": "ready"})); for i in 0..self.seats.len() { self.show(i, true); }
     }
+    /// a player who stays gone gets a caretaker, not a new brain: staff answer the mail and start nothing
+    fn away(&mut self, i: usize, on: bool) { let h = self.nid(i); if let Some(g) = &mut self.game { if g.w.n(h).away != on { let _ = g.order(h, Order::Away { on }); } } }
     fn tick(&mut self) {
+        for i in 0..self.seats.len() { if self.seats[i].gone.is_some_and(|t| t.elapsed() > self.app.cfg.away) { self.seats[i].gone = None; self.away(i, true); } }
         if self.over.is_some() { return } let Some(g) = &mut self.game else { return }; let t = Instant::now(); g.tick(); let (n, over) = (g.w.tick_no, g.w.over);
         // everybody is sent a view on the same beat, whatever happened, so the timing says nothing
         if n % 2 == 0 || over { for i in 0..self.seats.len() { let full = over || n % 20 == 0 || self.seats[i].fresh; self.show(i, full); } } self.app.m.tick(t.elapsed()); if over { self.end(); }

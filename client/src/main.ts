@@ -54,7 +54,7 @@ function tint() {
 
 // ---- pictures from the core ----
 function onView(v: View) {
-  G.prev = G.v; G.v = v; G.tv = performance.now(); for (const k of ['nations', 'bases', 'dead', 'leases', 'wars', 'agendas', 'advice', 'sonar', 'radar_to', 'eyes', 'intel', 'doctored', 'vaults', 'marks', 'crisis', 'result'] as const) if (v[k] !== undefined) (G.slow as unknown as Record<string, unknown>)[k] = v[k]
+  G.prev = G.v; G.v = v; G.tv = performance.now(); for (const k of ['nations', 'bases', 'dead', 'leases', 'wars', 'agendas', 'advice', 'sonar', 'radar_to', 'eyes', 'intel', 'doctored', 'brink', 'vaults', 'marks', 'crisis', 'result'] as const) if (v[k] !== undefined) (G.slow as unknown as Record<string, unknown>)[k] = v[k]
   if (!playing) return; if (v.nations) { if (!start.length) start = v.nations.map((x) => x[1]); const key = v.nations.map((x) => x[0] + '' + x[4]).join(''); if (key !== lastTone) { lastTone = key; tint() } if (v.dead) dark(v.dead) }
   const na = v.alerts.filter((a) => a.id > topAlert); if (na.length) { if (topAlert >= 0) { const w = na.find((a) => a.tone === 'red') ?? na[na.length - 1]; sound.cue(w.tone === 'red' ? 'red' : 'alert'); $('#live').textContent = na.map((a) => `${a.title}. ${a.text}`).join('. ') } topAlert = Math.max(...na.map((a) => a.id)) }
   const np = v.prompts.filter((p) => !G.prev?.prompts.some((q) => q.id === p.id)); if (np.length && G.prev) { sound.cue('phone', np[0].title); $('#live').textContent = `${np[0].title}. ${np[0].text}` }

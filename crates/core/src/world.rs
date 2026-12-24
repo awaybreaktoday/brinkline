@@ -131,6 +131,10 @@ pub struct NationS {
     pub lease_income: Fx, pub steps_t: i64, pub last_strike: i64, pub calls: u16,
     /// when each country was last courted, so attention gets spread around
     pub courted: BTreeMap<Nid, i64>,
+    /// the player's line is down: staff answer the mail, and start nothing
+    pub away: bool,
+    /// "help me or it ends for everyone": when the offer runs out (0 never made, -1 spent), and whether anybody came
+    pub brink: i64, pub helped: bool,
 }
 #[derive(Clone, Debug)]
 pub struct Contact { pub no: u32, pub uid: Uid, pub conf: Fx, pub pos: V3, pub err: Fx, pub t: i64, pub first: i64, pub src: u8, pub heading: Fx, pub seen: bool, pub knots: u8, pub deep: bool, pub track: Vec<V3> }
@@ -266,7 +270,7 @@ impl World {
             nations.push(NationS { budget: Fx::int(cfg.budget_start[t] as i64), will: Fx::int(cfg.will_start as i64), step: 0, target: NONE, step_t: 0, peak: 0, strikes_left: 0, human, leader: new_leader(&mut rng, -(DAY * 400)), agendas: vec![], exile: false, shelter: NONE,
                 stability: 45 + rng.range(0, 45), pivot: None, pivots: 0, aa: (Fx::int(cfg.interceptors[t] as i64) * mx(mods[i].interceptors_x)).round() as i32, nukes_used: 0, first_use: false, scatter_until: 0, deaf_to: vec![], radar_to: vec![], doctored: vec![],
                 threats: (0, 0), promises_broken: 0, start_sum: ZERO, crisis_ms: 0, next_think: (i as i64 * HOUR) / n as i64, brokered: 0, subs_found: vec![], intel: BTreeMap::new(), grudge: BTreeMap::new(), goal: "Settle in".into(), goal_t: 0,
-                blockading: NONE, under_attack_t: -DAY * 9, last_ask: 0, lies: 0, votes_cast: 0, leases_let: 0, wrong_fire: false, held: 0, lease_income: ZERO, steps_t: -DAY, last_strike: -DAY, calls: 0, courted: BTreeMap::new() });
+                blockading: NONE, under_attack_t: -DAY * 9, last_ask: 0, lies: 0, votes_cast: 0, leases_let: 0, wrong_fire: false, held: 0, lease_income: ZERO, steps_t: -DAY, last_strike: -DAY, calls: 0, courted: BTreeMap::new(), away: false, brink: 0, helped: false });
         }
         let paused = setup.live_wars_paused.unwrap_or(cfg.live_wars_start_paused);
         let starts = pack.starts(); for (k, s) in starts.iter().enumerate() { if s.war { let p = &mut rel.p[k]; p.hostile = 3; p.truce_until = if paused { DAY * 3 / 2 + rng.range(0, 72) as i64 * HOUR } else { 0 }; } }
@@ -381,7 +385,7 @@ impl World {
         let mut pts = Fx::int(k.points() as i64) * x;
         if pts.0 > 0 {
             for (m, o) in [(by, to), (to, by)] { let md = self.md(m); let k = if self.region[m as usize] == self.region[o as usize] || self.cont[m as usize] == self.cont[o as usize] { md.region_trust_x } else { md.distant_trust_x }; if k != 1.0 { pts = pts * mx(k); } }
-            if k == EK::AidGiven { pts = pts * mx(self.md(by).aid_x); }
+            if k == EK::AidGiven { pts = pts * mx(self.md(by).aid_x); if self.n(to).brink > self.now { self.nm(to).helped = true; } }
         }
         let hard = matches!(k, EK::Strike | EK::CityHit | EK::Sank | EK::War | EK::Nuke);
         if hard { pts = pts * mx(self.md(to).attack_trust_x); }
@@ -397,6 +401,8 @@ impl World {
         let major = k.fade() != Fade::Minor;
         for o in 0..self.count() {
             if o == by || o == to { continue; }
+            // what is missing from their screens, they do not hold against us
+            if pts.0 < 0 && k != EK::Exposed && self.n(by).doctored.contains(&o) { continue; }
             let like = self.rel.score(o, to) / Fx::int(100);
             let mut d = pts * pct * like;
             let kind = if pts.0 < 0 { if like.0 > 0 { if major { EK::Bystander } else { EK::BystanderMinor } } else { d = d / Fx::int(3); EK::HurtRival } }

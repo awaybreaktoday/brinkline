@@ -71,6 +71,11 @@ impl World {
         // storms: a handful at a time, drifting east
         if self.now >= self.next_storm && self.storms.len() < 7 { let lat = Fx::from_f64(0.5) + self.rng.unit() * Fx::ratio(1, 2); let lat = if self.rng.pct(50) { lat } else { -lat }; let lon = self.rng.unit() * TAU; let p = V3::rad(lat, lon); let km = Fx::int(self.rng.range(280, 620) as i64); let life = self.rng.range(20, 60) as i64 * HOUR; self.storms.push(Storm { pos: p, km, t0: self.now, t1: self.now + life, drift: Fx::int(self.rng.range(18, 42) as i64) }); self.next_storm = self.now + self.rng.range(4, 14) as i64 * HOUR; }
         let now = self.now; self.storms.retain(|s| s.t1 > now); for s in self.storms.iter_mut() { s.pos = s.pos.dest(PI * Fx::ratio(45, 100), s.drift); }
+        self.brinks();
+        // a doctored picture is looked at again every day
+        if h % 24 == 12 { for i in 0..self.count() { for o in self.n(i).doctored.clone() { let r = self.lie_risk(i, "doctor") / 3; if self.rng.pct(r) { self.nm(i).doctored.retain(|x| *x != o); self.caught(i, o, 8, "the radar picture you sent had been doctored"); } } } }
+        // the losing side of a nuclear war of nerves
+        if !self.no_ai { for i in 0..self.count() { if self.n(i).brink == 0 && !self.human(i) && self.damage(i) >= 40 && self.packages(i) > 0 && self.n(i).leader.pride >= 5 && self.rng.pct(8) { let _ = self.brink(i); } } }
         // leaders fear a runaway winner
         if h % 12 == 0 && self.now > 3 * DAY { self.coalition(); }
         if h % 6 == 0 { for i in 0..self.count() { let g = &mut self.nations[i as usize].grudge; g.retain(|_, v| { *v = *v * 9 / 10; *v > 2 }); } }

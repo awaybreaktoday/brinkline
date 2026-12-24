@@ -46,7 +46,8 @@ async fn what_you_cannot_see_is_never_sent() {
 #[tokio::test]
 async fn a_dropped_line_finds_its_seat() {
     let (_app, at) = up(Config::test(Role::Solo)).await; let (mut a, b) = two(&at).await; let (code, seat) = (b.code.clone(), b.seat.clone()); drop(b); a.until("lobby").await;
-    let mut b = P::hello(&at, json!({"t": "hello", "name": "Bo", "code": code, "seat": seat})).await; assert_eq!(b.until("lobby").await["l"]["you"], 1); b.until("ready").await; b.until("view").await; assert_ne!(a.last["me"], b.last["me"]); assert!(b.query(json!({"q": "static"})).await["names"].is_array());
+    let says = |p: &P, t: &str| p.last["alerts"].as_array().unwrap().iter().any(|x| x["text"].as_str().unwrap().contains(t)); for _ in 0..12 { a.until("view").await; } assert!(says(&a, "is not answering")); assert!(a.order(json!({"do": "away", "on": true})).await["err"].is_string());
+    let mut b = P::hello(&at, json!({"t": "hello", "name": "Bo", "code": code, "seat": seat})).await; assert_eq!(b.until("lobby").await["l"]["you"], 1); b.until("ready").await; b.until("view").await; assert_ne!(a.last["me"], b.last["me"]); assert!(b.query(json!({"q": "static"})).await["names"].is_array()); for _ in 0..3 { a.until("view").await; } assert!(says(&a, "back on the line"));
 }
 #[tokio::test]
 async fn a_flood_is_held_back() {

@@ -107,3 +107,26 @@ fn people_hear_each_other() {
     let budget = g.w.n(b).budget; g.order(a, Order::Threaten { to: b }).unwrap(); let id = g.w.prompts.iter().find(|p| p.to == b && p.from == a).unwrap().id; g.order(b, Order::Answer { id, opt: 1 }).unwrap(); assert!(heard(&g, a, "Ultimatum")); assert_eq!(g.w.n(b).budget, budget); assert!(!g.w.rel.get(a, b).sanctions, "nobody but the player imposes the player's sanctions");
     g.order(a, Order::Offer { to: b, deal: serde_json::from_value(serde_json::json!({"aid": 10, "want": []})).unwrap() }).unwrap(); let id = g.w.prompts.iter().find(|p| p.to == b && p.from == a).unwrap().id; g.order(b, Order::Answer { id, opt: 0 }).unwrap(); assert!(heard(&g, a, "Accepted"));
 }
+
+fn long_night(answer: bool) -> Option<bool> {
+    let mut g = Game::new(pack(), Setup { seed: 24, players: vec![Player { nation: "NOR".into(), name: "T".into() }], mode: "crisis".into(), scenario: Some("long-night".into()), ..Default::default() }).unwrap(); let h = g.w.humans()[0];
+    for k in 0..60_000 { if g.w.over { break; } if answer && k % 10 == 0 { if let Some(p) = g.w.prompts.first().cloned() { let opt = if p.k == PK::Cable { 1 } else { 0 }; if g.order(h, Order::Answer { id: p.id, opt }).is_err() { let _ = g.order(h, Order::Answer { id: p.id, opt: 2 }); } } if g.w.warnings.iter().any(|w| w.choice == 0) { let _ = g.order(h, Order::Launch { choice: 1, who: None }); } } g.tick(); }
+    g.w.script.as_ref().unwrap().won
+}
+#[test]
+fn the_long_night_wants_an_answer() { assert_eq!(long_night(true), Some(true)); assert_eq!(long_night(false), Some(false)); }
+
+#[test]
+fn a_doctored_picture_hides_and_is_found() {
+    let (mut g, h) = game("GBR", 5); let nor = g.w.find("NOR").unwrap(); let den = g.w.find("DNK").unwrap(); let s0 = g.w.rel.score(h, nor); g.order(h, Order::Doctor { to: nor, on: true }).unwrap();
+    g.w.act(h, den, EK::Strike, NONE); assert_eq!(g.w.rel.score(h, nor), s0, "Norway should not have seen that"); // a known liar is looked at harder: about one day in four
+    g.w.nm(h).lies = 8; g.w.no_ai = true; let mut found = false; for _ in 0..95 { run(&mut g, 200); if g.w.n(h).doctored.is_empty() { found = true; break; } } assert!(found && g.w.rel.score(h, nor) < s0);
+}
+#[test]
+fn the_midnight_threat_is_made_once() {
+    let (mut g, h) = game("GBR", 5); assert!(g.order(h, Order::Brink).is_err()); for b in g.w.bases.iter_mut().filter(|b| b.nation == h) { b.hp = 40; } g.w.nm(h).will = brinkline_core::fx::Fx::int(60); g.order(h, Order::Brink).unwrap(); assert!(g.order(h, Order::Brink).is_err()); let f = g.w.n(h).threats.1; run(&mut g, 1800); assert_eq!(g.w.n(h).brink, -1); assert!(g.w.n(h).helped || g.w.n(h).threats.1 == f + 2);
+}
+#[test]
+fn staff_answer_when_a_player_is_away() {
+    let (mut g, h) = game("GBR", 3); g.order(h, Order::Away { on: true }).unwrap(); let rus = g.w.find("RUS").unwrap(); let c = g.w.capital(h); g.w.ask(h, PK::Ultimatum, rus, NONE, 1, 24, Some(c), NONE); let b = g.w.n(h).budget; run(&mut g, 120); assert!(!g.w.prompts.iter().any(|p| p.k == PK::Ultimatum && p.from == rus)); assert!(g.w.n(h).budget >= b - brinkline_core::fx::Fx::int(1)); assert_eq!(g.w.n(h).step, 0);
+}

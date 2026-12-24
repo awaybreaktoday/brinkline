@@ -116,6 +116,7 @@ impl World {
         }
     }
     pub fn truce(&mut self, a: Nid, b: Nid, broker: Nid) {
+        for i in [a, b] { if self.n(i).brink > self.now { self.nm(i).helped = true; } }
         let x = if broker == NONE { 1.0 } else { self.md(broker).truce_x }; let d = (Fx::int(self.rng.range(60, 96) as i64) * mx(x)).round() * HOUR; let now = self.now;
         { let p = self.rel.get_mut(a, b); p.truce_until = now + d; if p.hostile > 0 && p.hostile < 2 { p.hostile = 0; } }
         self.act(a, b, EK::Peace, NONE); for i in [a, b] { let o = if i == a { b } else { a }; if self.n(i).target == o { let n = self.nm(i); n.step = n.step.min(1); n.target = NONE; n.strikes_left = 0; n.blockading = NONE; } }
@@ -202,9 +203,41 @@ impl World {
     pub fn answer(&mut self, h: Nid, id: u32, opt: i32) -> Result<(), String> {
         let i = self.prompts.iter().position(|p| p.id == id && p.to == h).ok_or("That moment has passed")?; let p = self.prompts[i].clone();
         // costs are checked before the question is taken off the table
-        self.settle(&p, opt)?; self.prompts.retain(|q| q.id != id); self.hear_back(&p, opt); Ok(())
+        self.settle(&p, opt)?; self.orders_seen.insert(match p.k { PK::Cable => "answer_cable", PK::Bombers => "answer_bombers", PK::Pilot => "answer_pilot", PK::Ultimatum => "answer_ultimatum", _ => "answer_other" }); self.prompts.retain(|q| q.id != id); self.hear_back(&p, opt); Ok(())
     }
-    pub fn expire(&mut self) { let due: Vec<Prompt> = self.prompts.iter().filter(|p| self.now >= p.until).cloned().collect(); self.prompts.retain(|p| self.now < p.until); for p in due { let _ = self.settle(&p, -1); self.hear_back(&p, -1); } }
+    /// While a player is away their staff answer after an hour. They are polite, they pay small bills, and they never start a fight.
+    fn staff(&mut self) {
+        let due: Vec<Prompt> = self.prompts.iter().filter(|p| self.n(p.to).away && self.now >= p.t0 + HOUR.min((p.until - p.t0) / 2)).cloned().collect();
+        for p in due {
+            let friend = self.rel.s(p.to, p.from) >= 25; let rich = self.n(p.to).budget >= Fx::int(p.amt as i64 * 3);
+            let opts: &[i32] = match p.k { PK::Aid if friend && rich => &[0], PK::Aid => &[1], PK::Drill | PK::Shelter if friend => &[0, 1], PK::Truce | PK::Spy | PK::Collision | PK::Fishing | PK::Vote => &[0], PK::Cable => &[1, 2], PK::Pilot => &[0, 1, 2], PK::Bombers => &[0, 1], PK::Tanker | PK::Crew | PK::LeaseBid => &[2], _ => &[1] };
+            for o in opts.iter().chain([&-1]) { if self.settle(&p, *o).is_ok() { self.prompts.retain(|q| q.id != p.id); self.hear_back(&p, *o); break; } }
+        }
+    }
+    /// A losing nuclear power offers to end the world unless somebody helps. Once, and everybody hears it.
+    pub fn losing(&self, i: Nid) -> bool { self.n(i).exile || self.damage(i) >= 25 }
+    pub fn brink(&mut self, i: Nid) -> Result<(), String> {
+        if self.packages(i) <= 0 { return Err("Nobody fears an empty hand".into()); } if self.n(i).brink != 0 { return Err("You can only say it once".into()); } if !self.losing(i) { return Err("You are not losing badly enough to be believed".into()); }
+        self.spend(i, 0, 10)?; let (me, cap, now) = (self.the(i), self.capital(i), self.now); { let n = self.nm(i); n.brink = now + DAY; n.helped = false; } self.tension_add(22); if self.human(i) { self.hold_clock(Mode::Crisis, 12_000, i, "The Midnight threat"); }
+        self.log("brink", format!("{me} offers to end the world unless somebody helps"), Some(cap), false, i, NONE);
+        for h in self.humans() { if h != i { self.alert(h, "red", "The Midnight threat", format!("{me} will end the world within a day unless somebody helps"), Some(cap), i, true); let a = (self.cfg().budget_day[self.tier(h) as usize - 1] / 2).max(10); self.ask(h, PK::Aid, i, NONE, a, 23, Some(cap), NONE); } }
+        let mut k = 0; for o in 0..self.count() {
+            if o == i || self.human(o) || self.n(o).exile || self.tier(o) > 3 { continue; } self.act_x(i, o, EK::Threat, NONE, Fx::ratio(1, 2)); if k >= 4 { continue; }
+            let l = self.n(o).leader.clone(); let s = self.rel.s(o, i) as i32; let war = self.at_war(o, i); let p = 4 + l.caution * 4 + s / 5 - l.pride * 3 + if self.nuclear(o) { 0 } else { 6 } + if war { 10 } else { 0 };
+            if !self.rng.pct(p.clamp(1, 80)) { continue; } k += 1;
+            if war { self.truce(o, i, NONE); self.nm(i).helped = true; } else { let a = (self.cfg().budget_day[self.tier(o) as usize - 1] / 2).max(10).min(self.n(o).budget.floor().max(0) as i32); if a > 0 && self.spend(o, a, 0).is_ok() { self.gain(i, a, 0); self.act(o, i, EK::AidGiven, NONE); let on = self.the(o); self.alert(i, "blue", "Aid", format!("{on} sends {a} Budget and asks you to put the key away"), Some(self.capital(o)), o, false); self.log("aid", format!("{on} pays {me} to stand down"), Some(self.capital(o)), false, o, i); } }
+        }
+        Ok(())
+    }
+    /// the day is up
+    pub fn brinks(&mut self) {
+        for i in 0..self.count() {
+            let n = self.n(i); if n.brink <= 0 || self.now < n.brink { continue; } let ok = n.helped; let (me, cap) = (self.the(i), self.capital(i)); self.nm(i).brink = -1;
+            if ok { self.tension_add(-14); self.alert(i, "blue", "The Midnight threat", "Somebody came. The threat is withdrawn".into(), None, NONE, true); self.log("brink", format!("{me} puts the key away"), Some(cap), false, i, NONE); }
+            else { let t = &mut self.nm(i).threats; t.0 += 2; t.1 += 2; self.gain(i, 0, -15); self.alert(i, "red", "The Midnight threat", "Nobody came, and the world is still here. Nobody will believe the next one".into(), None, NONE, true); for h in self.humans() { if h != i { self.alert(h, "grey", "The Midnight threat", format!("The day is up. {me} did nothing"), Some(cap), i, false); } } self.log("brink", format!("{me} did not mean it"), Some(cap), false, i, NONE); }
+        }
+    }
+    pub fn expire(&mut self) { if self.nations.iter().any(|n| n.away) { self.staff(); } let due: Vec<Prompt> = self.prompts.iter().filter(|p| self.now >= p.until).cloned().collect(); self.prompts.retain(|p| self.now < p.until); for p in due { let _ = self.settle(&p, -1); self.hear_back(&p, -1); } }
     /// the player who asked another player learns the answer
     fn hear_back(&mut self, p: &Prompt, opt: i32) {
         if !self.human(p.from) { return } let a = self.the(p.to); let yes = opt == 0; let (title, text) = match p.k {

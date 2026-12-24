@@ -19,9 +19,15 @@ start:
   - leader: {nation: RUS, caution: 6, loyalty: 3, greed: 4, pride: 6, honesty: 7, patience: 4}
   - storm: {at: [66.0, 2.0], km: 480, hours: 40}
 steps:
-  - text: Reach morning. No war, no wrong shots.
+  - text: A cable is down. Decide what to say about it.
+    hint: An accusation is quick. An investigation is right.
+    done: {ordered: answer_cable}
+  - text: Bombers over the ice. Exercise, or not?
+    hint: Fly alongside. Pilots can see weapon doors, radar cannot.
+    done: {ordered: answer_bombers}
+  - text: Reach morning. If a warning comes, answer it.
     hint: Look before you shoot, and ask before you believe.
-    done: {after: {minutes: 2280}}
+    done: {all: [{ordered: launch}, {clock: {hours: 38}}]}
 events:
   - at_min: 60
     do:

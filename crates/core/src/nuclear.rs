@@ -86,6 +86,7 @@ impl World {
                 self.warnings.push(Warning { salvo: id, to: h, conf: Fx::int(conf as i64), suspect, suspect_sure: false, sensors, asked: vec![], called: None, choice: 0, intercept: false, fired: false, t0: s.t0, t1: s.t1, radius: Fx::int(900), offset: off, said: vec![], reading });
                 self.hold_clock(Mode::Launch, 4_000, NONE, "Launch detected");
                 let near = self.target_pos(s.target); self.alert(h, "red", "Launch detected", "One launch, origin uncertain".into(), Some(near), NONE, true);
+                if self.n(h).away { let _ = self.launch_choice(h, 3, NONE); }
             } else if s.kind == SK::Nuke { let vn = self.the(s.victim); self.alert(h, "red", "Launch detected", format!("Heading for {vn}"), Some(s.to), s.victim, true); self.hold_clock(Mode::Launch, 9_000, NONE, "Launch detected"); }
             else { let (a, b) = (self.the(s.blame), self.the(s.victim)); if self.cares(h, s.victim) >= 60 { self.alert(h, "orange", "Launch", format!("Missiles from {a} towards {b}"), Some(s.to), s.victim, false); } }
         }

@@ -18,7 +18,7 @@ export interface CrisisV { id: string; title: string; brief: string[]; step: num
 export type NatRow = [number, number, number, number | null, number, number, number]
 export interface Slow {
   nations: NatRow[]; bases: [number, number][]; dead: number[]; leases: [number, number, number, number, number | null, boolean][]; wars: [number, number][]; agendas: Agenda[]; advice: { n: number | null; text: string }[]
-  sonar: [string, number, LL, LL][]; radar_to: number[]; eyes: number[]; intel: Record<string, number>; doctored: number[]; vaults: [number, number, number, boolean][]; marks: [number, string, string][]; crisis?: CrisisV; result?: [number, number[]][]
+  sonar: [string, number, LL, LL][]; radar_to: number[]; eyes: number[]; intel: Record<string, number>; doctored: number[]; brink: number; vaults: [number, number, number, boolean][]; marks: [number, string, string][]; crisis?: CrisisV; result?: [number, number[]][]
 }
 export interface View extends Partial<Slow> {
   t: number; end: number; tick: number; mode: 'calm' | 'crisis' | 'launch'; x: number; why: string; paused: boolean; over: boolean; crisis_left: number; solo: boolean; kind: string; me: number; budget: number; will: number; midnight: number; income: number; step: number; target: number | null; strikes: number; exile: boolean; aa: number; pk: number; scatter: boolean; launching: boolean

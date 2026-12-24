@@ -68,6 +68,8 @@ pub enum Cond {
     /// no question of this kind is waiting
     Settled(PK),
     After { minutes: i64 },
+    /// hours since the crisis began
+    Clock { hours: i64 },
     Nuked,
     BudgetOver(i64),
     Fired { nation: String },
@@ -134,7 +136,7 @@ pub fn holds(w: &World, c: &Cond) -> bool {
         Cond::Ordered(k) => w.orders_seen.contains(k.as_str()), Cond::AtLeast { between, score } => w.rel.s(id(&between[0]), id(&between[1])) >= *score, Cond::AtMost { between, score } => w.rel.s(id(&between[0]), id(&between[1])) <= *score,
         Cond::Leased { host, tenant } => w.leases.iter().any(|l| l.on && l.host == id(host) && l.tenant == id(tenant)), Cond::Contact { confidence } => w.contacts.get(&me).map_or(false, |v| v.iter().any(|c| c.conf >= Fx::int(*confidence) && w.units.get(c.uid as usize).map_or(false, |u| u.class == Class::Sub))),
         Cond::Interned { nation, at_most } => w.units_of(id(nation)).filter(|(_, u)| u.st == St::Interned).count() <= *at_most, Cond::Blockaded { nation, by } => w.n(id(by)).blockading == id(nation), Cond::AtWar { between } => w.at_war(id(&between[0]), id(&between[1])),
-        Cond::Settled(k) => !w.prompts.iter().any(|p| p.to == me && p.k == *k), Cond::After { minutes } => w.now - r.step_t >= minutes * MIN, Cond::Nuked => w.detonations > 0, Cond::BudgetOver(n) => w.n(me).budget >= Fx::int(*n), Cond::Fired { nation } => w.n(id(nation)).last_strike >= 0, Cond::Won => r.won == Some(true),
+        Cond::Settled(k) => !w.prompts.iter().any(|p| p.to == me && p.k == *k), Cond::Clock { hours } => w.now >= hours * HOUR, Cond::After { minutes } => w.now - r.step_t >= minutes * MIN, Cond::Nuked => w.detonations > 0, Cond::BudgetOver(n) => w.n(me).budget >= Fx::int(*n), Cond::Fired { nation } => w.n(id(nation)).last_strike >= 0, Cond::Won => r.won == Some(true),
         Cond::All(v) => v.iter().all(|x| holds(w, x)), Cond::Any(v) => v.iter().any(|x| holds(w, x)), Cond::Not(x) => !holds(w, x),
     }
 }
