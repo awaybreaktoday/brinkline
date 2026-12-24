@@ -11,7 +11,7 @@ export interface Plan { id: number; name: string; to: LL; arrive: number; nuke: 
 export type Want = { k: 'port' | 'release' | 'truce' | 'treaty' | 'radar' | 'recall' } | { k: 'aid' | 'sanction'; v: number }
 export interface Deal { aid: number; apology: boolean; radar: boolean; intel: boolean; let_base: boolean; want: Want[] }
 export type Read = [string, number, number]
-export interface Call { with: number; leader: string; title: string; look: number; lines: [boolean, string][]; counter: Deal | null; over: boolean; adviser: string; done: boolean; reads: Read[] }
+export interface Call { with: number; leader: string; title: string; look: number; lines: [boolean, string][]; counter: Deal | null; over: boolean; adviser: string; done: boolean; reads: Read[]; hosted?: boolean }
 export interface Agenda { text: string; ok: boolean; line: string; about: number[] }
 export interface CrisisV { id: string; title: string; brief: string[]; step: number; steps: number; text: string | null; hint: string | null; look: LL | null; show: string | null; won: boolean | null; win_text: string; peak: number; real: number }
 /** band, score, pivot (0 none, 1 rumour, 2 warning), ladder step or null, exile, human, at war with me */

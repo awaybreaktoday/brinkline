@@ -8,7 +8,9 @@ pub enum VoiceKind { Off, Hosted { model: String }, Http { url: String } }
 
 #[derive(Clone, Debug)]
 pub struct Config {
-    pub role: Role, pub addr: String, pub pack: PathBuf, pub web: PathBuf, pub replays: Option<PathBuf>, pub max_matches: usize, pub origins: Vec<String>, pub grace: Duration,
+    pub role: Role, pub addr: String,
+    /// numbers for Prometheus, on their own port so an ingress cannot publish them by accident
+    pub metrics_addr: String, pub pack: PathBuf, pub web: PathBuf, pub replays: Option<PathBuf>, pub max_matches: usize, pub origins: Vec<String>, pub grace: Duration,
     /// how long a match waits with nobody in it
     pub empty: Duration, pub voice: VoiceKind, pub voice_told: bool, pub voice_tokens_match: u64, pub voice_tokens_day: u64, pub voice_lines_player: u32,
     /// front only: which fleet, and where its API lives
@@ -26,7 +28,7 @@ impl Config {
             Some(x) => return Err(format!("BRINKLINE_VOICE: {x} is not off, hosted or http")),
         };
         Ok(Config {
-            role, addr: var("BRINKLINE_ADDR").unwrap_or("0.0.0.0:7350".into()), pack: var("BRINKLINE_PACK").unwrap_or("client/dist/pack.json".into()).into(), web: var("BRINKLINE_WEB").unwrap_or("client/dist".into()).into(), replays: var("BRINKLINE_REPLAYS").map(Into::into),
+            role, addr: var("BRINKLINE_ADDR").unwrap_or("0.0.0.0:7350".into()), metrics_addr: var("BRINKLINE_METRICS_ADDR").unwrap_or("0.0.0.0:9350".into()), pack: var("BRINKLINE_PACK").unwrap_or("client/dist/pack.json".into()).into(), web: var("BRINKLINE_WEB").unwrap_or("client/dist".into()).into(), replays: var("BRINKLINE_REPLAYS").map(Into::into),
             max_matches: num("BRINKLINE_MAX_MATCHES", if role == Role::Match { 1 } else { 40 })?, origins: var("BRINKLINE_ORIGINS").map(|x| x.split(',').map(|s| s.trim().to_string()).collect()).unwrap_or_default(),
             grace: Duration::from_secs(num("BRINKLINE_GRACE_S", 20)?), empty: Duration::from_secs(num("BRINKLINE_EMPTY_S", 180)?), voice, voice_told: var("BRINKLINE_VOICE_TOLD").as_deref() == Some("true"),
             voice_tokens_match: num("BRINKLINE_VOICE_TOKENS_PER_MATCH", 60_000)?, voice_tokens_day: num("BRINKLINE_VOICE_TOKENS_PER_DAY", 2_000_000)?, voice_lines_player: num("BRINKLINE_VOICE_LINES_PER_PLAYER", 40)?,
@@ -37,4 +39,4 @@ impl Config {
     pub fn voice_known(&self) -> bool { self.voice != VoiceKind::Off || self.voice_told }
 }
 #[cfg(test)]
-impl Config { pub fn test(role: Role) -> Config { Config { role, addr: String::new(), pack: "../../client/public/pack.json".into(), web: "../../client/dist".into(), replays: None, max_matches: 4, origins: vec![], grace: Duration::ZERO, empty: Duration::from_secs(5), voice: VoiceKind::Off, voice_told: false, voice_tokens_match: 10_000, voice_tokens_day: 100_000, voice_lines_player: 5, namespace: "test".into(), fleet: "brinkline".into(), kube: String::new() } } }
+impl Config { pub fn test(role: Role) -> Config { Config { role, addr: String::new(), metrics_addr: String::new(), pack: "../../client/public/pack.json".into(), web: "../../client/dist".into(), replays: None, max_matches: 4, origins: vec![], grace: Duration::ZERO, empty: Duration::from_secs(5), voice: VoiceKind::Off, voice_told: false, voice_tokens_match: 10_000, voice_tokens_day: 100_000, voice_lines_player: 5, namespace: "test".into(), fleet: "brinkline".into(), kube: String::new() } } }

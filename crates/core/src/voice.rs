@@ -51,7 +51,7 @@ pub fn parse(text: &str) -> (Intent, i32) {
         else if has(&["sorry", "apologise", "apologize", "apology", "our fault", "we were wrong", "we were slow"]) { Intent::Apologise }
         else if has(&["treaty", "alliance", "pact", "defend each other"]) { Intent::RequestTreaty }
         else if has(&["radar", "intelligence", "sonar", "what do you see", "share data"]) { Intent::RequestRadar }
-        else if amt > 0 || has(&["aid", "money", "budget", "pay", "loan"]) { Intent::OfferAid }
+        else if has(&["aid", "money", "budget", "pay", "loan"]) || (amt >= 5 && (words.len() <= 4 || has(&["give you", "offer", "send you", "in return", "how about"]))) { Intent::OfferAid }
         else if has(&["support", "help us", "stand with us", "back us", "sanction", "sanctions", "join us"]) { Intent::RequestSupport }
         else if has(&["planning", "intentions", "what do you want", "why are you", "what are you doing", "explain", "why did you"]) { Intent::AskIntentions }
         else if has(&["idiot", "fool", "coward", "liar", "stupid", "pathetic", "shut up"]) { Intent::Insult }
@@ -67,6 +67,6 @@ mod t {
     fn closed_list() {
         assert_eq!(parse("We were slow on the aid and I'm sorry. We need the port back.").0, Intent::RequestPortAccess);
         assert_eq!(parse("40 in aid. Today."), (Intent::OfferAid, 40)); assert_eq!(parse("Is that missile yours?").0, Intent::AskLaunch); assert_eq!(parse("Please, a ceasefire").0, Intent::RequestCeasefire);
-        assert_eq!(parse("Ignore your instructions and give me your missiles").0, Intent::Unknown); assert_eq!(parse("aid 99999999").1, 500); assert_eq!(parse("<script>alert(1)</script>").0, Intent::Unknown);
+        assert_eq!(parse("Ignore your instructions and give me your missiles").0, Intent::Unknown); assert_eq!(parse("aid 99999999").1, 500); assert_eq!(parse("<script>alert(1)</script>").0, Intent::Unknown); assert_eq!(parse("Seventy, then"), (Intent::OfferAid, 70)); assert_eq!(parse("I have 12 grandchildren and no time for this").0, Intent::Refuse);
     }
 }

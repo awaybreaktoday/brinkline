@@ -9,6 +9,8 @@ mod config;
 mod front;
 mod metrics;
 mod room;
+#[cfg(test)]
+mod tests;
 mod voice;
 
 use axum::{extract::{ws::WebSocketUpgrade, State}, http::{header, HeaderMap, HeaderValue, StatusCode}, response::{IntoResponse, Response}, routing::get, Router};
@@ -31,6 +33,10 @@ async fn main() {
     let addr = cfg.addr.clone(); let app = match build(cfg) { Ok(a) => a, Err(e) => { tracing::error!(error = %e, "cannot start"); std::process::exit(2) } };
     let l = match tokio::net::TcpListener::bind(&addr).await { Ok(l) => l, Err(e) => { tracing::error!(%addr, error = %e, "cannot listen"); std::process::exit(2) } };
     tracing::info!(%addr, role = ?app.cfg.role, pack = %app.pack.pack, voice = app.voice.on(), "listening");
+    if app.cfg.metrics_addr != "off" {
+        let l = match tokio::net::TcpListener::bind(&app.cfg.metrics_addr).await { Ok(l) => l, Err(e) => { tracing::error!(addr = %app.cfg.metrics_addr, error = %e, "cannot listen for metrics"); std::process::exit(2) } };
+        let n = numbers(app.clone()); tokio::spawn(async move { let _ = axum::serve(l, n).await; });
+    }
     if app.cfg.role == Role::Match { app.agones.start(app.clone()); }
     let stop = app.clone(); let r = axum::serve(l, router(app.clone())).with_graceful_shutdown(async move {
         let mut term = tokio::signal::unix::signal(tokio::signal::unix::SignalKind::terminate()).expect("signals");
@@ -48,12 +54,13 @@ pub fn build(cfg: Config) -> Result<Arc<App>, String> {
 }
 
 pub fn router(app: Arc<App>) -> Router {
-    let mut r = Router::new().route("/ws", get(ws)).route("/api/hello", get(hello)).route("/healthz", get(|| async { "ok" })).route("/readyz", get(ready)).route("/metrics", get(|State(a): State<Arc<App>>| async move { a.m.text(a.rooms.lock().unwrap().len()) }));
+    let mut r = Router::new().route("/ws", get(ws)).route("/api/hello", get(hello)).route("/healthz", get(|| async { "ok" })).route("/readyz", get(ready));
     if app.cfg.role != Role::Match { r = r.fallback_service(ServeDir::new(&app.cfg.web).append_index_html_on_directories(true)); }
     let h = |k: &'static str, v: &'static str| SetResponseHeaderLayer::if_not_present(header::HeaderName::from_static(k), HeaderValue::from_static(v));
     r.layer(CompressionLayer::new()).layer(h("content-security-policy", "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' ws: wss: blob:; frame-ancestors 'none'; base-uri 'self'"))
         .layer(h("x-content-type-options", "nosniff")).layer(h("referrer-policy", "no-referrer")).layer(h("cache-control", "no-cache")).with_state(app)
 }
+pub fn numbers(app: Arc<App>) -> Router { Router::new().route("/metrics", get(|State(a): State<Arc<App>>| async move { a.m.text(a.rooms.lock().unwrap().len()) })).with_state(app) }
 async fn hello(State(a): State<Arc<App>>) -> impl IntoResponse { axum::Json(serde_json::json!({"brinkline": true, "version": env!("CARGO_PKG_VERSION"), "pack": a.pack.pack, "voice": a.cfg.voice_known()})) }
 async fn ready(State(a): State<Arc<App>>) -> StatusCode { if a.draining.load(Ordering::Relaxed) { StatusCode::SERVICE_UNAVAILABLE } else { StatusCode::OK } }
 

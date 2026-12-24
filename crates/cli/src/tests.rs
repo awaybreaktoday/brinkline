@@ -97,3 +97,13 @@ fn iceland_can_be_won() {
         if st == 7 && g.w.tick_no % 40 == 0 { let _ = g.order(h, Order::Call { to: gbr }); let _ = g.order(h, Order::Say { text: "Thank you for the help".into(), heard: None }); } }
     assert_eq!(g.w.script.as_ref().unwrap().won, Some(true)); assert!(g.w.real < 13 * 60_000);
 }
+
+/// Two people at one table: what one does, the other hears about, and no dice answer for a person.
+#[test]
+fn people_hear_each_other() {
+    let pack = pack(); let s: brinkline_core::world::Setup = serde_json::from_value(serde_json::json!({"seed": 7, "players": [{"nation": "GBR", "name": "Ada"}, {"nation": "FRA", "name": "Bo"}], "mode": "flashpoint", "difficulty": 1, "live_wars_paused": true, "memory": []})).unwrap();
+    let mut g = Game::new(pack, s).unwrap(); let (a, b) = (g.w.find("GBR").unwrap(), g.w.find("FRA").unwrap()); let heard = |g: &Game, h: u8, t: &str| g.w.alerts.iter().any(|x| x.to == h && x.title == t);
+    g.order(a, Order::Aid { to: b, amt: 20 }).unwrap(); assert!(heard(&g, b, "Aid") && !heard(&g, a, "Aid")); g.order(a, Order::Apologise { to: b }).unwrap(); assert!(heard(&g, b, "Apology"));
+    let budget = g.w.n(b).budget; g.order(a, Order::Threaten { to: b }).unwrap(); let id = g.w.prompts.iter().find(|p| p.to == b && p.from == a).unwrap().id; g.order(b, Order::Answer { id, opt: 1 }).unwrap(); assert!(heard(&g, a, "Ultimatum")); assert_eq!(g.w.n(b).budget, budget); assert!(!g.w.rel.get(a, b).sanctions, "nobody but the player imposes the player's sanctions");
+    g.order(a, Order::Offer { to: b, deal: serde_json::from_value(serde_json::json!({"aid": 10, "want": []})).unwrap() }).unwrap(); let id = g.w.prompts.iter().find(|p| p.to == b && p.from == a).unwrap().id; g.order(b, Order::Answer { id, opt: 0 }).unwrap(); assert!(heard(&g, a, "Accepted"));
+}

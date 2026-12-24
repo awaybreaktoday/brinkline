@@ -39,6 +39,8 @@ impl Voice {
         };
         Ok(Voice { kind, day: Mutex::new((0, 0)), cap_day: c.voice_tokens_day, cap_match: c.voice_tokens_match })
     }
+    #[cfg(all(test, feature = "hosted-voice"))]
+    pub fn hosted_at(base: &str) -> Voice { Voice { kind: Kind::Hosted(anthropic::Client::builder().api_key("test").base_url(base).max_retries(0).build().unwrap(), "test-model".into()), day: Mutex::new((0, 0)), cap_day: 1000, cap_match: 100 } }
     pub fn on(&self) -> bool { !matches!(self.kind, Kind::Off) }
     fn affordable(&self, spent: &AtomicU64) -> bool { let today = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0, |d| d.as_secs() / 86400); let mut d = self.day.lock().unwrap(); if d.0 != today { *d = (today, 0); } spent.load(Relaxed) < self.cap_match && d.1 < self.cap_day }
     fn pay(&self, n: u64, spent: &AtomicU64, m: &Metrics) { spent.fetch_add(n, Relaxed); self.day.lock().unwrap().1 += n; m.voice_tokens.fetch_add(n, Relaxed); }

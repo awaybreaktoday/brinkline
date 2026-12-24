@@ -345,7 +345,8 @@ impl World {
     pub fn log(&mut self, kind: &'static str, text: String, loc: Option<V3>, hidden: bool, by: Nid, about: Nid) { if self.hist.len() < 6000 { self.hist.push(Hist { t: self.now, kind, text, loc: loc.map(|p| p.ll()), hidden, by, about }); } }
     pub fn alert(&mut self, to: Nid, tone: &'static str, title: &str, text: String, loc: Option<V3>, nation: Nid, big: bool) {
         if to == NONE || !self.human(to) { return; }
-        let id = self.fresh();
+        // "the United Kingdom ..." at the start of a line
+        let text = { let mut c = text.chars(); c.next().map_or(String::new(), |f| f.to_uppercase().chain(c).collect()) }; let id = self.fresh();
         self.alerts.push(Alert { id, to, t: self.now, tone, title: title.into(), text, loc: loc.map(|p| p.ll()), nation: if nation == NONE { None } else { Some(nation) }, big });
         if self.alerts.len() > 400 { self.alerts.drain(..100); }
     }

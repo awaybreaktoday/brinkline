@@ -59,6 +59,19 @@ impl World {
 
     /// Orders are checked here, whoever sends them. The reply is a line for the player.
     pub fn order(&mut self, h: Nid, o: &Order) -> Result<String, String> {
+        let r = self.carry_out(h, o); if r.is_ok() { self.tell(h, o); } r
+    }
+    /// The other end may be a person. They hear about it the way a leader would
+    fn tell(&mut self, h: Nid, o: &Order) {
+        let me = self.the(h); let at = Some(self.capital(h)); let (to, tone, title, text) = match o {
+            Order::Aid { to, amt } => (*to, "blue", "Aid", format!("{me} sends you {amt} Budget")), Order::Apologise { to } => (*to, "blue", "Apology", format!("{me} apologises to you in public")),
+            Order::Radar { to, on: true } => (*to, "blue", "Radar", format!("{me} shares its radar picture with you")), Order::Radar { to, .. } => (*to, "orange", "Radar", format!("{me} has cut you off from its radar")),
+            Order::Sanction { to, on: false } => (*to, "blue", "Sanctions", format!("{me} lifts its sanctions on you")), Order::Shelter { to } => (*to, "blue", "Shelter", format!("{me} takes your government in")),
+            Order::EndLease { host, .. } if *host != h => (*host, "orange", "Lease", format!("{me} has ended the lease between you")), _ => return,
+        };
+        self.alert(to, tone, title, text, at, h, false);
+    }
+    fn carry_out(&mut self, h: Nid, o: &Order) -> Result<String, String> {
         if self.over { return Err("The match is over".into()); }
         if o.nations().iter().any(|x| *x >= self.count()) { return Err("No such country".into()); }
         let solo = self.setup.players.len() <= 1; let exile = self.n(h).exile;

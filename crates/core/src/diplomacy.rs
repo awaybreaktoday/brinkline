@@ -202,9 +202,18 @@ impl World {
     pub fn answer(&mut self, h: Nid, id: u32, opt: i32) -> Result<(), String> {
         let i = self.prompts.iter().position(|p| p.id == id && p.to == h).ok_or("That moment has passed")?; let p = self.prompts[i].clone();
         // costs are checked before the question is taken off the table
-        self.settle(&p, opt)?; self.prompts.retain(|q| q.id != id); Ok(())
+        self.settle(&p, opt)?; self.prompts.retain(|q| q.id != id); self.hear_back(&p, opt); Ok(())
     }
-    pub fn expire(&mut self) { let due: Vec<Prompt> = self.prompts.iter().filter(|p| self.now >= p.until).cloned().collect(); self.prompts.retain(|p| self.now < p.until); for p in due { let _ = self.settle(&p, -1); } }
+    pub fn expire(&mut self) { let due: Vec<Prompt> = self.prompts.iter().filter(|p| self.now >= p.until).cloned().collect(); self.prompts.retain(|p| self.now < p.until); for p in due { let _ = self.settle(&p, -1); self.hear_back(&p, -1); } }
+    /// the player who asked another player learns the answer
+    fn hear_back(&mut self, p: &Prompt, opt: i32) {
+        if !self.human(p.from) { return } let a = self.the(p.to); let yes = opt == 0; let (title, text) = match p.k {
+            PK::Drill => ("Exercise", if yes { format!("{a} will train with you") } else { format!("{a} found a reason not to come") }), PK::Treaty => ("Treaty", if yes { format!("{a} signs. An attack on one is an attack on both") } else { format!("{a} will not sign") }),
+            PK::LeaseBid => ("Port", if yes || opt == 1 { format!("{a} rents you a port") } else { format!("{a} will not rent you a port") }), PK::Ultimatum => ("Ultimatum", match opt { 0 => format!("{a} gives way"), 2 => format!("{a} threatens you back"), _ => format!("{a} ignores your ultimatum") }),
+            PK::CallToArms => ("Ally", if yes { format!("{a} has answered your call") } else { format!("{a} will not fight for you") }), PK::Truce if !yes => ("Hotline", format!("{a} will not stop yet")), _ => return,
+        };
+        let c = Some(self.capital(p.to)); self.alert(p.from, if yes { "blue" } else { "orange" }, title, text, c, p.to, p.k == PK::CallToArms);
+    }
 
     /// opt -1 means nobody answered
     pub fn settle(&mut self, p: &Prompt, opt: i32) -> Result<(), String> {
@@ -237,6 +246,8 @@ impl World {
             (PK::Treaty, 0) => self.sign(h, f), (PK::Treaty, _) => self.entry(h, f, EK::DrillRefused, h, NONE, Fx::int(-3)),
             (PK::Ultimatum, 0) => { if p.amt == 1 { self.spend(h, 35, 0)?; self.gain(f, 35, 0); } else if p.amt == 2 { self.act(h, o, EK::RadarOff, NONE); self.nm(h).radar_to.retain(|x| *x != o); } else { let c = self.capital(f); let us: Vec<Uid> = self.units_of(h).filter(|(_, u)| u.out() && u.pos.within(c, Fx::int(1500))).map(|x| x.0).collect(); for u in us { self.go_home(u); } } self.act(h, f, EK::GaveWay, NONE); self.nm(f).threats.0 += 1; self.gain(h, 0, -6); }
             (PK::Ultimatum, x) => { self.act(h, f, EK::Defied, NONE); if x == 2 { self.spend(h, 0, 4)?; self.act(h, f, EK::Threat, NONE); self.nm(h).threats.0 += 1; }
+                // a person does not need dice to decide whether they meant it
+                if self.human(f) { self.nm(f).threats.0 += 1; return Ok(()) }
                 let l = self.n(f).leader.clone(); let back = self.rng.pct(38 + l.caution * 5 - l.pride * 4 + if x == 2 { 10 } else { 0 } + if self.packages(h) > 0 { 12 } else { 0 }); self.nm(f).threats.0 += 1; if back { self.nm(f).threats.1 += 1; self.gain(h, 0, 8); self.alert(h, "blue", "Bluff", format!("{fname} does nothing. It was a bluff"), None, f, false); } else { *self.nm(f).grudge.entry(h).or_insert(0) += 14; self.sanction(f, h); } }
             (PK::Shelter, 0) => { self.spend(h, 15, 0)?; self.nm(f).shelter = h; self.act(h, f, EK::Shelter, NONE); } (PK::Shelter, _) => self.entry(h, f, EK::AidRefused, h, NONE, Fx::int(-4)),
             (PK::Loyalty, 0) => { self.gain(h, p.amt, 0); self.act(f, h, EK::AidGiven, NONE); self.entry(h, o, EK::Company, h, f, Fx::int(-9)); } (PK::Loyalty, _) => self.entry(h, f, EK::AidRefused, h, NONE, Fx::int(-3)),

@@ -3,6 +3,8 @@ use crate::App; use std::{sync::Arc, time::Duration};
 #[derive(Clone)]
 pub struct Agones { base: Option<String>, http: reqwest::Client }
 impl Agones {
+    #[cfg(test)]
+    pub fn at(base: String) -> Agones { Agones { base: Some(base), ..Agones::from_env() } }
     pub fn from_env() -> Agones { let base = std::env::var("AGONES_SDK_HTTP_PORT").ok().filter(|x| !x.is_empty()).map(|p| format!("http://127.0.0.1:{p}")); Agones { base, http: reqwest::Client::builder().no_proxy().timeout(Duration::from_secs(3)).build().expect("http client") } }
     async fn post(&self, path: &str) -> bool {
         let Some(b) = &self.base else { return true }; let r = self.http.post(format!("{b}{path}")).header("content-type", "application/json").body("{}").send().await;
@@ -11,7 +13,8 @@ impl Agones {
     /// ready once, then a heartbeat for as long as we live
     pub fn start(&self, app: Arc<App>) {
         if self.base.is_none() { return } let a = self.clone();
-        tokio::spawn(async move { while !a.post("/ready").await { tokio::time::sleep(Duration::from_secs(1)).await; } tracing::info!("agones: ready"); let mut idle = 0;
+        tokio::spawn(async move {
+            while !a.post("/ready").await { tokio::time::sleep(Duration::from_secs(1)).await; } tracing::info!("agones: ready"); let mut idle = 0;
             loop {
                 a.post("/health").await; if app.draining.load(std::sync::atomic::Ordering::Relaxed) { break }
                 // handed to somebody who never came: give the pod back

@@ -2,14 +2,14 @@
 import type { Ledger, LL, NationCard, Slow, Statics, View } from './types'
 import type { Link } from './link'
 export type Sel = { k: 'nation'; id: number } | { k: 'units'; ids: number[] } | { k: 'contact'; no: number } | { k: 'base'; id: number } | { k: 'agenda' } | { k: 'prompt'; id: number } | { k: 'spot'; p: LL }
-export interface Settings { sound: number; music: number; flash: boolean; motion: boolean; text: number; hand: 'right' | 'left'; twins: boolean; names: boolean }
-const D: Settings = { sound: 0.8, music: 0.5, flash: true, motion: !matchMedia('(prefers-reduced-motion: reduce)').matches, text: 1, hand: 'right', twins: true, names: false }
+export interface Settings { sound: number; music: number; flash: boolean; motion: boolean; text: number; hand: 'right' | 'left'; twins: boolean }
+const D: Settings = { sound: 0.8, music: 0.5, flash: true, motion: !matchMedia('(prefers-reduced-motion: reduce)').matches, text: 1, hand: 'right', twins: true }
 export const load = <T>(k: string, d: T): T => { try { const s = localStorage.getItem('brinkline.' + k); return s ? { ...d, ...JSON.parse(s) } : d } catch { return d } }
 export const save = (k: string, v: unknown) => { try { localStorage.setItem('brinkline.' + k, JSON.stringify(v)) } catch { /* private window: keep it for this visit */ } }
 export const G = {
   link: null as Link | null, v: null as View | null, prev: null as View | null, tv: 0, slow: {} as Slow, st: null as Statics | null, sel: null as Sel | null, hover: null as { x: number; y: number; text: string; sub?: string } | null
   , card: null as NationCard | null, ledger: null as Ledger | null, lens: null as { id: number; rel: [number, number][] } | null
-  , aim: null as null | { k: 'move' | 'standing' | 'strike' | 'nuke' | 'decoy' | 'shadow' | 'exercise'; units: number[]; cls?: string }, plan: null as null | { units: number[]; target: { base: number } | { city: number }; nuke: boolean }, set: load('settings', D), boom: [] as { p: LL; t: number; big: boolean }[], navy: null as { p: LL; name: string } | null, shown: 'map' as 'map' | 'tactical' | 'sonar' | 'reveal'
+  , aim: null as null | { k: 'move' | 'standing' | 'strike' | 'nuke' | 'decoy' | 'shadow' | 'exercise'; units: number[]; cls?: string }, plan: null as null | { units: number[]; target: { base: number } | { city: number }; nuke: boolean }, set: load('settings', D), boom: [] as { p: LL; t: number; big: boolean }[], navy: null as { p: LL; name: string } | null, hosted: false, shown: 'map' as 'map' | 'tactical' | 'sonar' | 'reveal'
 }
 export const C = { ink: '#efe9dc', dim: '#8f9a9d', friend: '#5ab0ff', ally: '#7cc3ff', rival: '#ff8a3d', enemy: '#ff6a2b', red: '#ff4a3a', teal: '#6fe0d0', grey: '#aab4b5', gold: '#ffcf6e', bg: '#05080c' }
 export const BANDS = ['Enemy', 'Rival', 'Neutral', 'Friend', 'Ally']
