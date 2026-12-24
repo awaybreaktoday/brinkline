@@ -9,6 +9,9 @@ fn tone(w: &World, a: Nid) -> usize { let l = &w.n(a).leader; if l.pride >= 7 { 
 /// proud, nervous, curt, plain
 fn lines(k: &str) -> [&'static [&'static str]; 4] {
     match k {
+        // a campaign: the last match was not forgotten
+        "greet_bad" => [&["I remember how the last crisis ended. I wrote most of it down.", "You again. I had hoped for your successor."], &["After last time, I am recording this. I hope you understand.", "My staff told me not to pick up. They remember you."], &["I know what you did last time. Be quick.", "Last time cost us. What now?"], &["We have not forgotten the last time.", "I will listen. After last time, that is all I promise."]],
+        "greet_good" => [&["You kept your word last time. I noticed.", "Ah. One of the few calls I take standing up."], &["Thank goodness it is you. Last time I slept because of you.", "I told them you would call. You did last time."], &["You were useful last time. Go on.", "For you, four minutes."], &["You stood by us last time. What do you need?", "We remember who helped. Go ahead."]],
         "greet" => [&["You took your time.", "I was told you would call. I was not told when.", "Speak. I have a cabinet waiting."], &["Is something wrong? Tell me nothing is wrong.", "I have my whole staff in the room. I hope that is all right.", "Please say this is good news."], &["Yes?", "You have two minutes.", "Go on."], &["Good to hear from you. What do you need?", "I am listening.", "Hello. It has been a strange week."]],
         "warm" => [&["Kind words. I will have them framed. What do you want?", "Flattery is noted and filed."], &["That is a relief to hear. Truly.", "Thank you. It has been hard here."], &["Fine. And?", "Good. Next."], &["That is kind. My people will be glad to hear it.", "Then we understand each other."]],
         "no" => [&["You insult me with this.", "My answer is no, and you may quote me.", "Ask me again when you have something to offer."], &["I cannot. They would have my job by morning.", "Not now. Please do not push me on this."], &["No.", "Not happening.", "Try harder."], &["I cannot sell that at home.", "That is not something I can do today.", "No. I am sorry."]],
@@ -26,6 +29,8 @@ fn lines(k: &str) -> [&'static [&'static str]; 4] {
     }
 }
 pub fn say(w: &World, a: Nid, h: Nid, k: &str) -> String { let v = lines(k)[tone(w, a)]; let n = w.calls.get(&h).map_or(0, |c| c.lines.len() as u64); v[(hash(&[a as u64, n, w.n(a).leader.look as u64, k.len() as u64]) % v.len() as u64) as usize].to_string() }
+/// how to pick up the telephone
+pub fn greet(w: &World, a: Nid, h: Nid) -> String { let m = w.setup.memory.iter().find(|(id, _)| *id == w.pack.nations[a as usize].id).map_or(0, |x| x.1); say(w, a, h, if m <= -5 { "greet_bad" } else if m >= 5 { "greet_good" } else { "greet" }) }
 pub fn frank(w: &World, a: Nid, _h: Nid, goal: &str) -> String { let t = tone(w, a); let g = goal.to_lowercase(); [format!("I have nothing to hide. This week: {g}."), format!("I probably should not say. {}.", cap(&g)), format!("{}. That is all.", cap(&g)), format!("Honestly? {}.", cap(&g))][t].clone() }
 fn cap(s: &str) -> String { let mut c = s.chars(); c.next().map(|f| f.to_uppercase().collect::<String>() + c.as_str()).unwrap_or_default() }
 pub fn terms(w: &World, a: Nid, h: Nid, d: &Deal) -> String {

@@ -309,7 +309,7 @@ impl World {
     pub fn call(&mut self, h: Nid, to: Nid) -> Result<(), String> {
         if to == h || to == NONE { return Err("Nobody to call".into()); } if self.calls.get(&h).map_or(false, |c| !c.over && c.with == to) { return Ok(()); }
         if self.human(to) { return Err("Players answer offers, not calls. Send one from the offer panel".into()); }
-        let line = voice::say(self, to, h, "greet"); let adviser = self.adviser(h, to); self.nm(h).calls += 1;
+        let line = voice::greet(self, to, h); let adviser = self.adviser(h, to); self.nm(h).calls += 1;
         self.calls.insert(h, Call { with: to, t0: self.now, lines: vec![(false, line)], counter: None, tries: 0, over: false, adviser, reasons: vec![], done: false });
         if self.md(to).quiet_channel == 0 && self.mode == Mode::Calm { self.hold_clock(Mode::Crisis, 3_000, h, "On the hotline"); } Ok(())
     }

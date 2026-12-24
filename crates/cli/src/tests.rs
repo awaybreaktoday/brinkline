@@ -130,3 +130,8 @@ fn the_midnight_threat_is_made_once() {
 fn staff_answer_when_a_player_is_away() {
     let (mut g, h) = game("GBR", 3); g.order(h, Order::Away { on: true }).unwrap(); let rus = g.w.find("RUS").unwrap(); let c = g.w.capital(h); g.w.ask(h, PK::Ultimatum, rus, NONE, 1, 24, Some(c), NONE); let b = g.w.n(h).budget; run(&mut g, 120); assert!(!g.w.prompts.iter().any(|p| p.k == PK::Ultimatum && p.from == rus)); assert!(g.w.n(h).budget >= b - brinkline_core::fx::Fx::int(1)); assert_eq!(g.w.n(h).step, 0);
 }
+#[test]
+fn a_leader_remembers_the_last_match() {
+    let start = |mem: i32| { let mut g = Game::new(pack(), Setup { seed: 9, players: vec![Player { nation: "GBR".into(), name: "T".into() }], memory: vec![("RUS".into(), mem)], ..Default::default() }).unwrap(); let h = g.w.humans()[0]; let r = g.w.find("RUS").unwrap(); let s = g.w.rel.score(h, r); g.order(h, Order::Call { to: r }).unwrap(); (s, g.w.calls[&h].lines[0].1.clone()) };
+    let (none, bad) = (start(0), start(-20)); assert!(bad.0 < none.0, "{none:?} {bad:?}"); let l = bad.1.to_lowercase(); assert!(["last", "remember", "again"].iter().any(|x| l.contains(x)), "{l}"); assert_ne!(none.1, bad.1);
+}
